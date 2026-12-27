@@ -1,4 +1,4 @@
-# Freebie — 羊毛封装器（名字待定）
+# Freebie — 羊毛封装器
 
 本地统一 API 封装器：聚合各大模型平台的免费/优惠额度（"羊毛"），
 为个人的 Agent/Bot 提供一个 OpenAI 兼容的本地端点。路由层复用 LiteLLM。
@@ -9,13 +9,13 @@
 
 ```
 freebie/
-├── docs/
-│   └── design.md          设计概要 + v0.1 范围定义
-├── registry/              公共羊毛信息仓库（阶段 1 核心资产）
-│   ├── schema/            JSON Schema（待定稿）
-│   └── platforms/         平台羊毛数据（种子数据待整理）
+├── docs/                  快速上手 / 贡献指南 / Schema 说明 / 设计概要
+├── registry/              公共羊毛信息仓库（核心资产）
+│   ├── schema/            freebie.schema.json
+│   └── platforms/         平台羊毛数据（27 个平台）
 ├── freebie/               本地封装器（Web 目录服务 + CLI：list / add / remove / test / gen / web）
-└── examples/              LiteLLM 配置示例
+├── scripts/               registry 校验脚本（CI 同款入口）
+└── .github/workflows/     registry-ci（PR 自动校验）
 ```
 
 ## 使用（在仓库根目录运行，零依赖）
@@ -28,6 +28,13 @@ python3 -m freebie test <platform-id>   # 测连通性
 python3 -m freebie gen      # 生成 litellm-config.yaml（同名模型自动组成 fallback 渠道池）
 ```
 
+## 文档
+
+- [快速上手](docs/quickstart.md)
+- [贡献指南](docs/contributing.md) —— 如何添加或修正平台羊毛记录
+- [Schema 说明](docs/schema.md)
+- [设计概要与范围](docs/design.md)
+
 ## 当前状态
 
 - [x] 范围定义（v0.1，见 design.md）
@@ -36,8 +43,12 @@ python3 -m freebie gen      # 生成 litellm-config.yaml（同名模型自动组
 - [x] 海外种子数据：15 个平台（另确认 xAI / Anthropic 无免费档，未入库）
 - [x] Web 目录页：`python3 -m freebie web`（默认 http://127.0.0.1:9527，零依赖）
 - [x] 封装器 CLI 基础版：`add / test / gen`（Key 存储为 0600 明文，keyring 加密待升级）
-- [ ] 文档三件套（快速上手 / 贡献指南 / schema 说明）
+- [x] 文档三件套（docs/）+ registry CI 校验 + MIT LICENSE
 
 ## v0.1 明确不做
 
 X 自动抓取、额度探测、智能路由打分、Telegram/微信机器人、云端共享 Key 服务。（Web UI 已于 2026-12-27 移入范围）
+
+## 许可证
+
+[MIT](LICENSE)

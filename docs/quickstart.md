@@ -1,0 +1,48 @@
+# 快速上手
+
+## 环境要求
+
+- Python 3.10+（`freebie` 本体零依赖，仅标准库）
+- 可选：`pip install 'litellm[proxy]'`（统一 API 网关）
+
+## 1. 浏览羊毛目录
+
+```bash
+python3 -m freebie web
+# 浏览器打开 http://127.0.0.1:9527
+```
+
+页面支持搜索平台/模型、按国内/海外筛选、隐藏已退役条目；每个平台附注册入口按钮与 Base URL 一键复制。
+命令行等价物：`python3 -m freebie list`（🔑 = 已接入）。
+
+## 2. 注册并接入平台
+
+1. 在目录页挑一个平台，点"前往注册"，完成注册拿到 API Key；
+2. 接入并验证：
+
+```bash
+python3 -m freebie add zhipu-bigmodel     # 交互粘贴 Key（或 --key 参数）
+python3 -m freebie test zhipu-bigmodel    # 调 /models 端点测连通性
+```
+
+Key 存储在 `~/.config/freebie/keys.json`（目录 0700 / 文件 0600）。
+⚠️ v0.1 为明文存储（未加密）：不要把该目录同步到云盘，更不要提交 git。
+
+## 3. 生成统一 API（LiteLLM）
+
+```bash
+python3 -m freebie gen                     # 生成 litellm-config.yaml（0600）
+litellm --config litellm-config.yaml       # 统一端点默认 http://0.0.0.0:4000
+```
+
+- 同名 `model_name` 的多个条目自动组成负载均衡 / fallback 渠道池；
+- 模型清单为 `["all"]` 的平台不会生成条目（registry 未枚举具体模型名），需要时在配置里手动补；
+- 生成的配置含明文 Key（.gitignore 已排除），勿外传。
+
+你的 Agent/Bot 只需把 base_url 指向 LiteLLM 端点、model 填目录里的模型名，即可在多家平台间自动切换。
+
+## 4. 更新羊毛数据
+
+```bash
+git pull    # registry 数据随仓库更新，Web 页刷新即生效
+```
