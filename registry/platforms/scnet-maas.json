@@ -1,0 +1,132 @@
+{
+  "id": "scnet-maas",
+  "platform": "超算互联网（scnet.cn）MaaS",
+  "homepage": "https://www.scnet.cn",
+  "country": "CN",
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": true,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": null,
+    "notes": "面向超算互联网平台注册用户，新客福利仅限活动期间新注册。新客判定严格：同一自然人多账号（同手机号/身份证/支付账号/邮箱/设备ID/IP）均不视为新账号。实名要求与API Base URL未查证——公开页面只有控制台/商城入口，未公布OpenAI兼容端点地址，protocols为根据平台openaimodels入口与Token Plan描述的推断，注册后需核实"
+  },
+  "offers": [
+    {
+      "type": "new_user_credits",
+      "models": ["all"],
+      "quota": {
+        "amount": 10000000,
+        "unit": "tokens",
+        "description": "新客尝鲜：免费领1000万Tokens量包，注册即享、实时到账，每个账号限领1次"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
+      "pitfalls": [
+        "赠送token用完后将自动扣减现金余额，如不想产生扣费需在用完前停止使用",
+        "到账后有效期数值为页面动态渲染，本次未能抓取，以到账时平台显示为准",
+        "实际发放的模型可能根据供应情况调整为其他规格模型",
+        "仅限活动期间新注册用户"
+      ],
+      "status": "active",
+      "source_url": "https://www.scnet.cn/home/subject/maas/index.html",
+      "source_date": "2026-12-27",
+      "confidence": "medium",
+      "verified": false,
+      "verified_date": null
+    },
+    {
+      "type": "limited_promo",
+      "models": ["活动期间6款特惠商品（含GLM-5.3-Flash等，以活动页为准）"],
+      "quota": {
+        "amount": 100000000,
+        "unit": "tokens",
+        "description": "新客首单特惠（「亿」点首发）：0.1元抢1亿Tokens量包；6款特惠商品每账号限购2次"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
+      "pitfalls": [
+        "特价商品一经购买并交付不支持无理由退货退款",
+        "「GLM-5.3-Flash·老用户专享」仅限老用户购买且每人限购1次",
+        "具体商品规格、价格与库存以活动页为准"
+      ],
+      "status": "active",
+      "source_url": "https://www.scnet.cn/home/subject/maas/index.html",
+      "source_date": "2026-12-27",
+      "confidence": "medium",
+      "verified": false,
+      "verified_date": null
+    },
+    {
+      "type": "free_tier",
+      "models": ["GLM-5.3-Flash（Auto模型）"],
+      "quota": {
+        "amount": null,
+        "unit": null,
+        "description": "Auto模型（GLM-5.3-Flash）夜间闲时免费使用，活动页标注持续进行中"
+      },
+      "valid_until": null,
+      "reset": "daily",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
+      "pitfalls": [
+        "仅夜间闲时免费，闲时时段以平台公告为准",
+        "API接入地址未公开查证，需注册后在控制台确认"
+      ],
+      "status": "active",
+      "source_url": "https://www.scnet.cn/home/subject/maas/index.html",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    },
+    {
+      "type": "limited_promo",
+      "models": ["Token量包（多模型）"],
+      "quota": {
+        "amount": null,
+        "unit": "tokens",
+        "description": "冰点秒杀：Token量包低至0.04折~0.1折，具体档位以活动页为准"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
+      "pitfalls": [
+        "秒杀库存与时间有限",
+        "秒杀商品退款仅限平台技术原因（购买后7日内联系客服）"
+      ],
+      "status": "active",
+      "source_url": "https://www.scnet.cn/home/subject/maas/index.html",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    },
+    {
+      "type": "discount",
+      "models": ["多款旗舰模型（Credits统一计量，兼容主流编程工具与Agent工具）"],
+      "quota": {
+        "amount": 60000,
+        "unit": "credits",
+        "description": "Token Plan月度订阅：基础版60000 Credits，多档套餐5.4折~6.4折；DeepSeek系列套餐内享低于5折"
+      },
+      "valid_until": null,
+      "reset": "monthly",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
+      "pitfalls": [
+        "付费订阅，非免费福利",
+        "订阅生效后不支持中途退款（可随时取消次月自动续费）",
+        "平台原因导致服务不可用超24小时可按剩余有效期折算退款"
+      ],
+      "status": "active",
+      "source_url": "https://www.scnet.cn/home/subject/maas/index.html",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

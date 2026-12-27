@@ -1,0 +1,63 @@
+{
+  "id": "baidu-qianfan",
+  "platform": "百度千帆（ModelBuilder）",
+  "homepage": "https://cloud.baidu.com/product/qianfan",
+  "country": "CN",
+  "base_urls": {
+    "openai": "https://qianfan.baidubce.com/v2"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": true,
+    "requires_realname": true,
+    "requires_card": false,
+    "new_users_only": true,
+    "region_restriction": null,
+    "notes": "2025-10-24起访问千帆平台并同意用户协议后自动开通并发放新用户免费Tokens；API Key在IAM创建，鉴权用bce-v3 Bearer格式"
+  },
+  "offers": [
+    {
+      "type": "new_user_credits",
+      "models": [
+        "ERNIE-4.5-Turbo-128K",
+        "ERNIE-4.5-Turbo-32K",
+        "ERNIE-4.5-Turbo-VL",
+        "ERNIE-X1-Turbo-32K",
+        "DeepSeek-R1",
+        "DeepSeek-R1-250528",
+        "DeepSeek-V3-250324",
+        "DeepSeek-V3.1-250821",
+        "DeepSeek-V3.1-Think-250821",
+        "Kimi-K2-Instruct",
+        "Qwen3-235B-A22B-Instruct-2507",
+        "Qwen3-30B-A3B-Instruct-2507",
+        "Qwen3-Coder-30B",
+        "Qwen3-Coder-480B",
+        "bge-large-zh",
+        "bge-large-en",
+        "qianfan-sug-8k"
+      ],
+      "quota": {
+        "amount": 1000000,
+        "unit": "tokens",
+        "description": "每个指定模型赠送100万Tokens，有效期3个月"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
+      "pitfalls": [
+        "仅抵扣预置模型在线推理，不支持批量推理消耗",
+        "有效期3个月，过期作废",
+        "免费额度用尽后转按量付费（部分模型有峰谷分时价）",
+        "2026年初的批量推理1折/2折限时活动已结束；旧『ERNIE Speed/Lite免费』政策已不在当前定价页，勿引用"
+      ],
+      "status": "active",
+      "source_url": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

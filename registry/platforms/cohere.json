@@ -1,0 +1,48 @@
+{
+  "id": "cohere",
+  "platform": "Cohere",
+  "homepage": "https://dashboard.cohere.com",
+  "country": "INTL",
+  "base_urls": {
+    "openai": "https://api.cohere.com/compatibility/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": "第三方称中国大陆需代理",
+    "notes": "邮箱注册dashboard即得Trial Key，无需信用卡；另有Evaluation Key（免费、限额同生产档）需联系sales@cohere.com"
+  },
+  "offers": [
+    {
+      "type": "free_tier",
+      "models": ["all"],
+      "quota": {
+        "amount": 1000,
+        "unit": "requests",
+        "description": "Trial Key每月1,000次API调用；覆盖Command A+等Chat模型、Rerank、Embed等全系列"
+      },
+      "valid_until": null,
+      "reset": "monthly",
+      "rate_limits": {
+        "rpm": 20,
+        "rpd": null,
+        "notes": "官方表：Chat模型Trial 20 req/min；Embed Trial 2,000 inputs/min；Rerank Trial 10 req/min；Audio转写Trial 20 req/min + 1,000/月"
+      },
+      "pitfalls": [
+        "Trial Key不允许用于生产环境",
+        "每月1,000次上限较低，仅适合原型/RAG试验",
+        "部分新模型变体（如Command A Reasoning）上Trial与Prod行为一致，生产需联系销售"
+      ],
+      "status": "active",
+      "source_url": "https://docs.cohere.com/docs/rate-limits",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

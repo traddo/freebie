@@ -1,0 +1,66 @@
+{
+  "id": "fireworks",
+  "platform": "Fireworks AI",
+  "homepage": "https://fireworks.ai",
+  "country": "INTL",
+  "base_urls": {
+    "openai": "https://api.fireworks.ai/inference/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": "第三方称中国大陆需代理",
+    "notes": "Google/GitHub/邮箱注册（第三方）；计费为预付费credits模式"
+  },
+  "offers": [
+    {
+      "type": "limited_promo",
+      "models": ["Inkling 2 Small", "GLM-5.3-Flash"],
+      "quota": {
+        "amount": null,
+        "unit": null,
+        "description": "官方横幅：'FREE THROUGH JANUARY 7'——这两款模型的Serverless训练免费（训练API，非推理）"
+      },
+      "valid_until": "2027-01-07",
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "官方未列出具体限速" },
+      "pitfalls": [
+        "仅训练免费，推理仍按token计费",
+        "页面未写年份，2027-01-07为按当前日期推断",
+        "活动可能随时调整或提前结束"
+      ],
+      "status": "active",
+      "source_url": "https://fireworks.ai/pricing",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    },
+    {
+      "type": "new_user_credits",
+      "models": ["all"],
+      "quota": {
+        "amount": 1,
+        "unit": "usd",
+        "description": "注册送$1免费额度（第三方记录，2026-06）"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "第三方称600 RPM（未核实）" },
+      "pitfalls": [
+        "$1赠送未在官方定价页核实，仅第三方信息，可能已取消或调整",
+        "官方定价页当前未展示任何新用户赠额"
+      ],
+      "status": "unverified",
+      "source_url": "https://yangmao.ai/zh/providers/fireworks/",
+      "source_date": "2026-12-27",
+      "confidence": "low",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "moonshot-kimi",
+  "platform": "月之暗面 Kimi 开放平台",
+  "homepage": "https://platform.kimi.com",
+  "country": "CN",
+  "base_urls": {
+    "openai": "https://api.moonshot.cn/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": true,
+    "requires_realname": true,
+    "requires_card": false,
+    "new_users_only": true,
+    "region_restriction": null,
+    "notes": "充值前需完成个人实名认证（用户中心认证）；企业充值需企业认证"
+  },
+  "offers": [
+    {
+      "type": "new_user_credits",
+      "models": ["kimi-k3.1-pro", "kimi-k3"],
+      "quota": {
+        "amount": 15,
+        "unit": null,
+        "description": "完成首次充值后可领取15元代金券，可用于kimi-k3.1-pro和kimi-k3"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "按账户等级有RPM/TPM/TPD限速，见充值与限速文档" },
+      "pitfalls": [
+        "需先自掏腰包完成首充才能领券，不是纯免费羊毛",
+        "不可用于高速版Kimi K3.1 Pro Highspeed",
+        "Kimi API为纯按量计费、无订阅制、无免费档",
+        "K2系列模型2026-10-31起停止向新注册用户开放，2026年12月底下线"
+      ],
+      "status": "active",
+      "source_url": "https://platform.kimi.com/docs/guide/account-and-payments",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

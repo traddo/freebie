@@ -1,0 +1,47 @@
+{
+  "id": "mistral-la-plateforme",
+  "platform": "Mistral AI (La Plateforme)",
+  "homepage": "https://console.mistral.ai",
+  "country": "INTL",
+  "base_urls": {
+    "openai": "https://api.mistral.ai/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": "中国大陆需代理/海外网络（第三方）",
+    "notes": "Google/GitHub/邮箱注册，需邮箱验证；第三方称免费/Experiment试用档不需绑卡、不需手机验证"
+  },
+  "offers": [
+    {
+      "type": "free_tier",
+      "models": ["all"],
+      "quota": {
+        "amount": null,
+        "unit": null,
+        "description": "存在免费档/Experiment试用档；具体配额与速率以控制台为准，本次调研无法核实"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": {
+        "rpm": null,
+        "rpd": null,
+        "notes": "第三方记录互相矛盾（'无明确限制' vs '1 RPM'），均不可采信；官方docs.mistral.ai本网络不可达"
+      },
+      "pitfalls": [
+        "官方文档在本网络被DNS污染不可达，免费档现状未能官方核实",
+        "免费档速率限制由Mistral动态调整，注册后需以控制台实测为准"
+      ],
+      "status": "unverified",
+      "source_url": "https://yangmao.ai/zh/providers/mistral/",
+      "source_date": "2026-12-27",
+      "confidence": "medium",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

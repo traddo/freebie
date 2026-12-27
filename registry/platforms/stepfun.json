@@ -1,0 +1,43 @@
+{
+  "id": "stepfun",
+  "platform": "阶跃星辰 StepFun 开放平台",
+  "homepage": "https://platform.stepfun.com",
+  "country": "CN",
+  "base_urls": {
+    "openai": "https://api.stepfun.com/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": true,
+    "requires_realname": true,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": null,
+    "notes": "使用免费套餐必须完成实名认证；同一实名身份最多认证两个账号"
+  },
+  "offers": [
+    {
+      "type": "free_tier",
+      "models": ["all"],
+      "quota": {
+        "amount": null,
+        "unit": null,
+        "description": "存在免费套餐（官方FAQ确认），具体覆盖模型与额度未公示"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "见官方API速率限制文档，按账户分层" },
+      "pitfalls": [
+        "免费套餐的具体额度/模型范围未能从官方文档确认，使用前需在控制台核实",
+        "平台主推按量付费与Step Plan订阅（月度Credit），促销规则以活动页为准"
+      ],
+      "status": "active",
+      "source_url": "https://platform.stepfun.com/docs/zh/faq/common-questions",
+      "source_date": "2026-12-27",
+      "confidence": "medium",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

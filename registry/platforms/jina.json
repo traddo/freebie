@@ -1,0 +1,44 @@
+{
+  "id": "jina",
+  "platform": "Jina AI",
+  "homepage": "https://jina.ai",
+  "country": "INTL",
+  "base_urls": {
+    "rest": "https://api.jina.ai/v1"
+  },
+  "protocols": ["rest"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": true,
+    "region_restriction": "第三方称中国大陆可直连API",
+    "notes": "邮箱注册，控制台创建API key"
+  },
+  "offers": [
+    {
+      "type": "new_user_credits",
+      "models": ["jina-embeddings系列", "jina-reranker系列", "Jina Reader", "jina-colbert等"],
+      "quota": {
+        "amount": 1000000,
+        "unit": "tokens",
+        "description": "新用户1M免费tokens（第三方记录）"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "按token配额计，模型级限速见Jina dashboard" },
+      "pitfalls": [
+        "官网jina.ai本网络不可达，数字仅第三方记录（2026-06），未经官方核实",
+        "更早资料曾称新用户10M tokens，与第三方1M不一致，实际数额存疑",
+        "非通用聊天模型API，主打embedding/rerank/Reader检索增强场景"
+      ],
+      "status": "unverified",
+      "source_url": "https://yangmao.ai/zh/providers/jina-ai/",
+      "source_date": "2026-12-27",
+      "confidence": "low",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

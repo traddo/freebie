@@ -1,0 +1,67 @@
+{
+  "id": "zhipu-bigmodel",
+  "platform": "智谱AI开放平台（BigModel）",
+  "homepage": "https://bigmodel.cn",
+  "country": "CN",
+  "base_urls": {
+    "openai": "https://open.bigmodel.cn/api/paas/v4",
+    "anthropic": "https://open.bigmodel.cn/api/anthropic"
+  },
+  "protocols": ["openai", "anthropic"],
+  "registration": {
+    "requires_phone": true,
+    "requires_realname": true,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": null,
+    "notes": ""
+  },
+  "offers": [
+    {
+      "type": "free_tier",
+      "models": ["GLM-4.7-Flash", "GLM-4-Flash-250414", "GLM-Z1-Flash", "GLM-4.6V-Flash", "GLM-4V-Flash", "GLM-4.1V-Thinking-Flash", "CogView-3-Flash"],
+      "quota": {
+        "amount": null,
+        "unit": null,
+        "description": "官方定价表中标注『免费』的模型，输入/输出单价均为0元，长期有效；CogView-3-Flash为图像生成按次免费"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "定价页未列RPM" },
+      "pitfalls": [
+        "免费模型名单以官方定价页为准，会随新版本发布调整",
+        "旗舰模型（GLM-5.x等）为付费"
+      ],
+      "status": "active",
+      "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    },
+    {
+      "type": "new_user_credits",
+      "models": ["all"],
+      "quota": {
+        "amount": null,
+        "unit": "credits",
+        "description": "『平台体验金』：针对新客户体验场景赠予的限时体验金，金额未公开公示，以到账为准"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
+      "pitfalls": [
+        "服务协议约定体验金通常自发放之日起30天有效，平台有权随时调整",
+        "不可提现、不可转让、不可开票",
+        "是否发放、发多少以账户实际到账为准，官方文档未公示具体金额"
+      ],
+      "status": "active",
+      "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

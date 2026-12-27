@@ -1,0 +1,43 @@
+{
+  "id": "github-models",
+  "platform": "GitHub Models",
+  "homepage": "https://github.com/marketplace/models",
+  "country": "INTL",
+  "base_urls": {
+    "openai": "https://models.github.ai/inference"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": null,
+    "notes": "已退役：官方文档确认2026-07-30起Playground、模型目录、inference API、BYOK全部下线，不再可用"
+  },
+  "offers": [
+    {
+      "type": "free_tier",
+      "models": ["all"],
+      "quota": {
+        "amount": 0,
+        "unit": "requests",
+        "description": "无可用额度——GitHub Models已于2026-07-30全面退役"
+      },
+      "valid_until": "2026-07-30",
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "服务已下线" },
+      "pitfalls": [
+        "部分第三方羊毛站（如yangmao.ai，2026-06更新）仍将其列为可用免费额度，实为过期信息",
+        "保留此条目的是辟谣防误导，状态已标expired"
+      ],
+      "status": "expired",
+      "source_url": "https://docs.github.com/en/models/quickstart",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

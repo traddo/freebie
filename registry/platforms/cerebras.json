@@ -1,0 +1,49 @@
+{
+  "id": "cerebras",
+  "platform": "Cerebras Inference",
+  "homepage": "https://cloud.cerebras.ai",
+  "country": "INTL",
+  "base_urls": {
+    "openai": "https://api.cerebras.ai/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": true,
+    "new_users_only": true,
+    "region_restriction": null,
+    "notes": "官方：$5试用额度需先绑定已验证的支付方式才激活API/Playground；不绑卡则无法使用"
+  },
+  "offers": [
+    {
+      "type": "new_user_credits",
+      "models": ["all"],
+      "quota": {
+        "amount": 5,
+        "unit": "usd",
+        "description": "$5免费试用额度，发放后30天过期，耗尽或过期后API停用"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": {
+        "rpm": null,
+        "rpd": null,
+        "notes": "按模型：inkling-2-small 15 RPM / 30K非缓存TPM / 150K总TPM / 1M TPD；gpt-oss-120b 5 RPM / 30K / 90K / 1M TPD；qwen-3.8-27b 300 RPM / 150K / 750K（无小时/日token上限）"
+      },
+      "pitfalls": [
+        "官方FAQ明确：没有永久免费档（'Is there a permanently free tier? No'）",
+        "需绑卡才能激活$5额度",
+        "额度30天过期，用尽即停",
+        "部分第三方站仍流传'1M tokens/天免费档、无需信用卡'的旧信息，与当前官方文档不符"
+      ],
+      "status": "active",
+      "source_url": "https://inference-docs.cerebras.ai/api-reference/rate-limits",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

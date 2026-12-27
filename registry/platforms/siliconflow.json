@@ -1,0 +1,49 @@
+{
+  "id": "siliconflow",
+  "platform": "硅基流动 SiliconFlow",
+  "homepage": "https://siliconflow.cn",
+  "country": "CN",
+  "base_urls": {
+    "openai": "https://api.siliconflow.cn/v1"
+  },
+  "protocols": ["openai", "anthropic"],
+  "registration": {
+    "requires_phone": true,
+    "requires_realname": true,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": null,
+    "notes": "实名认证后才能使用全部免费模型（官方Rate Limits文档明确）"
+  },
+  "offers": [
+    {
+      "type": "free_tier",
+      "models": ["all"],
+      "quota": {
+        "amount": null,
+        "unit": null,
+        "description": "平台标注为免费的模型调用免费，账单中消耗显示为0元；免费模型名单以控制台模型广场为准"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": {
+        "rpm": null,
+        "rpd": null,
+        "notes": "免费模型限流固定；收费模型按L0-L5月消费等级分层（语言模型RPM 1000-10000、TPM 5万-500万），部分模型已开启动态限流"
+      },
+      "pitfalls": [
+        "需先完成实名认证",
+        "免费模型名单动态调整：2026-12-14起XingChenAGI三款ASR模型由免费转为计费，2026-06-26起Nex-N2-Pro免费体验结束开始收费，早期Qwen3-8B等免费档已下线，勿依赖旧名单",
+        "2025-11-30后平台激励改以代金券形式发放（旧赠送余额转为代金券）",
+        "截至调研日未查证到面向新用户的固定赠送额度活动"
+      ],
+      "status": "active",
+      "source_url": "https://api-docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "nvidia-nim",
+  "platform": "NVIDIA NIM (build.nvidia.com)",
+  "homepage": "https://build.nvidia.com",
+  "country": "INTL",
+  "base_urls": {
+    "openai": "https://integrate.api.nvidia.com/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": "第三方称中国大陆需代理",
+    "notes": "NVIDIA账号（邮箱）注册即可调用免费API；base_url为既有官方惯例地址，本次页面未直接展示"
+  },
+  "offers": [
+    {
+      "type": "free_tier",
+      "models": ["all"],
+      "quota": {
+        "amount": 10000,
+        "unit": "requests",
+        "description": "免费API：10,000请求/天；build.nvidia.com上28+个Free Endpoint模型（含Nemotron、Inkling等系列）"
+      },
+      "valid_until": null,
+      "reset": "daily",
+      "rate_limits": {
+        "rpm": 40,
+        "rpd": 10000,
+        "notes": "官方页面数据（2026-12-27抓取）：Up to 40 rpm；10,000 requests per day；限速可能按模型和流量变化"
+      },
+      "pitfalls": [
+        "限速按模型和整体流量动态变化，可能触发节流",
+        "第三方站旧数据'开发者免费1000 requests'与官方当前10,000/天不符，以官方为准",
+        "高并发/生产用途需转dedicated endpoint部署"
+      ],
+      "status": "active",
+      "source_url": "https://build.nvidia.com/models",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

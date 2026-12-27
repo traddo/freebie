@@ -1,0 +1,48 @@
+{
+  "id": "cloudflare-workers-ai",
+  "platform": "Cloudflare Workers AI",
+  "homepage": "https://www.cloudflare.com/workers-ai/",
+  "country": "INTL",
+  "base_urls": {
+    "rest": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1"
+  },
+  "protocols": ["rest"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": "第三方称中国大陆可直连",
+    "notes": "Cloudflare账号即可；Workers AI同时包含在Free和Paid计划中"
+  },
+  "offers": [
+    {
+      "type": "daily_reset",
+      "models": ["all"],
+      "quota": {
+        "amount": 10000,
+        "unit": "credits",
+        "description": "每天10,000 Neurons免费（Neurons为计费单位，$0.011/1,000 Neurons；各模型token到neurons换算不同，1 neuron不等于1请求）"
+      },
+      "valid_until": null,
+      "reset": "daily",
+      "rate_limits": {
+        "rpm": null,
+        "rpd": null,
+        "notes": "官方：所有限额每日00:00 UTC重置；超出后操作报错"
+      },
+      "pitfalls": [
+        "免费额度按Neurons计，不同模型消耗差异大，小模型更耐用",
+        "官方注明部分模型需付费账单方式：@cf/moonshotai/kimi-k2.6、kimi-k2.7-code、@cf/zai-org/glm-5.2、glm-5.3、glm-5.3-flash等",
+        "原生REST API；OpenAI兼容层本次未核实"
+      ],
+      "status": "active",
+      "source_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

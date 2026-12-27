@@ -1,0 +1,48 @@
+{
+  "id": "openrouter",
+  "platform": "OpenRouter",
+  "homepage": "https://openrouter.ai",
+  "country": "INTL",
+  "base_urls": {
+    "openai": "https://openrouter.ai/api/v1"
+  },
+  "protocols": ["openai", "anthropic"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": null,
+    "notes": "邮箱/GitHub/Google等注册；:free模型无需付费即可调用；Anthropic兼容与OpenAI兼容共用同一Base URL"
+  },
+  "offers": [
+    {
+      "type": "free_tier",
+      "models": ["all"],
+      "quota": {
+        "amount": null,
+        "unit": "requests",
+        "description": "平台免费模型（模型ID以:free结尾，清单动态变化）长期可用，受每日请求数限制；注意与'个别渠道免费'区分，此为平台级免费档"
+      },
+      "valid_until": null,
+      "reset": "daily",
+      "rate_limits": {
+        "rpm": 20,
+        "rpd": 50,
+        "notes": "官方：累计充值低于$10时20 RPM / 50请求每天；累计充值不低于$10时20 RPM / 1000请求每天；key接口含free_model_daily_requests字段"
+      },
+      "pitfalls": [
+        ":free模型限速严格，未充值每天仅50次",
+        "免费模型清单与可用性动态变化，部分小provider渠道不稳定",
+        "免费档可能伴随数据使用条款（以各模型provider政策为准）"
+      ],
+      "status": "active",
+      "source_url": "https://openrouter.ai/docs/api-reference/limits",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

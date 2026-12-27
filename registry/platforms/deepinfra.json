@@ -1,0 +1,68 @@
+{
+  "id": "deepinfra",
+  "platform": "DeepInfra",
+  "homepage": "https://deepinfra.com",
+  "country": "INTL",
+  "base_urls": {
+    "openai": "https://api.deepinfra.com/v1/openai"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": "官方：Available in most countries — some regions are excluded by export regulations（出口管制排除部分国家/地区）",
+    "notes": "普通注册无通用免费档；免费额度仅通过DeepStart/Inception创业扶持计划发放（需申请审核）"
+  },
+  "offers": [
+    {
+      "type": "new_user_credits",
+      "models": ["all"],
+      "quota": {
+        "amount": 50000000000,
+        "unit": "tokens",
+        "description": "DeepStart计划：约500亿免费tokens（按DeepSeek V4 Flash价格折算），获批后1年有效"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "以账户与模型为准" },
+      "pitfalls": [
+        "非面向普通新用户：需创业公司资格——融资$250K至$10M、成立2年内、企业邮箱（拒gmail等）、有可用官网",
+        "需提交申请人工审核，可能被拒且不能重复申请",
+        "额度批准后1年过期",
+        "对个人用户基本无用，收录目的是防止'注册就送500亿tokens'的误传"
+      ],
+      "status": "active",
+      "source_url": "https://deepinfra.com/pricing",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    },
+    {
+      "type": "new_user_credits",
+      "models": ["NVIDIA Nemotron系列"],
+      "quota": {
+        "amount": 10000000000,
+        "unit": "tokens",
+        "description": "NVIDIA Inception创业扶持：100亿Nemotron tokens（约$1,000 credits，按Nemotron 3 Ultra非缓存价折算），12个月有效"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "以账户与模型为准" },
+      "pitfalls": [
+        "需NVIDIA Inception会员身份、成立5年内的公司",
+        "与DeepStart需分别/同表申请（官方称一份申请覆盖两者）",
+        "输出与非缓存输入消耗更快"
+      ],
+      "status": "active",
+      "source_url": "https://deepinfra.com/pricing",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "openai",
+  "platform": "OpenAI",
+  "homepage": "https://platform.openai.com",
+  "country": "INTL",
+  "base_urls": {
+    "openai": "https://api.openai.com/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": true,
+    "new_users_only": false,
+    "region_restriction": "区域可用列表制；platform.openai.com在本网络返回403，openai.com可达",
+    "notes": "API为按量付费，需添加支付方式；无新用户赠额活动（官方定价页未见）"
+  },
+  "offers": [
+    {
+      "type": "discount",
+      "models": ["all"],
+      "quota": {
+        "amount": null,
+        "unit": "usd",
+        "description": "ChatGPT Business付费席位附赠月度API credits：每Standard席位$20/月、每Premium席位$100/月，按workspace池化、上限$500/月；年付一次性发放全年额度"
+      },
+      "valid_until": null,
+      "reset": "monthly",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "以OpenAI账户等级为准" },
+      "pitfalls": [
+        "前提是订阅付费的ChatGPT Business，不是API新用户福利",
+        "首次发放按比例折算；未用额度在所属账期结束即过期，不可结转",
+        "官方注明'激活与资格有条件'、政策可能变更或终止",
+        "对普通个人免费用户无API赠额"
+      ],
+      "status": "active",
+      "source_url": "https://openai.com/api/pricing/",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

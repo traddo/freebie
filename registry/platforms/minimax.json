@@ -1,0 +1,66 @@
+{
+  "id": "minimax",
+  "platform": "MiniMax 开放平台",
+  "homepage": "https://platform.minimaxi.com",
+  "country": "CN",
+  "base_urls": {
+    "openai": "https://api.minimaxi.com/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": true,
+    "requires_realname": true,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": null,
+    "notes": "订阅Key走api.minimax.cn套餐体系"
+  },
+  "offers": [
+    {
+      "type": "discount",
+      "models": ["MiniMax-M3"],
+      "quota": {
+        "amount": null,
+        "unit": null,
+        "description": "M3系列『永久五折』定价（标准档输入2.10元/百万tokens、输出8.40元/百万tokens；含≤512K与>512K输入档、标准/优先服务档）"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
+      "pitfalls": [
+        "主力新模型M4无折扣（输入5元/输出20元每百万tokens）",
+        "优先服务档按标准价1.5倍计费"
+      ],
+      "status": "active",
+      "source_url": "https://platform.minimaxi.com/docs/m-plan/off-peak-offer",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    },
+    {
+      "type": "limited_promo",
+      "models": ["M Plan/Token Plan订阅用户可用的MiniMax语言模型（M4、M3.1 Flash、M3等）"],
+      "quota": {
+        "amount": null,
+        "unit": "credits",
+        "description": "闲时Token额度翻倍：每日23:00-次日09:00（北京时间）订阅额度按正常消耗的0.5倍扣除，即日2倍用量"
+      },
+      "valid_until": null,
+      "reset": "daily",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "仅限MiniMax Code平台内使用；不含积分包用量" },
+      "pitfalls": [
+        "需付费订阅M Plan/Token Plan，非免费福利",
+        "活动结束时间另行公告",
+        "平台内的DeepSeek V4.1 Flash闲时5折沿用DeepSeek官方峰谷规则"
+      ],
+      "status": "active",
+      "source_url": "https://platform.minimaxi.com/docs/m-plan/off-peak-offer",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

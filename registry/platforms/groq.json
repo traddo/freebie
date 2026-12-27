@@ -1,0 +1,48 @@
+{
+  "id": "groq",
+  "platform": "Groq",
+  "homepage": "https://console.groq.com",
+  "country": "INTL",
+  "base_urls": {
+    "openai": "https://api.groq.com/openai/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": "第三方称中国大陆可用；本网络console.groq.com被Cloudflare拦截（403）",
+    "notes": "Google/GitHub/邮箱注册，key前缀gsk_，OpenAI格式兼容"
+  },
+  "offers": [
+    {
+      "type": "free_tier",
+      "models": ["llama-3.3-70b", "llama-4-scout", "llama-4-maverick", "mixtral-8x7b", "gemma-2系列", "deepseek-r1-distill系列"],
+      "quota": {
+        "amount": null,
+        "unit": null,
+        "description": "免费档不限总量，仅有速率限制（第三方：'免费版有速率限制但不限总量'）"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": {
+        "rpm": 30,
+        "rpd": null,
+        "notes": "第三方记录（2026-06）：Llama 3.3 70B / Llama 4 Scout / Maverick 30 RPM、6000 TPM；另有第三方称约14,400请求/天（疑过期）"
+      },
+      "pitfalls": [
+        "官方限速文档本网络不可达，数字为第三方记录，可能过期",
+        "免费档模型清单随Groq模型上下架变动",
+        "groq.com当前营销页已转向企业级推理云，未展示开发者免费档信息"
+      ],
+      "status": "unverified",
+      "source_url": "https://yangmao.ai/zh/providers/groq/",
+      "source_date": "2026-12-27",
+      "confidence": "medium",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

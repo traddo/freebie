@@ -1,0 +1,255 @@
+"""Freebie CLI 子命令实现。"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import os
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from . import store
+from .registry import DEFAULT_REGISTRY_DIR, load_platforms
+from .web import STATUS_LABEL, TYPE_LABEL, serve
+
+
+def _find_platform(platform_id: str, registry_dir) -> dict | None:
+    for p in load_platforms(registry_dir):
+        if p["id"] == platform_id:
+            return p
+    return None
+
+
+def cmd_web(args) -> int:
+    serve(args.host, args.port, args.registry)
+    return 0
+
+
+def cmd_list(args) -> int:
+    keys = store.load_keys()
+    platforms = load_platforms(args.registry)
+    for p in platforms:
+        mark = "🔑" if p["id"] in keys else "  "
+        print(f"{mark} {p['id']:<26} {p['platform']}  [{p['country']}]")
+        for o in p["offers"]:
+            desc = (o.get("quota") or {}).get("description", "")
+            st = STATUS_LABEL.get(o.get("status"), o.get("status"))
+            tp = TYPE_LABEL.get(o.get("type"), o.get("type"))
+            print(f"     · [{st}] {tp}: {desc[:90]}")
+    print(f"\n共 {len(platforms)} 个平台；🔑 = 已接入。add 保存 Key，gen 生成 LiteLLM 配置。")
+    return 0
+
+
+def cmd_add(args) -> int:
+    p = _find_platform(args.platform_id, args.registry)
+    if not p:
+        print(f"未知平台 '{args.platform_id}'，查看: python3 -m freebie list")
+        return 1
+    print(f"平台: {p['platform']}")
+    for o in p["offers"]:
+        desc = (o.get("quota") or {}).get("description", "")
+        print(f"  · {TYPE_LABEL.get(o.get('type'), o.get('type'))}: {desc}")
+    if p.get("homepage"):
+        print(f"注册入口: {p['homepage']}")
+
+    api_key = args.key
+    if not api_key:
+        api_key = input("粘贴 API Key: ").strip()
+    if not api_key:
+        print("Key 为空，已取消")
+        return 1
+
+    base_url = args.base_url
+    if not base_url:
+        urls = p.get("base_urls") or {}
+        for pref in ("openai", "anthropic", "gemini"):
+            if pref in urls:
+                base_url = urls[pref]
+                break
+        else:
+            base_url = next(iter(urls.values()), None)
+
+    store.save_key(p["id"], api_key, base_url)
+    print(f"✅ 已保存到 {store.KEY_FILE}（权限 0600）")
+    if base_url:
+        print(f"   Base URL: {base_url}")
+    print(f"下一步: python3 -m freebie test {p['id']} 测连通性")
+    return 0
+
+
+def cmd_remove(args) -> int:
+    if store.remove_key(args.platform_id):
+        print(f"已移除 {args.platform_id} 的 Key")
+        return 0
+    print(f"{args.platform_id} 未接入")
+    return 1
+
+
+def cmd_test(args) -> int:
+    p = _find_platform(args.platform_id, args.registry)
+    if not p:
+        print(f"未知平台 '{args.platform_id}'")
+        return 1
+    entry = store.load_keys().get(args.platform_id)
+    if not entry:
+        print(f"{args.platform_id} 未接入，先执行 add")
+        return 1
+    base = entry.get("base_url")
+    if not base:
+        print("没有 Base URL，请重新 add 或手动编辑 keys.json")
+        return 1
+
+    urls = p.get("base_urls") or {}
+    if urls.get("rest") == base:
+        print("该平台为 REST 专属接口，暂不支持自动测试，请手动 curl 验证")
+        return 1
+    style = "anthropic" if base == urls.get("anthropic") else "openai"
+    url = base.rstrip("/") + ("/v1/models" if style == "anthropic" else "/models")
+    headers = (
+        {"x-api-key": entry["api_key"], "anthropic-version": "2023-06-01"}
+        if style == "anthropic"
+        else {"Authorization": f"Bearer {entry['api_key']}"}
+    )
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            print(f"✅ 连通正常（HTTP {r.status}）: {url}")
+            store.update_entry(
+                args.platform_id,
+                last_tested_at=datetime.date.today().isoformat(),
+                last_test_ok=True,
+            )
+            return 0
+    except urllib.error.HTTPError as e:
+        snippet = e.read(200).decode("utf-8", errors="replace")
+        print(f"❌ HTTP {e.code}: {url}\n   {snippet}")
+        store.update_entry(
+            args.platform_id,
+            last_tested_at=datetime.date.today().isoformat(),
+            last_test_ok=False,
+        )
+        return 1
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        print(f"❌ 网络错误: {e}")
+        return 1
+
+
+def _yq(s) -> str:
+    """YAML 双引号字符串转义。"""
+    return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def cmd_gen(args) -> int:
+    keys = store.load_keys()
+    if not keys:
+        print("还没有接入任何平台，先执行: python3 -m freebie add <platform-id>")
+        return 1
+    platforms = {p["id"]: p for p in load_platforms(args.registry)}
+
+    entries: list[tuple[str, str, str, str]] = []  # (model_name, model, api_key, base)
+    notes: list[str] = []
+    for pid in sorted(keys):
+        entry = keys[pid]
+        p = platforms.get(pid)
+        if not p:
+            notes.append(f"{pid}: registry 中不存在，跳过")
+            continue
+        urls = p.get("base_urls") or {}
+        base = entry.get("base_url") or next(iter(urls.values()), "")
+        if not base:
+            notes.append(f"{pid}: 无 Base URL，跳过")
+            continue
+        proto = "anthropic" if base == urls.get("anthropic") else "openai"
+        models: list[str] = []
+        for o in p.get("offers", []):
+            if o.get("status") == "expired":
+                continue
+            for m in o.get("models") or []:
+                # "all" 或带说明性括号的不是可枚举模型名
+                if m.strip().lower() == "all" or "（" in m or "(" in m:
+                    continue
+                if m not in models:
+                    models.append(m)
+        if not models:
+            notes.append(f"{pid}: 模型清单未枚举（all），需要在 LiteLLM 配置中手动补充，跳过")
+            continue
+        for m in models:
+            entries.append((m, f"{proto}/{m}", entry["api_key"], base))
+
+    if not entries:
+        print("没有可生成的模型条目：")
+        for n in notes:
+            print(" -", n)
+        return 1
+
+    out = Path(args.output)
+    lines = [
+        "# 由 `python3 -m freebie gen` 生成 —— 勿手动编辑，改 Key/平台后重新 gen",
+        "# 同名 model_name 的多条目 = LiteLLM 自动负载均衡 / fallback 渠道池",
+        "# ⚠️ 本文件含明文 API Key（已设 0600 权限）：勿提交 git、勿外传",
+        f"# 启动: pip install 'litellm[proxy]' && litellm --config {args.output}",
+        "model_list:",
+    ]
+    for model_name, model, api_key, base in entries:
+        lines += [
+            f"  - model_name: {_yq(model_name)}",
+            "    litellm_params:",
+            f"      model: {_yq(model)}",
+            f"      api_key: {_yq(api_key)}",
+            f"      api_base: {_yq(base)}",
+        ]
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    os.chmod(out, 0o600)
+    uniq = len({e[0] for e in entries})
+    print(f"✅ 已生成 {out}（{len(entries)} 个渠道、{uniq} 个模型名）")
+    for n in notes:
+        print(" - 注意:", n)
+    return 0
+
+
+def main(argv=None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    ap = argparse.ArgumentParser(
+        prog="python3 -m freebie",
+        description="Freebie 羊毛封装器：目录页 / Key 管理 / 连通性测试 / LiteLLM 配置生成",
+    )
+    sub = ap.add_subparsers(dest="cmd")
+
+    p_web = sub.add_parser("web", help="启动羊毛目录 Web 服务（默认子命令）")
+    p_web.add_argument("--host", default="127.0.0.1")
+    p_web.add_argument("--port", type=int, default=9527)
+    p_web.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
+
+    p_list = sub.add_parser("list", help="列出全部平台与优惠")
+    p_list.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
+
+    p_add = sub.add_parser("add", help="保存某平台的 API Key")
+    p_add.add_argument("platform_id")
+    p_add.add_argument("--key", help="Key（缺省时交互输入）")
+    p_add.add_argument("--base-url", dest="base_url", help="覆盖默认 Base URL")
+    p_add.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
+
+    p_rm = sub.add_parser("remove", help="移除已保存的 Key")
+    p_rm.add_argument("platform_id")
+
+    p_test = sub.add_parser("test", help="测试已保存 Key 的连通性")
+    p_test.add_argument("platform_id")
+    p_test.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
+
+    p_gen = sub.add_parser("gen", help="生成 LiteLLM 配置（litellm-config.yaml）")
+    p_gen.add_argument("--output", default="litellm-config.yaml")
+    p_gen.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
+
+    if not argv:
+        argv = ["web"]
+    args = ap.parse_args(argv)
+    dispatch = {
+        "web": cmd_web,
+        "list": cmd_list,
+        "add": cmd_add,
+        "remove": cmd_remove,
+        "test": cmd_test,
+        "gen": cmd_gen,
+    }
+    return dispatch[args.cmd](args)

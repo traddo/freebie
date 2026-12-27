@@ -1,0 +1,67 @@
+{
+  "id": "upstage",
+  "platform": "Upstage (Solar)",
+  "homepage": "https://upstage.ai",
+  "country": "INTL",
+  "base_urls": {
+    "openai": "https://api.upstage.ai/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": null,
+    "notes": "韩国厂商；注册要求与API地址未能在本网络官方核实（docs站不可达），base_url为既有资料"
+  },
+  "offers": [
+    {
+      "type": "limited_promo",
+      "models": ["Solar Mini 4.5"],
+      "quota": {
+        "amount": null,
+        "unit": null,
+        "description": "官方横幅：'Solar Mini 4.5 is now live. Get 70% off through Jan 6 (UTC)'——即七折出售（30% off按中文习惯易混淆，英文70% off=付30%）"
+      },
+      "valid_until": "2027-01-06",
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "官方定价页：Tier 1 limits为默认档" },
+      "pitfalls": [
+        "英文'70% off'意为减免70%（即中文3折），实际折扣以下单页为准",
+        "仅折扣，Upstage无长期免费档（定价页未见free tier）",
+        "页面未写年份，2027-01-06为按当前日期推断",
+        "base_url与OpenAI兼容性未官方核实"
+      ],
+      "status": "active",
+      "source_url": "https://upstage.ai/pricing",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    },
+    {
+      "type": "discount",
+      "models": ["all"],
+      "quota": {
+        "amount": null,
+        "unit": null,
+        "description": "官方定价页Benefits：预付费金额+10% bonus credits"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
+      "pitfalls": [
+        "需先预付费，属于充值赠送而非免费额度",
+        "另有contributor mode阶梯折扣（价格表中c-*档，至2027-01-18等），规则细节在console.upstage.ai文档，本网络未核实"
+      ],
+      "status": "active",
+      "source_url": "https://upstage.ai/pricing",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

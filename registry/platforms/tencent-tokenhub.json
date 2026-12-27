@@ -1,0 +1,46 @@
+{
+  "id": "tencent-tokenhub",
+  "platform": "腾讯云大模型服务平台 TokenHub（原腾讯混元服务入口）",
+  "homepage": "https://cloud.tencent.com/product/tokenhub",
+  "country": "CN",
+  "base_urls": {
+    "openai": "https://tokenhub.tencentmaas.com/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": true,
+    "requires_realname": true,
+    "requires_card": false,
+    "new_users_only": true,
+    "region_restriction": null,
+    "notes": "需注册腾讯云账号并完成实名认证（官方快速入门文档明确）；免费体验包每个主账号每模型限领一次"
+  },
+  "offers": [
+    {
+      "type": "new_user_credits",
+      "models": ["all"],
+      "quota": {
+        "amount": 1000000,
+        "unit": "tokens",
+        "description": "每个语言模型/多模态理解模型100万Tokens免费体验额度，有效期1年；视频生成送50积分、3D生成送100-500积分（按模型）"
+      },
+      "valid_until": "2026-12-31",
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
+      "pitfalls": [
+        "本期活动截至2026-12-31，是否延续以页面展示/官方公告为准（文档更新于2026-12-24，收录与使用前务必再核对）",
+        "额度从领取时起算1年，过期未用自动失效",
+        "免费额度用尽且未开启后付费时服务自动停止",
+        "免费额度不可转让、不可叠加、不可兑现",
+        "首次调用时平台可自动帮用户领取（限支持免费体验的模型）"
+      ],
+      "status": "active",
+      "source_url": "https://cloud.tencent.com/document/product/1823/130053",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

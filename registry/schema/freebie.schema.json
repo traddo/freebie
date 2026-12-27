@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/your-org/freebie/registry/schema/freebie.schema.json",
+  "title": "WoolPlatform",
+  "description": "单个平台的免费/优惠额度（羊毛）记录。每个平台一个 JSON 文件，放在 registry/platforms/<id>.json。",
+  "type": "object",
+  "required": ["id", "platform", "country", "protocols", "registration", "offers", "updated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "平台唯一 slug，同时作为文件名"
+    },
+    "platform": {
+      "type": "string",
+      "description": "平台展示名"
+    },
+    "homepage": {
+      "type": "string",
+      "description": "官网"
+    },
+    "country": {
+      "enum": ["CN", "INTL"],
+      "description": "CN=国内平台，INTL=海外平台"
+    },
+    "base_urls": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "按协议区分的 Base URL，键与 protocols 对应",
+      "properties": {
+        "openai": { "type": "string" },
+        "anthropic": { "type": "string" },
+        "gemini": { "type": "string" },
+        "rest": { "type": "string" }
+      }
+    },
+    "protocols": {
+      "type": "array",
+      "items": { "enum": ["openai", "anthropic", "gemini", "rest"] },
+      "minItems": 1,
+      "description": "协议兼容性"
+    },
+    "registration": {
+      "type": "object",
+      "required": ["new_users_only"],
+      "additionalProperties": false,
+      "properties": {
+        "requires_phone": { "type": "boolean", "description": "需要手机号" },
+        "requires_realname": { "type": "boolean", "description": "需要实名认证" },
+        "requires_card": { "type": "boolean", "description": "需要绑卡" },
+        "new_users_only": { "type": "boolean", "description": "优惠仅限新用户" },
+        "region_restriction": { "type": ["string", "null"], "description": "地域限制说明，如'仅中国大陆手机号'" },
+        "notes": { "type": "string" }
+      }
+    },
+    "offers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/offer" }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date",
+      "description": "本记录最近一次核对日期"
+    }
+  },
+  "$defs": {
+    "offer": {
+      "type": "object",
+      "required": ["type", "models", "quota", "status", "source_url", "source_date", "confidence", "verified"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": ["free_tier", "daily_reset", "new_user_credits", "limited_promo", "discount"],
+          "description": "优惠类型：长期免费档/每日重置/新用户赠送/限时活动/折扣"
+        },
+        "models": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "description": "适用模型；通用则 [\"all\"]"
+        },
+        "quota": {
+          "type": "object",
+          "required": ["description"],
+          "additionalProperties": false,
+          "properties": {
+            "amount": { "type": ["number", "null"] },
+            "unit": { "enum": ["tokens", "requests", "credits", "usd", null] },
+            "description": { "type": "string", "description": "人类可读额度，如 '50万 token'、'2000 请求/天'" }
+          }
+        },
+        "valid_until": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "到期日；null 表示长期有效或未确认"
+        },
+        "reset": {
+          "enum": ["none", "daily", "monthly"],
+          "description": "重置规则"
+        },
+        "rate_limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rpm": { "type": ["number", "null"] },
+            "rpd": { "type": ["number", "null"] },
+            "notes": { "type": "string" }
+          }
+        },
+        "pitfalls": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "已知坑点"
+        },
+        "status": {
+          "enum": ["active", "unverified", "expired"],
+          "description": "active=已核对当前有效；unverified=未核对；expired=已结束"
+        },
+        "source_url": {
+          "type": "string",
+          "description": "来源链接（官方文档优先）"
+        },
+        "source_date": {
+          "type": "string",
+          "format": "date",
+          "description": "查证来源的日期"
+        },
+        "confidence": {
+          "enum": ["high", "medium", "low"],
+          "description": "high=官方文档直接确认；medium=第三方转载；low=旧信息或传闻"
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "是否有人实际注册并调用成功过"
+        },
+        "verified_date": {
+          "type": ["string", "null"],
+          "format": "date"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "alibaba-bailian",
+  "platform": "阿里百炼（Model Studio / DashScope）",
+  "homepage": "https://bailian.console.aliyun.com",
+  "country": "CN",
+  "base_urls": {
+    "openai": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  },
+  "protocols": ["openai", "anthropic"],
+  "registration": {
+    "requires_phone": true,
+    "requires_realname": true,
+    "requires_card": false,
+    "new_users_only": true,
+    "region_restriction": "免费额度仅华北2（北京）地域模型享有",
+    "notes": "未完成实名认证不发放免费额度；同一实名主体（含同证件/手机号/邮箱关联账号）仅可领取一次。官方建议迁移至业务空间专属域名 https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1，旧域名仍可用"
+  },
+  "offers": [
+    {
+      "type": "new_user_credits",
+      "models": ["all"],
+      "quota": {
+        "amount": 1000000,
+        "unit": "tokens",
+        "description": "每个模型100万Token（输入+输出共用），不同模型额度相互独立；带日期快照版与最新版各算独立模型；以控制台展示为准"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "官方文档未给出统一RPM/TPM，按模型不同" },
+      "pitfalls": [
+        "有效期90天（2025-09-08前开通的用户可能不足90天），到期作废、不补发不重置",
+        "仅抵扣实时推理；Batch调用、模型调优、模型部署、自定义模型、OSS存储等不支持抵扣",
+        "仅北京地域有免费额度",
+        "额度用完后未开『免费额度用完即停』会自动转按量付费扣费（可开启安心模式，耗尽返回403 AllocationQuota.FreeTierOnly）",
+        "主账号与RAM子账号共享额度",
+        "Token Plan/Coding Plan专属API Key不消耗免费额度"
+      ],
+      "status": "active",
+      "source_url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

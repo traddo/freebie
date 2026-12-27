@@ -1,0 +1,65 @@
+{
+  "id": "together-ai",
+  "platform": "Together AI",
+  "homepage": "https://www.together.ai",
+  "country": "INTL",
+  "base_urls": {
+    "openai": "https://api.together.xyz/v1"
+  },
+  "protocols": ["openai"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": "中国大陆需代理/海外网络（第三方）",
+    "notes": "Google/GitHub/邮箱注册；$5注册赠送为第三方信息，未官方核实"
+  },
+  "offers": [
+    {
+      "type": "free_tier",
+      "models": ["Ternary Bonsai 27B"],
+      "quota": {
+        "amount": null,
+        "unit": "tokens",
+        "description": "官方定价页标注该模型输入/输出均为Free（$0/M tokens）"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "以平台通用限速为准，官方定价页未单列" },
+      "pitfalls": [
+        "免费模型仅此一款（官方定价页核实），清单可能变动",
+        "第三方称FLUX.1 Schnell图片生成完全免费，但当前官方定价页未见FLUX条目，疑已下线"
+      ],
+      "status": "active",
+      "source_url": "https://www.together.ai/pricing",
+      "source_date": "2026-12-27",
+      "confidence": "high",
+      "verified": false,
+      "verified_date": null
+    },
+    {
+      "type": "new_user_credits",
+      "models": ["all"],
+      "quota": {
+        "amount": 5,
+        "unit": "usd",
+        "description": "注册送$5免费额度（第三方记录，2026-06）"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "按模型而定" },
+      "pitfalls": [
+        "$5赠送未在官方定价页核实，仅第三方信息，可能已调整",
+        "第三方页面模型清单陈旧（仍列Llama 3.3/DeepSeek V3时代）"
+      ],
+      "status": "unverified",
+      "source_url": "https://yangmao.ai/zh/providers/together/",
+      "source_date": "2026-12-27",
+      "confidence": "low",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

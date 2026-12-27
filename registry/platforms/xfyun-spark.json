@@ -1,0 +1,45 @@
+{
+  "id": "xfyun-spark",
+  "platform": "科大讯飞开放平台（星火/星辰MaaS）",
+  "homepage": "https://www.xfyun.cn",
+  "country": "CN",
+  "base_urls": {
+    "openai": "https://tokens.xf-yun.com/v1"
+  },
+  "protocols": ["openai", "anthropic"],
+  "registration": {
+    "requires_phone": true,
+    "requires_realname": true,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": null,
+    "notes": "正式商用需先完成实名认证（个人/企业）；免费额度需在产品页面手动领取"
+  },
+  "offers": [
+    {
+      "type": "limited_promo",
+      "models": ["星火大模型系列（Spark X2.5等）"],
+      "quota": {
+        "amount": null,
+        "unit": "tokens",
+        "description": "官方文档指引『前往产品页面领取免费额度』，具体赠送量未在文档公示，以领取页为准"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": { "rpm": null, "rpd": null, "notes": "推理接口统一支持并发20路（官方计费说明）" },
+      "pitfalls": [
+        "免费额度具体数字未能从官方页面确认（产品页为JS渲染），领取前以控制台为准",
+        "星火WebAPI走WebSocket（wss://spark-api.xf-yun.com），非OpenAI HTTP格式",
+        "Max版本套餐已于2026-03-10下线，授权用量并入Ultra（X1.5）",
+        "星辰MaaS的Coding Plan好友邀请活动已于2026-07-02下线"
+      ],
+      "status": "active",
+      "source_url": "https://www.xfyun.cn/doc/spark/Web.html",
+      "source_date": "2026-12-27",
+      "confidence": "medium",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}

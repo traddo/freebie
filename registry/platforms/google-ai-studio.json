@@ -1,0 +1,49 @@
+{
+  "id": "google-ai-studio",
+  "platform": "Google Gemini API (AI Studio)",
+  "homepage": "https://aistudio.google.com",
+  "country": "INTL",
+  "base_urls": {
+    "gemini": "https://generativelanguage.googleapis.com"
+  },
+  "protocols": ["gemini", "openai"],
+  "registration": {
+    "requires_phone": false,
+    "requires_realname": false,
+    "requires_card": false,
+    "new_users_only": false,
+    "region_restriction": "无官方区域限制；中国大陆直连不稳定，需代理（第三方观察）",
+    "notes": "Google账号登录AI Studio即得API key，免费档绑定项目；OpenAI兼容端点地址本次未核实"
+  },
+  "offers": [
+    {
+      "type": "free_tier",
+      "models": ["gemini-3.1-pro", "gemini-3.1-flash", "gemini-3.1-flash-lite"],
+      "quota": {
+        "amount": null,
+        "unit": null,
+        "description": "长期免费档，无总量额度，仅按模型设RPM/RPD速率限制；以AI Studio项目配额页为准"
+      },
+      "valid_until": null,
+      "reset": "none",
+      "rate_limits": {
+        "rpm": 15,
+        "rpd": null,
+        "notes": "第三方记录（2026-06）：Flash约15 RPM、Flash Lite约30 RPM、Pro受限；官方限速页本网络不可达，RPD未确认"
+      },
+      "pitfalls": [
+        "官方限速数字均为第三方记录，可能过期",
+        "Google长期政策：免费档数据会被用于产品改进/训练",
+        "免费档配额按模型/地区/项目动态调整",
+        "中国大陆需代理，直连不稳定"
+      ],
+      "status": "unverified",
+      "source_url": "https://yangmao.ai/zh/providers/gemini/",
+      "source_date": "2026-12-27",
+      "confidence": "medium",
+      "verified": false,
+      "verified_date": null
+    }
+  ],
+  "updated_at": "2026-12-27"
+}
