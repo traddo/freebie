@@ -8,6 +8,7 @@ litellm>=1.115 数据库功能（含 spend tracking）仅支持 PostgreSQL，
 from __future__ import annotations
 
 import json
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -82,6 +83,21 @@ def aggregate(log_path, days: int = 7) -> list[dict] | None:
     return out
 
 
+def probe_openrouter(api_key: str) -> dict:
+    """OpenRouter key API：GET /api/v1/key 返回该 key 的用量与限制（含免费模型每日请求数）。"""
+    req = urllib.request.Request(
+        "https://openrouter.ai/api/v1/key",
+        headers={"Authorization": f"Bearer {api_key}"},
+    )
+    with urllib.request.urlopen(req, timeout=15) as r:
+        payload = json.loads(r.read().decode("utf-8"))
+    return payload.get("data", payload)
+
+
+# 平台 id → 实时配额探测函数（"能取就取"；平台暴露配额 API 才加适配器）
+PROBES = {"openrouter": probe_openrouter}
+
+
 def cmd_usage(args) -> int:
     log = Path(args.log) if args.log else DEFAULT_LOG
     rows = aggregate(log, days=args.days)
@@ -116,6 +132,17 @@ def cmd_usage(args) -> int:
             )
             if r.get("last_error"):
                 print(f"      最近错误: {r['last_error']}")
+
+    # 实时配额探测（仅暴露配额 API 的平台）
+    for pid, entry in sorted(keys.items()):
+        probe = PROBES.get(pid)
+        if not probe or not entry.get("api_key"):
+            continue
+        try:
+            info = probe(entry["api_key"])
+            print(f"\n实时配额 · {pid}: {json.dumps(info, ensure_ascii=False)[:300]}")
+        except Exception as e:  # 网络探测：失败只提示，不中断其余输出
+            print(f"\n实时配额 · {pid}: 探测失败（{e}）")
 
     ref = []
     for p in platforms:

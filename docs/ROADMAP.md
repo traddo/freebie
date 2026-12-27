@@ -13,7 +13,7 @@
 - [x] 端到端验证通过：litellm 1.115.1 真实 proxy 启动 → 假 Key 401 请求 → 回调落 JSONL（api_base 平台归因正确）→ `freebie usage` 聚合正确
   - 踩坑 1：litellm≥1.115 无 master key 拒绝启动 → gen 自动生成随机 master_key
   - 踩坑 2：CustomLogger 的 async 方法不委托 sync，proxy 只触发 `async_log_*_event` → 已两套都覆写
-- [ ] `usage` 对 OpenRouter 做 key API 实时探测（free_model_daily_requests）——"能取就取"的第一家
+- [x] `usage` 对 OpenRouter 做 key API 实时探测（GET /api/v1/key）——"能取就取"第一家；PROBES 表按平台 id 扩展，探测失败只提示不中断
 
 ## 接口完善（所有供应商接口设计完）
 
