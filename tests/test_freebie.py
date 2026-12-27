@@ -60,5 +60,70 @@ class TestHelpers(unittest.TestCase):
         self.assertIsNone(_litellm_proto("u4", urls))
 
 
+class TestGenExpiry(unittest.TestCase):
+    """限时型优惠到点自动剔除：gen 应跳过 valid_until 已过去的 offer。"""
+
+    def test_expired_offer_skipped(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest import mock
+
+        from freebie import cli, store
+
+        platform = {
+            "id": "testplat",
+            "platform": "测试平台",
+            "country": "CN",
+            "base_urls": {"openai": "https://example.com/v1"},
+            "protocols": ["openai"],
+            "registration": {"new_users_only": False},
+            "offers": [
+                {
+                    "type": "limited_promo",
+                    "models": ["m-dead"],
+                    "quota": {"description": "已过期优惠"},
+                    "status": "active",
+                    "valid_until": "2020-01-01",
+                    "source_url": "https://example.com",
+                    "source_date": "2026-01-01",
+                    "confidence": "high",
+                    "verified": False,
+                },
+                {
+                    "type": "free_tier",
+                    "models": ["m-alive"],
+                    "quota": {"description": "有效优惠"},
+                    "status": "active",
+                    "valid_until": None,
+                    "source_url": "https://example.com",
+                    "source_date": "2026-01-01",
+                    "confidence": "high",
+                    "verified": False,
+                },
+            ],
+            "updated_at": "2026-12-27",
+        }
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            reg = tdp / "platforms"
+            reg.mkdir()
+            (reg / "testplat.json").write_text(json.dumps(platform), encoding="utf-8")
+            keys = tdp / "keys.json"
+            keys.write_text(
+                json.dumps({"testplat": {"api_key": "sk-x", "base_url": "https://example.com/v1"}}),
+                encoding="utf-8",
+            )
+            out = tdp / "out.yaml"
+            args = SimpleNamespace(registry=str(reg), output=str(out))
+            with mock.patch.object(store, "KEY_FILE", keys):
+                rc = cli.cmd_gen(args)
+            self.assertEqual(rc, 0)
+            text = out.read_text(encoding="utf-8")
+            self.assertNotIn("m-dead", text)
+            self.assertIn("m-alive", text)
+
+
 if __name__ == "__main__":
     unittest.main()

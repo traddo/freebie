@@ -161,6 +161,7 @@ def cmd_gen(args) -> int:
 
     entries: list[tuple[str, str, str, str]] = []  # (model_name, model, api_key, base)
     notes: list[str] = []
+    n_expired = 0
     for pid in sorted(keys):
         entry = keys[pid]
         p = platforms.get(pid)
@@ -177,8 +178,13 @@ def cmd_gen(args) -> int:
             notes.append(f"{pid}: REST 专属接口，LiteLLM 暂不支持直连，跳过")
             continue
         models: list[str] = []
+        today = datetime.date.today().isoformat()
         for o in p.get("offers", []):
             if o.get("status") == "expired":
+                continue
+            vu = o.get("valid_until")
+            if vu and vu < today:  # ISO 日期字符串可直接比较
+                n_expired += 1
                 continue
             for m in o.get("models") or []:
                 # "all" 或带说明性括号的不是可枚举模型名
@@ -192,6 +198,8 @@ def cmd_gen(args) -> int:
         for m in models:
             entries.append((m, f"{proto}/{m}", entry["api_key"], base))
 
+    if n_expired:
+        notes.append(f"另有 {n_expired} 条优惠因 valid_until 已过期被自动剔除")
     if not entries:
         print("没有可生成的模型条目：")
         for n in notes:

@@ -1,0 +1,33 @@
+# ROADMAP / 开发 backlog
+
+> 2026-12-27 用户授权夜间自主开发：继续开发直到核心功能全部完成并通过测试。
+> 每轮 loop 勾选已完成项；标 [HUMAN] 的需要用户参与，不阻塞其余工作。
+
+## 温度计（用户指定方案：限速多家并用 / 限时到点换 / token 尽量取、不能则自累计）
+
+- [x] 限速型多家并用：gen 生成同名多渠道 + LiteLLM 路由（routing_strategy/cooldown/allowed_fails 已写入配置）
+- [ ] 限时型到点换：gen 自动剔除 valid_until 已过期的优惠（本轮实现中）
+- [ ] gen 配置加 LiteLLM `database_url`（sqlite），让 spend tracking 落库
+- [ ] 新增 `freebie usage` 命令：stdlib sqlite3 读 LiteLLM 库，按平台/模型聚合 token 用量，对照 registry 额度显示（token 型自累计）
+- [ ] `usage` 对 OpenRouter 做 key API 实时探测（free_model_daily_requests）——"能取就取"的第一家
+
+## 接口完善（所有供应商接口设计完）
+
+- [ ] 调研 Cloudflare Workers AI / Jina 的 OpenAI 兼容端点，补全 rest 平台的 base_urls
+- [ ] 网络允许时复核 medium 置信度条目（Gemini/Groq/Mistral/Jina 官方文档），能升级则升级
+- [HUMAN] scnet（超算互联网）API Base URL：公开页面未公布，需注册后在控制台确认
+
+## 质量与发布
+
+- [ ] 新功能单元测试（gen 过期剔除、usage 聚合）
+- [ ] quickstart / README 更新：usage 命令、温度计说明、"醒来 5 分钟启用"流程
+- [ ] 终检：全量测试 + registry 校验 + 推送 GitHub
+- [HUMAN] 用户注册 2~3 个平台（建议智谱 / NVIDIA NIM / Cloudflare，均免绑卡）→ `freebie add` → `test` 通过 → 标 `verified`
+- [HUMAN] 旧提交（75aa5e4、d6e7143）署名是否从 Claude Code 改写为 Qwen4（需强推，待确认）
+
+## 醒来后的启用流程（预告）
+
+1. 注册想用的平台，拿 API Key；
+2. `python3 -m freebie add <platform-id>` → `python3 -m freebie test <platform-id>`；
+3. `python3 -m freebie gen` → `litellm --config litellm-config.yaml`；
+4. Agent/Bot 指向 `http://127.0.0.1:4000`（LiteLLM 端点）即可，用量看 `python3 -m freebie usage`。
