@@ -11,7 +11,8 @@ litellm-config.yaml
 # Python 构建产物
 *.egg-info/
 build/
-dist/  # build_registry.py 产物（发布走 GitHub Releases，不入库）
+# build_registry.py 产物（发布走 GitHub Releases，不入库）
+dist/
 
 # 系统文件
 .DS_Store
