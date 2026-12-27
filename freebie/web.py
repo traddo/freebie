@@ -77,6 +77,7 @@ details.api code{background:#f0f2f4;padding:1px 6px;border-radius:6px;font-size:
 .src a{color:var(--acc)}
 .connect{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
 .connect .key-input{flex:1;min-width:200px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.connect .base-input{flex:0.7;min-width:150px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:12px}
 .conn-status{font-size:12px;color:var(--sub);word-break:break-all}
 .conn-status.ok{color:#1e7a3c}
 .conn-status.err{color:#b03a3a}
@@ -154,7 +155,8 @@ document.addEventListener('click', async (ev) => {
     if (!api_key) { status.textContent = '请先粘贴 Key'; status.className = 'conn-status err'; return; }
     status.textContent = '保存中…';
     try {
-      const j = await postJSON('/api/keys', { platform_id: pid, api_key });
+      const base_url = card.querySelector('.base-input').value.trim();
+      const j = await postJSON('/api/keys', { platform_id: pid, api_key, base_url: base_url || undefined });
       status.textContent = j.message || '';
       status.className = 'conn-status ' + (j.ok ? 'ok' : 'err');
       if (j.ok) { input.value = ''; markConnected(card); }
@@ -328,6 +330,7 @@ def _render_platform(p: dict, connected: set | None = None) -> str:
     <div class="actions">{reg_btn}</div>
     <div class="connect">
       <input type="password" class="key-input" placeholder="粘贴 API Key（仅存本机 ~/.config/freebie）">
+      <input type="text" class="base-input" placeholder="Base URL 覆盖（可选）">
       <button class="btn" data-act="save">保存</button>
       <button class="btn ghost" data-act="test">测试</button>
       <span class="conn-status"></span>

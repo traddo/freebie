@@ -8,6 +8,7 @@
     "openai": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1"
   },
   "protocols": ["rest", "openai"],
+  "verify_url": "https://api.cloudflare.com/client/v4/user/tokens/verify",
   "registration": {
     "requires_phone": false,
     "requires_realname": false,

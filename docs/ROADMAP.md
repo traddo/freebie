@@ -26,6 +26,7 @@
 
 - [x] 新功能单元测试（TestGenExpiry 过期剔除、TestUsage JSONL 聚合、协议映射含共用 URL 用例）
 - [x] Web 接入入口（2026-12-27 用户需求）：卡片内粘贴 Key / 保存 / 测试；新增 GET·POST·DELETE /api/keys 与 POST /api/test；探测逻辑抽到 freebie/connect.py 供 CLI 与 Web 共用；NVIDIA/Cloudflare 注册入口 URL 已核实并写入 registry
+- [x] Cloudflare 类平台自动测试：schema 新增 verify_url（平台级凭据校验端点），probe_key 优先 verify、占位符 Base URL 不再卡死；gen 跳过含占位符的条目；网页卡片支持 Base URL 覆盖输入
 - [x] quickstart 已更新（usage 台账、pip install -e .、master_key 说明、醒来启用流程）；README 补 usage 命令
 - [ ] 终检：全量测试 + registry 校验 + 推送 GitHub
 - [HUMAN] 用户注册 2~3 个平台（建议智谱 / NVIDIA NIM / Cloudflare，均免绑卡）→ `freebie add` → `test` 通过 → 标 `verified`

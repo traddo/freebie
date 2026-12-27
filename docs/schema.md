@@ -13,6 +13,7 @@ Schema：`registry/schema/freebie.schema.json`（JSON Schema draft 2020-12）。
 | `country` | ✅ | `CN` = 国内，`INTL` = 海外 |
 | `base_urls` | | 按协议区分的 Base URL，键为 `openai` / `anthropic` / `gemini` / `rest`。平台未公开 API 地址时可省略，核实后补 |
 | `protocols` | ✅ | 协议兼容列表（枚举同上） |
+| `verify_url` | | 可选：平台级凭据校验端点（GET + Bearer），如 Cloudflare `/user/tokens/verify`；`probe_key` 优先用它验证 Token 有效性，通过即视为 Key 有效 |
 | `registration` | ✅ | 注册要求，见下 |
 | `offers` | ✅ | 优惠条目数组，至少 1 条 |
 | `updated_at` | ✅ | 最近一次核对日期（YYYY-MM-DD） |

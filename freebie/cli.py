@@ -138,6 +138,9 @@ def cmd_gen(args) -> int:
         if not base:
             notes.append(f"{pid}: 无 Base URL，跳过")
             continue
+        if "{" in base:
+            notes.append(f"{pid}: Base URL 含占位符，先用 add --base-url 填完整地址，跳过")
+            continue
         proto = _litellm_proto(base, urls)
         if proto is None:
             notes.append(f"{pid}: REST 专属接口，LiteLLM 暂不支持直连，跳过")

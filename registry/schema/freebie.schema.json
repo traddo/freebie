@@ -36,6 +36,10 @@
         "rest": { "type": "string" }
       }
     },
+    "verify_url": {
+      "type": "string",
+      "description": "可选：平台级凭据校验端点（GET + Bearer），如 Cloudflare /user/tokens/verify；probe_key 优先用它验证 Token 有效性，通过即视为 Key 有效"
+    },
     "protocols": {
       "type": "array",
       "items": { "enum": ["openai", "anthropic", "gemini", "rest"] },
