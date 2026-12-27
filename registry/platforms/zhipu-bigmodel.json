@@ -31,7 +31,8 @@
       "pitfalls": [
         "免费模型名单以官方定价页为准，会随新版本发布调整",
         "旗舰模型（GLM-5.x等）为付费",
-        "2026-12-27 实测：GLM-4.7-Flash 调用成功（HTTP 200，41 tokens）；该模型为推理型，max_tokens 过小会被 reasoning_tokens 占满导致正文为空，建议设 ≥256"
+        "2026-12-27 实测：GLM-4.7-Flash 调用成功（HTTP 200，41 tokens）；该模型为推理型，max_tokens 过小会被 reasoning_tokens 占满导致正文为空，建议设 ≥256",
+        "2026-12-27 实测：免费档高峰期会拥塞（429『该模型当前访问量过大』），建议经 freebie 配多渠道池（LiteLLM 失败自动切换冷却）"
       ],
       "status": "active",
       "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing",

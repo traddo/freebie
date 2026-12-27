@@ -33,7 +33,8 @@
 - [x] 模型选择：已接入卡片勾选模型 → 保存（POST /api/models，按免费清单校验）→ gen 只收录勾选模型；`enumerable_models()` 口径由 gen 与网页共用（含过期/"all"剔除）；默认全不勾（2026-12-27 用户要求）：未勾选平台被 gen 跳过，新增 `freebie models` CLI 命令
 - [x] 数据发布/缓存分离（2026-12-27 用户定分工：数据由维护者更新，用户拉取）：`freebie update` 拉 GitHub Releases 整合数据 → `~/.config/freebie/registry` 缓存优先于仓库自带；`scripts/build_registry.py` 构建；发布流程写入 contributing.md
 - [x] 已接入卡片状态：测试通过不再展示注册/填 Key 流程（✅ 徽章 + 更换 Key 折叠区 + 模型选择为主操作）
-- [x] Cloudflare 模型可选（2026-12-27）：对照官方目录页枚举 18 个通用对话模型（剔除审核/嵌入/图像/语音/翻译与需付费的 glm-5.3）；litellm E2E 实测 chat 调用成功并落 usage 台账；整合数据已重新发布
+- [x] Cloudflare 模型可选（2026-12-27）：目录页 57 模型 → 两级筛选（任务类型 + 免费计划实测）收录 12 个可用模型；litellm E2E 实测 chat 调用成功并落 usage 台账；整合数据已重新发布
+- [x] gen 统一模型名（2026-12-27 用户要求）：`--alias` 默认 `freebie`，全部勾选渠道在该名下组成池（自动负载均衡/故障切换），具体模型名仍可用；实测池路由成功，并暴露智谱高峰 429 拥塞（已入 pitfalls，建议多渠道并用）
 - [x] Cloudflare 实测 verified（2026-12-27，全库第一条：真实 chat 调用成功，gemma-4-26b 耗 0.65 neurons）
 - [x] 智谱实测 verified（2026-12-27，第二条：GLM-4.7-Flash 真实 chat 调用成功）
 - [HUMAN-受阻] NVIDIA NIM：收不到手机验证码，暂缓（可换时段/找语音验证码重试；不影响核心功能）
