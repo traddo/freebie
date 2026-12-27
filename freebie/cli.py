@@ -72,7 +72,7 @@ def cmd_add(args) -> int:
     print(f"✅ 已保存到 {store.KEY_FILE}（权限 0600）")
     if base_url:
         print(f"   Base URL: {base_url}")
-    print(f"下一步: python3 -m freebie test {p['id']} 测连通性；在网页卡片勾选要用的模型（默认全部免费模型）")
+    print(f"下一步: python3 -m freebie test {p['id']} 测连通性；网页或 freebie models {p['id']} 勾选要用的模型（只收勾选项）")
     return 0
 
 
@@ -145,6 +145,33 @@ def cmd_update(args) -> int:
     return 0
 
 
+def cmd_models(args) -> int:
+    """查看 / 设置某平台进 gen 的模型（与网页「模型选择」等价）。"""
+    p = _find_platform(args.platform_id, resolve_registry_dir(args.registry))
+    if not p:
+        print(f"未知平台 '{args.platform_id}'")
+        return 1
+    available = enumerable_models(p)
+    if not args.models:
+        entry = store.load_keys().get(args.platform_id) or {}
+        cur = entry.get("models") or []
+        print(f"可用模型（{len(available)} 个）：")
+        for m in available:
+            print(f"  [{'✓' if m in cur else ' '}] {m}")
+        print(f"当前勾选：{'、'.join(cur) if cur else '（无——gen 会跳过该平台）'}")
+        return 0
+    if args.platform_id not in store.load_keys():
+        print("该平台未接入，先执行 add")
+        return 1
+    bad = [m for m in args.models if m not in available]
+    if bad:
+        print(f"以下模型不在免费清单中：{'、'.join(bad)}")
+        return 1
+    store.update_entry(args.platform_id, models=list(args.models))
+    print(f"✅ 已勾选 {len(args.models)} 个模型：{'、'.join(args.models)}")
+    return 0
+
+
 def _litellm_proto(base: str, urls: dict) -> str | None:
     """把 Base URL 映射到 LiteLLM 的模型前缀；REST 专属接口返回 None。
 
@@ -197,17 +224,19 @@ def cmd_gen(args) -> int:
             vu = o.get("valid_until")
             if o.get("status") != "expired" and vu and vu < today:  # ISO 日期字符串可直接比较
                 n_expired += 1
-        models = enumerable_models(p, today)
-        sel = entry.get("models") or []  # 网页「模型选择」保存的子集；未设置=全部
-        if sel:
-            models = [m for m in models if m in set(sel)]
-            if not models:
-                notes.append(f"{pid}: 网页勾选的模型均不可用（已过期或未枚举），跳过")
-                continue
-            notes.append(f"{pid}: 按网页勾选使用 {len(models)} 个模型")
-        if not models:
+        available = enumerable_models(p, today)
+        if not available:
             notes.append(f"{pid}: 模型清单未枚举（all），需要在 LiteLLM 配置中手动补充，跳过")
             continue
+        sel = entry.get("models") or []  # 模型选择（网页勾选 / freebie models）；未选=不收录
+        if not sel:
+            notes.append(f"{pid}: 未选择模型（网页勾选或 freebie models {pid}），跳过")
+            continue
+        models = [m for m in available if m in set(sel)]
+        if not models:
+            notes.append(f"{pid}: 勾选的模型均不可用（已过期或未枚举），跳过")
+            continue
+        notes.append(f"{pid}: 按勾选使用 {len(models)} 个模型")
         for m in models:
             entries.append((m, f"{proto}/{m}", entry["api_key"], base))
 
@@ -297,6 +326,11 @@ def main(argv=None) -> int:
     p_test.add_argument("platform_id")
     p_test.add_argument("--registry", default=None, help="registry 数据目录（默认：freebie update 缓存优先，否则仓库自带）")
 
+    p_mod = sub.add_parser("models", help="查看/设置进 gen 的模型（与网页「模型选择」等价）")
+    p_mod.add_argument("platform_id")
+    p_mod.add_argument("models", nargs="*", help="模型名；缺省 = 列出可用模型与当前勾选")
+    p_mod.add_argument("--registry", default=None, help="registry 数据目录（默认：freebie update 缓存优先，否则仓库自带）")
+
     p_gen = sub.add_parser("gen", help="生成 LiteLLM 配置（litellm-config.yaml）")
     p_gen.add_argument("--output", default="litellm-config.yaml")
     p_gen.add_argument("--registry", default=None, help="registry 数据目录（默认：freebie update 缓存优先，否则仓库自带）")
@@ -320,6 +354,7 @@ def main(argv=None) -> int:
         "add": cmd_add,
         "remove": cmd_remove,
         "test": cmd_test,
+        "models": cmd_models,
         "gen": cmd_gen,
         "usage": cmd_usage,
         "update": cmd_update,

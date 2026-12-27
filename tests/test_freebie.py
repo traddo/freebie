@@ -124,7 +124,15 @@ class TestGenExpiry(unittest.TestCase):
             (reg / "testplat.json").write_text(json.dumps(platform), encoding="utf-8")
             keys = tdp / "keys.json"
             keys.write_text(
-                json.dumps({"testplat": {"api_key": "sk-x", "base_url": "https://example.com/v1"}}),
+                json.dumps(
+                    {
+                        "testplat": {
+                            "api_key": "sk-x",
+                            "base_url": "https://example.com/v1",
+                            "models": ["m-alive"],
+                        }
+                    }
+                ),
                 encoding="utf-8",
             )
             out = tdp / "out.yaml"
@@ -225,6 +233,88 @@ class TestModelSelection(unittest.TestCase):
         html2 = render_page([self._platform()])
         self.assertIn('class="models"', html2)
         self.assertNotIn('class="models show"', html2)
+        self.assertNotIn(" checked>", html2)  # 默认全不勾
+
+    def test_gen_skips_platform_without_selection(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest import mock
+
+        from freebie import cli, store
+
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            reg = tdp / "platforms"
+            reg.mkdir()
+            (reg / "testplat.json").write_text(
+                json.dumps(self._platform()), encoding="utf-8"
+            )
+            keys = tdp / "keys.json"
+            keys.write_text(
+                json.dumps(
+                    {"testplat": {"api_key": "sk-x", "base_url": "https://example.com/v1"}}
+                ),
+                encoding="utf-8",
+            )
+            out = tdp / "out.yaml"
+            args = SimpleNamespace(registry=str(reg), output=str(out))
+            with mock.patch.object(store, "KEY_FILE", keys):
+                rc = cli.cmd_gen(args)
+            self.assertEqual(rc, 1)  # 未选模型 → 无渠道 → 拒绝生成
+            self.assertFalse(out.exists())
+
+    def test_models_command_views_and_sets(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest import mock
+
+        from freebie import cli, store
+
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            reg = tdp / "platforms"
+            reg.mkdir()
+            (reg / "testplat.json").write_text(
+                json.dumps(self._platform()), encoding="utf-8"
+            )
+            keys = tdp / "keys.json"
+            keys.write_text(
+                json.dumps(
+                    {"testplat": {"api_key": "sk-x", "base_url": "https://example.com/v1"}}
+                ),
+                encoding="utf-8",
+            )
+            with mock.patch.object(store, "KEY_FILE", keys):
+                # 列出可用模型与当前勾选
+                self.assertEqual(
+                    cli.cmd_models(
+                        SimpleNamespace(registry=str(reg), platform_id="testplat", models=[])
+                    ),
+                    0,
+                )
+                # 设置勾选
+                self.assertEqual(
+                    cli.cmd_models(
+                        SimpleNamespace(
+                            registry=str(reg), platform_id="testplat", models=["m1"]
+                        )
+                    ),
+                    0,
+                )
+                self.assertEqual(store.load_keys()["testplat"]["models"], ["m1"])
+                # 不在清单中的模型被拒绝
+                self.assertEqual(
+                    cli.cmd_models(
+                        SimpleNamespace(
+                            registry=str(reg), platform_id="testplat", models=["nope"]
+                        )
+                    ),
+                    1,
+                )
 
 
 class TestUsage(unittest.TestCase):

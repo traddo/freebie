@@ -414,12 +414,12 @@ def _render_platform(p: dict, connected: dict | None = None) -> str:
     if models_list:
         boxes = "".join(
             f'<label class="m-item"><input type="checkbox" value="{esc(m)}"'
-            f'{" checked" if (not sel or m in sel) else ""}> {esc(m)}</label>'
+            f'{" checked" if m in sel else ""}> {esc(m)}</label>'
             for m in models_list
         )
         models_html = f"""
     <div class="models{' show' if entry else ''}">
-      <div class="models-head">模型选择 <span class="hint">勾选要写进配置的模型（不勾=默认全部免费模型）；保存后在命令行运行 freebie gen 生成网关配置</span></div>
+      <div class="models-head">模型选择 <span class="hint">勾选你要用的模型（默认全不勾，未勾选的平台不会进配置）；保存后在命令行运行 freebie gen 生成网关配置</span></div>
       {boxes}
       <div class="actions"><button class="btn ghost" data-act="savemodels">保存模型选择</button><span class="m-status conn-status"></span></div>
     </div>"""

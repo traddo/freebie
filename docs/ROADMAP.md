@@ -30,7 +30,7 @@
 - [x] quickstart 已更新（usage 台账、pip install -e .、master_key 说明、醒来启用流程）；README 补 usage 命令
 - [ ] 终检：全量测试 + registry 校验 + 推送 GitHub
 - [x] Web 自助接入引导（2026-12-27 用户需求）：页顶「使用流程」四步指引；卡片标注注册要求与"需要填写哪些信息"；横幅改为动态实测计数（不再写死"全部未经实测"）
-- [x] 模型选择：已接入卡片勾选模型 → 保存（POST /api/models，按免费清单校验）→ gen 只收录勾选模型；`enumerable_models()` 口径由 gen 与网页共用（含过期/"all"剔除）
+- [x] 模型选择：已接入卡片勾选模型 → 保存（POST /api/models，按免费清单校验）→ gen 只收录勾选模型；`enumerable_models()` 口径由 gen 与网页共用（含过期/"all"剔除）；默认全不勾（2026-12-27 用户要求）：未勾选平台被 gen 跳过，新增 `freebie models` CLI 命令
 - [x] 数据发布/缓存分离（2026-12-27 用户定分工：数据由维护者更新，用户拉取）：`freebie update` 拉 GitHub Releases 整合数据 → `~/.config/freebie/registry` 缓存优先于仓库自带；`scripts/build_registry.py` 构建；发布流程写入 contributing.md
 - [x] 已接入卡片状态：测试通过不再展示注册/填 Key 流程（✅ 徽章 + 更换 Key 折叠区 + 模型选择为主操作）
 - [x] Cloudflare 模型可选（2026-12-27）：对照官方目录页枚举 18 个通用对话模型（剔除审核/嵌入/图像/语音/翻译与需付费的 glm-5.3）；litellm E2E 实测 chat 调用成功并落 usage 台账；整合数据已重新发布
