@@ -31,6 +31,8 @@
 - [ ] 终检：全量测试 + registry 校验 + 推送 GitHub
 - [x] Web 自助接入引导（2026-12-27 用户需求）：页顶「使用流程」四步指引；卡片标注注册要求与"需要填写哪些信息"；横幅改为动态实测计数（不再写死"全部未经实测"）
 - [x] 模型选择：已接入卡片勾选模型 → 保存（POST /api/models，按免费清单校验）→ gen 只收录勾选模型；`enumerable_models()` 口径由 gen 与网页共用（含过期/"all"剔除）
+- [x] 数据发布/缓存分离（2026-12-27 用户定分工：数据由维护者更新，用户拉取）：`freebie update` 拉 GitHub Releases 整合数据 → `~/.config/freebie/registry` 缓存优先于仓库自带；`scripts/build_registry.py` 构建；发布流程写入 contributing.md
+- [x] 已接入卡片状态：测试通过不再展示注册/填 Key 流程（✅ 徽章 + 更换 Key 折叠区 + 模型选择为主操作）
 - [x] Cloudflare 实测 verified（2026-12-27，全库第一条：真实 chat 调用成功，gemma-4-26b 耗 0.65 neurons）
 - [x] 智谱实测 verified（2026-12-27，第二条：GLM-4.7-Flash 真实 chat 调用成功）
 - [HUMAN-受阻] NVIDIA NIM：收不到手机验证码，暂缓（可换时段/找语音验证码重试；不影响核心功能）
