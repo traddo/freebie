@@ -61,6 +61,16 @@ class TestHelpers(unittest.TestCase):
         shared = {"openai": "u5", "rest": "u5"}  # rest/openai 同 URL 时优先 openai（Cloudflare 场景）
         self.assertEqual(_litellm_proto("u5", shared), "openai")
 
+    def test_resolve_base_url(self):
+        from freebie.connect import resolve_base_url
+
+        t = "https://x/client/v4/accounts/{account_id}/ai/v1"
+        self.assertEqual(
+            resolve_base_url(t, "abc123"), "https://x/client/v4/accounts/abc123/ai/v1"
+        )
+        self.assertEqual(resolve_base_url(t, None), t)
+        self.assertEqual(resolve_base_url("https://y/v1", "abc"), "https://y/v1")
+
 
 class TestGenExpiry(unittest.TestCase):
     """限时型优惠到点自动剔除：gen 应跳过 valid_until 已过去的 offer。"""

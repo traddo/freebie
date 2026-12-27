@@ -11,7 +11,7 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import store
-from .connect import default_base_url, probe_key
+from .connect import default_base_url, needs_account_id, probe_key, resolve_base_url
 from .registry import DEFAULT_REGISTRY_DIR, STATUS_RANK, load_platforms
 
 TYPE_LABEL = {
@@ -155,8 +155,11 @@ document.addEventListener('click', async (ev) => {
     if (!api_key) { status.textContent = '请先粘贴 Key'; status.className = 'conn-status err'; return; }
     status.textContent = '保存中…';
     try {
-      const base_url = card.querySelector('.base-input').value.trim();
-      const j = await postJSON('/api/keys', { platform_id: pid, api_key, base_url: base_url || undefined });
+      const extra = card.querySelector('.base-input').value.trim();
+      const body = { platform_id: pid, api_key };
+      if (card.dataset.needsAccount === '1') { if (extra) body.account_id = extra; }
+      else if (extra) body.base_url = extra;
+      const j = await postJSON('/api/keys', body);
       status.textContent = j.message || '';
       status.className = 'conn-status ' + (j.ok ? 'ok' : 'err');
       if (j.ok) { input.value = ''; markConnected(card); }
@@ -317,8 +320,10 @@ def _render_platform(p: dict, connected: set | None = None) -> str:
         if connected and p.get("id") in connected
         else ""
     )
+    needs_acct = needs_account_id(p)
+    acct_ph = "Account ID（自动拼接 URL）" if needs_acct else "Base URL 覆盖（可选）"
     return f"""
-  <section class="card{expired_cls}" data-country="{esc(p.get('country', ''))}" data-status="{best_status}" data-pid="{esc(p.get('id', ''))}" data-search="{search}">
+  <section class="card{expired_cls}" data-country="{esc(p.get('country', ''))}" data-status="{best_status}" data-pid="{esc(p.get('id', ''))}" data-needs-account="{1 if needs_acct else 0}" data-search="{search}">
     <div class="card-head">
       <h2>{esc(p.get("platform", p.get("id", "")))}</h2>
       <div class="badges">
@@ -330,7 +335,7 @@ def _render_platform(p: dict, connected: set | None = None) -> str:
     <div class="actions">{reg_btn}</div>
     <div class="connect">
       <input type="password" class="key-input" placeholder="粘贴 API Key（仅存本机 ~/.config/freebie）">
-      <input type="text" class="base-input" placeholder="Base URL 覆盖（可选）">
+      <input type="text" class="base-input" placeholder="{acct_ph}">
       <button class="btn" data-act="save">保存</button>
       <button class="btn ghost" data-act="test">测试</button>
       <span class="conn-status"></span>
@@ -442,9 +447,12 @@ class Handler(BaseHTTPRequestHandler):
             elif not api_key:
                 self._json_ok(False, "Key 为空")
             else:
-                base_url = str(payload.get("base_url") or "").strip() or None
-                base_url = base_url or default_base_url(platforms[pid])
-                store.save_key(pid, api_key, base_url)
+                template = (
+                    str(payload.get("base_url") or "").strip()
+                    or default_base_url(platforms[pid])
+                )
+                account_id = str(payload.get("account_id") or "").strip() or None
+                store.save_key(pid, api_key, resolve_base_url(template, account_id))
                 self._json_ok(True, f"已保存 {platforms[pid].get('platform', pid)}（0600）")
         elif path == "/api/test":
             pid = str(payload.get("platform_id", ""))

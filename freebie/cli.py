@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 from . import store
-from .connect import default_base_url, probe_key
+from .connect import default_base_url, needs_account_id, probe_key, resolve_base_url
 from .registry import DEFAULT_REGISTRY_DIR, load_platforms
 from .usage import cmd_usage
 from .web import STATUS_LABEL, TYPE_LABEL, serve
@@ -61,7 +61,9 @@ def cmd_add(args) -> int:
         print("Key 为空，已取消")
         return 1
 
-    base_url = args.base_url or default_base_url(p)
+    base_url = resolve_base_url(args.base_url or default_base_url(p), args.account_id)
+    if needs_account_id(p) and base_url and "{" in base_url:
+        print("提示: 该平台 URL 含 {account_id} 占位符，可用 --account-id 自动拼接")
 
     store.save_key(p["id"], api_key, base_url)
     print(f"✅ 已保存到 {store.KEY_FILE}（权限 0600）")
@@ -242,6 +244,7 @@ def main(argv=None) -> int:
     p_add.add_argument("platform_id")
     p_add.add_argument("--key", help="Key（缺省时交互输入）")
     p_add.add_argument("--base-url", dest="base_url", help="覆盖默认 Base URL")
+    p_add.add_argument("--account-id", dest="account_id", help="Account ID（自动拼接 URL 中的 {account_id} 占位符）")
     p_add.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
 
     p_rm = sub.add_parser("remove", help="移除已保存的 Key")

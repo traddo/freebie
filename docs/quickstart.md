@@ -26,6 +26,7 @@ python3 -m freebie test zhipu-bigmodel    # 调 /models 端点测连通性
 ```
 
 也可以在网页上完成：每个平台卡片内有"保存/测试"入口——粘贴 Key 保存、点测试看结果，已接入的卡片显示 🔑 徽章。
+像 Cloudflare 这类 Base URL 含 `{account_id}` 占位符的平台，卡片的第二个输入框会自动变成"Account ID"——只填 ID，URL 由代码拼接；CLI 对应 `add --account-id`。
 
 Key 存储在 `~/.config/freebie/keys.json`（目录 0700 / 文件 0600）。
 ⚠️ v0.1 为明文存储（未加密）：不要把该目录同步到云盘，更不要提交 git。

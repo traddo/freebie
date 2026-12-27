@@ -14,6 +14,25 @@ def default_base_url(platform: dict) -> str | None:
     return next(iter(urls.values()), None)
 
 
+ACCOUNT_PLACEHOLDER = "{account_id}"
+
+
+def needs_account_id(platform: dict) -> bool:
+    """平台的 Base URL 模板是否含 {account_id} 占位符（如 Cloudflare）。"""
+    return any(
+        ACCOUNT_PLACEHOLDER in u for u in (platform.get("base_urls") or {}).values()
+    )
+
+
+def resolve_base_url(template: str | None, account_id: str | None) -> str | None:
+    """把模板中的 {account_id} 占位符替换为实际值；无占位符或未提供 ID 时原样返回。"""
+    if not template:
+        return None
+    if account_id and ACCOUNT_PLACEHOLDER in template:
+        return template.replace(ACCOUNT_PLACEHOLDER, account_id.strip())
+    return template
+
+
 def _http_get(url: str, headers: dict) -> tuple[bool, str]:
     """GET 探测。返回 (是否 2xx, 详情文本)。"""
     req = urllib.request.Request(url, headers=headers)
