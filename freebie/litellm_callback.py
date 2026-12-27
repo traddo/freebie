@@ -3,6 +3,9 @@
 litellm>=1.115 的数据库功能（含 spend tracking）仅支持 PostgreSQL，
 零依赖的本地工具改用自定义回调落库。gen 生成的配置通过
 `litellm_settings.callbacks: ["freebie.litellm_callback.freebie_logger"]` 引用。
+
+注意：proxy 在异步上下文触发 async_log_*_event 系列方法，而 CustomLogger
+的 async 版本不会委托给 sync 版本，因此两套都必须覆写。
 """
 from __future__ import annotations
 
@@ -29,6 +32,10 @@ def _append(record: dict) -> None:
         pass  # 落库失败绝不影响请求本身
 
 
+def _now() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+
 def _extract(kwargs: dict) -> dict:
     params = kwargs.get("litellm_params") or {}
     return {
@@ -38,12 +45,8 @@ def _extract(kwargs: dict) -> dict:
     }
 
 
-def _now() -> str:
-    return datetime.datetime.now(datetime.timezone.utc).isoformat()
-
-
 class FreebieUsageLogger(CustomLogger):
-    def log_success_event(self, kwargs, response_obj, start_time, end_time):
+    def _record_success(self, kwargs, response_obj) -> None:
         usage = (response_obj or {}).get("usage") or {}
         rec = {
             "ts": _now(),
@@ -58,14 +61,33 @@ class FreebieUsageLogger(CustomLogger):
             rec["spend"] = cost
         _append(rec)
 
+    def _record_failure(self, kwargs) -> None:
+        err = (
+            kwargs.get("original_exception")
+            or kwargs.get("exception")
+            or kwargs.get("error")
+            or ""
+        )
+        _append(
+            {
+                "ts": _now(),
+                "status": "failed",
+                **_extract(kwargs),
+                "error": str(err)[:200],
+            }
+        )
+
+    def log_success_event(self, kwargs, response_obj, start_time, end_time):
+        self._record_success(kwargs, response_obj)
+
+    async def async_log_success_event(self, kwargs, response_obj, start_time, end_time):
+        self._record_success(kwargs, response_obj)
+
     def log_failure_event(self, kwargs, response_obj, start_time, end_time):
-        rec = {
-            "ts": _now(),
-            "status": "failed",
-            **_extract(kwargs),
-            "error": str(kwargs.get("original_exception") or "")[:200],
-        }
-        _append(rec)
+        self._record_failure(kwargs)
+
+    async def async_log_failure_event(self, kwargs, response_obj, start_time, end_time):
+        self._record_failure(kwargs)
 
 
 freebie_logger = FreebieUsageLogger()

@@ -10,7 +10,9 @@
 - [x] gen 配置接用量落库（原计划 sqlite `database_url`，因 litellm≥1.115 不支持而改为自定义回调，见下）
 - [x] 新增 `freebie usage` 命令：读用量 JSONL 日志，按平台/模型聚合 token 用量（api_base 归因平台），对照 registry 额度显示（token 型自累计）
 - [x] 关键发现：litellm 1.115.1 的数据库功能（spend tracking）仅支持 PostgreSQL → 放弃落库方案，改为 `freebie/litellm_callback.py`（CustomLogger）落 JSONL；新增 pyproject.toml，`pip install -e .` 后可被 litellm import
-- [ ] 端到端验证：litellm proxy 真实启动 + 回调落库 + usage 读日志（进行中；发现 litellm≥1.115 无 master key 拒启 → gen 已自动生成随机 master_key）
+- [x] 端到端验证通过：litellm 1.115.1 真实 proxy 启动 → 假 Key 401 请求 → 回调落 JSONL（api_base 平台归因正确）→ `freebie usage` 聚合正确
+  - 踩坑 1：litellm≥1.115 无 master key 拒绝启动 → gen 自动生成随机 master_key
+  - 踩坑 2：CustomLogger 的 async 方法不委托 sync，proxy 只触发 `async_log_*_event` → 已两套都覆写
 - [ ] `usage` 对 OpenRouter 做 key API 实时探测（free_model_daily_requests）——"能取就取"的第一家
 
 ## 接口完善（所有供应商接口设计完）
