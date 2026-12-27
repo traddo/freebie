@@ -125,6 +125,7 @@ class TestGenExpiry(unittest.TestCase):
             self.assertIn("m-alive", text)
             self.assertIn("freebie_logger", text)
             self.assertIn("router_settings", text)
+            self.assertIn("master_key", text)
 
 
 class TestUsage(unittest.TestCase):

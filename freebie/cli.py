@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import os
+import secrets
 import sys
 import urllib.error
 import urllib.request
@@ -208,6 +209,7 @@ def cmd_gen(args) -> int:
             print(" -", n)
         return 1
 
+    master_key = "sk-freebie-" + secrets.token_hex(16)
     out = Path(args.output)
     lines = [
         "# 由 `python3 -m freebie gen` 生成 —— 勿手动编辑，改 Key/平台后重新 gen",
@@ -240,6 +242,11 @@ def cmd_gen(args) -> int:
         "# 前提：在仓库根执行 pip install -e .（litellm 进程需能 import freebie 包）",
         "litellm_settings:",
         '  callbacks: ["freebie.litellm_callback.freebie_logger"]',
+        "",
+        "# 本地网关鉴权：litellm>=1.115 无 master key 拒绝启动；客户端须带此值作 Bearer token",
+        "# 注意：重新 gen 会生成新 key，客户端 Authorization 需同步更新",
+        "general_settings:",
+        f"  master_key: {_yq(master_key)}",
     ]
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     os.chmod(out, 0o600)

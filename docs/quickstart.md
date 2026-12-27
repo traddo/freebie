@@ -39,9 +39,11 @@ litellm --config litellm-config.yaml       # 统一端点默认 http://0.0.0.0:4
 
 - 同名 `model_name` 的多个条目自动组成负载均衡 / fallback 渠道池；路由自带失败冷却与自动重试（生成配置里的 `router_settings`），跨模型 fallback 按配置内注释模板人工添加；
 - 模型清单为 `["all"]` 的平台不会生成条目（registry 未枚举具体模型名），需要时在配置里手动补；
-- 生成的配置含明文 Key（.gitignore 已排除），勿外传。
+- 生成的配置含明文 Key 与 master key（0600、.gitignore 已排除），勿外传。
 
-你的 Agent/Bot 只需把 base_url 指向 LiteLLM 端点、model 填目录里的模型名，即可在多家平台间自动切换。
+你的 Agent/Bot 把 base_url 指向 LiteLLM 端点（默认 `http://127.0.0.1:4000`）、api_key 填生成配置里 `general_settings.master_key` 的值、model 填目录里的模型名，即可在多家平台间自动切换。
+
+> litellm≥1.115 无 master key 会拒绝启动；**每次重新 gen 会生成新的 master key**，客户端 Authorization 需同步更新。
 
 ## 4. 更新羊毛数据
 

@@ -6,6 +6,11 @@ __pycache__/
 # 生成物（可能含明文 API Key，严禁入库）
 litellm-config.yaml
 *.env
+*.jsonl
+
+# Python 构建产物
+*.egg-info/
+build/
 
 # 系统文件
 .DS_Store
