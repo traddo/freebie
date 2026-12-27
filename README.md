@@ -29,6 +29,7 @@ python3 -m freebie add <platform-id>    # 粘贴 Key，存到 ~/.config/freebie/
 python3 -m freebie test <platform-id>   # 测连通性
 python3 -m freebie gen      # 生成 litellm-config.yaml（同名模型自动组成 fallback 渠道池）
 python3 -m freebie usage    # 用量台账：token 聚合 + 实时配额探测（OpenRouter）
+python3 -m freebie update   # 拉取维护者发布的最新羊毛数据（GitHub Releases → 本地缓存）
 ```
 
 ## 文档

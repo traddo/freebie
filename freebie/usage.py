@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import store
-from .registry import load_platforms
+from .registry import load_platforms, resolve_registry_dir
 
 DEFAULT_LOG = store.KEY_DIR / "usage.jsonl"
 
@@ -107,7 +107,7 @@ def cmd_usage(args) -> int:
         return 1
 
     keys = store.load_keys()
-    platforms = load_platforms(args.registry)
+    platforms = load_platforms(resolve_registry_dir(args.registry))
     idx: dict[str, str] = {}
     for p in platforms:
         for url in (p.get("base_urls") or {}).values():

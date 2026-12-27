@@ -12,6 +12,7 @@ from pathlib import Path
 
 KEY_DIR = Path.home() / ".config" / "freebie"
 KEY_FILE = KEY_DIR / "keys.json"
+REGISTRY_CACHE_DIR = KEY_DIR / "registry"  # freebie update 本地缓存（优先于仓库自带数据）
 
 
 def load_keys() -> dict:

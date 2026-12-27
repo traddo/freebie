@@ -5,12 +5,24 @@ import datetime
 import json
 from pathlib import Path
 
+from . import store
+
 DEFAULT_REGISTRY_DIR = Path(__file__).resolve().parent.parent / "registry" / "platforms"
 
 # 优惠状态排序权重
 STATUS_RANK = {"active": 0, "unverified": 1, "expired": 2}
 # 来源置信度权重
 CONF_RANK = {"high": 0, "medium": 1, "low": 2}
+
+
+def resolve_registry_dir(explicit: str | None = None) -> Path:
+    """registry 数据目录解析：显式指定 > freebie update 本地缓存 > 仓库自带。"""
+    if explicit:
+        return Path(explicit)
+    cache = store.REGISTRY_CACHE_DIR
+    if cache.is_dir() and any(cache.glob("*.json")):
+        return cache
+    return DEFAULT_REGISTRY_DIR
 
 
 def _card_key(p: dict):

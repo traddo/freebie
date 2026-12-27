@@ -45,7 +45,7 @@ class TestRender(unittest.TestCase):
         self.assertIn("hidePaid", html)
         self.assertIn("API 接入信息", html)
         n_homepage = sum(1 for p in platforms if p.get("homepage"))
-        self.assertEqual(html.count("前往注册"), n_homepage)
+        self.assertEqual(html.count("前往注册 ↗"), n_homepage)
 
 
 class TestHelpers(unittest.TestCase):
@@ -265,6 +265,110 @@ class TestUsage(unittest.TestCase):
         from freebie.usage import aggregate
 
         self.assertIsNone(aggregate(Path("/nonexistent/freebie-test.jsonl"), days=1))
+
+
+class TestConnectedState(unittest.TestCase):
+    """已接入卡片状态：测试通过的不应再要求走注册/填 Key 流程。"""
+
+    def _platform(self):
+        return {
+            "id": "testplat",
+            "platform": "测试平台",
+            "country": "CN",
+            "homepage": "https://example.com/signup",
+            "base_urls": {"openai": "https://example.com/v1"},
+            "protocols": ["openai"],
+            "registration": {},
+            "offers": [
+                {
+                    "type": "free_tier",
+                    "models": ["m1", "m2"],
+                    "quota": {"description": "免费"},
+                    "status": "active",
+                    "valid_until": None,
+                    "source_url": "https://example.com",
+                    "source_date": "2026-01-01",
+                    "confidence": "high",
+                    "verified": False,
+                },
+            ],
+            "updated_at": "2026-12-27",
+        }
+
+    def test_connected_tested_hides_onboarding(self):
+        from freebie.web import render_page
+
+        html = render_page(
+            [self._platform()],
+            {
+                "testplat": {
+                    "api_key": "x",
+                    "last_test_ok": True,
+                    "last_tested_at": "2026-12-27",
+                }
+            },
+        )
+        self.assertNotIn("前往注册 ↗", html)  # 注册按钮不再出现（页顶流程指引的文案不算）
+        self.assertIn("更换 Key / 重新接入", html)
+        self.assertIn("✅ 测试通过", html)
+        self.assertIn('class="models show"', html)
+
+    def test_connected_untested_keeps_flow(self):
+        from freebie.web import render_page
+
+        html = render_page([self._platform()], {"testplat": {"api_key": "x"}})
+        self.assertIn("点「测试」验证连通性", html)
+        self.assertIn("前往注册 ↗", html)  # 未测试通过前保留注册入口
+
+
+class TestUpdateCommand(unittest.TestCase):
+    """freebie update：拉发布数据 → 写缓存 → resolve_registry_dir 缓存优先。"""
+
+    def test_update_writes_cache_and_resolves(self):
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest import mock
+
+        from freebie import cli, store
+        from freebie.registry import (
+            DEFAULT_REGISTRY_DIR,
+            load_platforms,
+            resolve_registry_dir,
+        )
+
+        plats = [
+            {"id": "p-b", "platform": "B", "country": "US", "offers": []},
+            {"id": "p-a", "platform": "A", "country": "CN", "offers": []},
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            cache = Path(td) / "registry"
+            with mock.patch.object(
+                cli, "fetch_json", return_value={"generated_at": "2026-12-27", "platforms": plats}
+            ), mock.patch.object(store, "REGISTRY_CACHE_DIR", cache):
+                rc = cli.cmd_update(SimpleNamespace(url=None))
+                self.assertEqual(rc, 0)
+                self.assertEqual(
+                    sorted(p.name for p in cache.glob("*.json")), ["p-a.json", "p-b.json"]
+                )
+                self.assertEqual(resolve_registry_dir(None), cache)
+                self.assertEqual(
+                    {p["id"] for p in load_platforms(resolve_registry_dir(None))},
+                    {"p-a", "p-b"},
+                )
+                self.assertEqual(resolve_registry_dir("/explicit"), Path("/explicit"))
+                # 缓存不存在时回退仓库自带
+                with mock.patch.object(store, "REGISTRY_CACHE_DIR", Path(td) / "empty"):
+                    self.assertEqual(resolve_registry_dir(None), DEFAULT_REGISTRY_DIR)
+
+    def test_update_rejects_bad_payload(self):
+        from types import SimpleNamespace
+        from unittest import mock
+
+        from freebie import cli
+
+        with mock.patch.object(cli, "fetch_json", return_value={"nope": 1}):
+            self.assertEqual(cli.cmd_update(SimpleNamespace(url=None)), 1)
 
 
 if __name__ == "__main__":

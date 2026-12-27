@@ -1,0 +1,1826 @@
+{
+  "generated_at": "2026-12-27",
+  "source_repo": "https://github.com/traddo/freebie",
+  "count": 27,
+  "platforms": [
+    {
+      "id": "alibaba-bailian",
+      "platform": "阿里百炼（Model Studio / DashScope）",
+      "homepage": "https://bailian.console.aliyun.com",
+      "country": "CN",
+      "base_urls": {
+        "openai": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      },
+      "protocols": [
+        "openai",
+        "anthropic"
+      ],
+      "registration": {
+        "requires_phone": true,
+        "requires_realname": true,
+        "requires_card": false,
+        "new_users_only": true,
+        "region_restriction": "免费额度仅华北2（北京）地域模型享有",
+        "notes": "未完成实名认证不发放免费额度；同一实名主体（含同证件/手机号/邮箱关联账号）仅可领取一次。官方建议迁移至业务空间专属域名 https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1，旧域名仍可用"
+      },
+      "offers": [
+        {
+          "type": "new_user_credits",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": 1000000,
+            "unit": "tokens",
+            "description": "每个模型100万Token（输入+输出共用），不同模型额度相互独立；带日期快照版与最新版各算独立模型；以控制台展示为准"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "官方文档未给出统一RPM/TPM，按模型不同"
+          },
+          "pitfalls": [
+            "有效期90天（2025-09-08前开通的用户可能不足90天），到期作废、不补发不重置",
+            "仅抵扣实时推理；Batch调用、模型调优、模型部署、自定义模型、OSS存储等不支持抵扣",
+            "仅北京地域有免费额度",
+            "额度用完后未开『免费额度用完即停』会自动转按量付费扣费（可开启安心模式，耗尽返回403 AllocationQuota.FreeTierOnly）",
+            "主账号与RAM子账号共享额度",
+            "Token Plan/Coding Plan专属API Key不消耗免费额度"
+          ],
+          "status": "active",
+          "source_url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "baidu-qianfan",
+      "platform": "百度千帆（ModelBuilder）",
+      "homepage": "https://cloud.baidu.com/product/qianfan",
+      "country": "CN",
+      "base_urls": {
+        "openai": "https://qianfan.baidubce.com/v2"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": true,
+        "requires_realname": true,
+        "requires_card": false,
+        "new_users_only": true,
+        "region_restriction": null,
+        "notes": "2025-10-24起访问千帆平台并同意用户协议后自动开通并发放新用户免费Tokens；API Key在IAM创建，鉴权用bce-v3 Bearer格式"
+      },
+      "offers": [
+        {
+          "type": "new_user_credits",
+          "models": [
+            "ERNIE-4.5-Turbo-128K",
+            "ERNIE-4.5-Turbo-32K",
+            "ERNIE-4.5-Turbo-VL",
+            "ERNIE-X1-Turbo-32K",
+            "DeepSeek-R1",
+            "DeepSeek-R1-250528",
+            "DeepSeek-V3-250324",
+            "DeepSeek-V3.1-250821",
+            "DeepSeek-V3.1-Think-250821",
+            "Kimi-K2-Instruct",
+            "Qwen3-235B-A22B-Instruct-2507",
+            "Qwen3-30B-A3B-Instruct-2507",
+            "Qwen3-Coder-30B",
+            "Qwen3-Coder-480B",
+            "bge-large-zh",
+            "bge-large-en",
+            "qianfan-sug-8k"
+          ],
+          "quota": {
+            "amount": 1000000,
+            "unit": "tokens",
+            "description": "每个指定模型赠送100万Tokens，有效期3个月"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "仅抵扣预置模型在线推理，不支持批量推理消耗",
+            "有效期3个月，过期作废",
+            "免费额度用尽后转按量付费（部分模型有峰谷分时价）",
+            "2026年初的批量推理1折/2折限时活动已结束；旧『ERNIE Speed/Lite免费』政策已不在当前定价页，勿引用"
+          ],
+          "status": "active",
+          "source_url": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "cerebras",
+      "platform": "Cerebras Inference",
+      "homepage": "https://cloud.cerebras.ai",
+      "country": "INTL",
+      "base_urls": {
+        "openai": "https://api.cerebras.ai/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": true,
+        "new_users_only": true,
+        "region_restriction": null,
+        "notes": "官方：$5试用额度需先绑定已验证的支付方式才激活API/Playground；不绑卡则无法使用"
+      },
+      "offers": [
+        {
+          "type": "new_user_credits",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": 5,
+            "unit": "usd",
+            "description": "$5免费试用额度，发放后30天过期，耗尽或过期后API停用"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "按模型：inkling-2-small 15 RPM / 30K非缓存TPM / 150K总TPM / 1M TPD；gpt-oss-120b 5 RPM / 30K / 90K / 1M TPD；qwen-3.8-27b 300 RPM / 150K / 750K（无小时/日token上限）"
+          },
+          "pitfalls": [
+            "官方FAQ明确：没有永久免费档（'Is there a permanently free tier? No'）",
+            "需绑卡才能激活$5额度",
+            "额度30天过期，用尽即停",
+            "部分第三方站仍流传'1M tokens/天免费档、无需信用卡'的旧信息，与当前官方文档不符"
+          ],
+          "status": "active",
+          "source_url": "https://inference-docs.cerebras.ai/api-reference/rate-limits",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null,
+          "paid": true
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "cloudflare-workers-ai",
+      "platform": "Cloudflare Workers AI",
+      "homepage": "https://dash.cloudflare.com/sign-up",
+      "country": "INTL",
+      "base_urls": {
+        "rest": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
+        "openai": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1"
+      },
+      "protocols": [
+        "rest",
+        "openai"
+      ],
+      "verify_url": "https://api.cloudflare.com/client/v4/user/tokens/verify",
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": "第三方称中国大陆可直连",
+        "notes": "Cloudflare账号即可；Workers AI同时包含在Free和Paid计划中；OpenAI兼容端点已经官方文档确认（developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility）：Chat Completions + Embeddings，Responses仅GPT-OSS模型；URL中{account_id}需替换为本人Account ID；注册入口 dash.cloudflare.com/sign-up，API Token 在 dash.cloudflare.com/profile/api-tokens 创建（需勾 Workers AI 权限），Account ID 显示在控制台右侧栏；产品页 www.cloudflare.com/workers-ai"
+      },
+      "offers": [
+        {
+          "type": "daily_reset",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": 10000,
+            "unit": "credits",
+            "description": "每天10,000 Neurons免费（Neurons为计费单位，$0.011/1,000 Neurons；各模型token到neurons换算不同，1 neuron不等于1请求）"
+          },
+          "valid_until": null,
+          "reset": "daily",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "官方：所有限额每日00:00 UTC重置；超出后操作报错"
+          },
+          "pitfalls": [
+            "免费额度按Neurons计，不同模型消耗差异大，小模型更耐用",
+            "官方注明部分模型需付费账单方式：@cf/moonshotai/kimi-k2.6、kimi-k2.7-code、@cf/zai-org/glm-5.2、glm-5.3、glm-5.3-flash等",
+            "OpenAI兼容层已官方确认（2026-12-27）：Chat Completions + Embeddings；Responses仅GPT-OSS；接入时URL需替换{account_id}占位符（freebie 网页卡片只填 Account ID 即可自动拼接）",
+            "OpenAI兼容层不支持 GET /models（返回405），连通性校验请用 verify_url 端点",
+            "2026-12-27 实测：@cf/google/gemma-4-26b-a4b-it 可用（39 tokens 耗 0.65 neurons）；@cf/meta/llama-3.1-8b-instruct 已于 2026-05-30 弃用，选型前查模型目录"
+          ],
+          "status": "active",
+          "source_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": true,
+          "verified_date": "2026-12-27"
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "cohere",
+      "platform": "Cohere",
+      "homepage": "https://dashboard.cohere.com",
+      "country": "INTL",
+      "base_urls": {
+        "openai": "https://api.cohere.com/compatibility/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": "第三方称中国大陆需代理",
+        "notes": "邮箱注册dashboard即得Trial Key，无需信用卡；另有Evaluation Key（免费、限额同生产档）需联系sales@cohere.com"
+      },
+      "offers": [
+        {
+          "type": "free_tier",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": 1000,
+            "unit": "requests",
+            "description": "Trial Key每月1,000次API调用；覆盖Command A+等Chat模型、Rerank、Embed等全系列"
+          },
+          "valid_until": null,
+          "reset": "monthly",
+          "rate_limits": {
+            "rpm": 20,
+            "rpd": null,
+            "notes": "官方表：Chat模型Trial 20 req/min；Embed Trial 2,000 inputs/min；Rerank Trial 10 req/min；Audio转写Trial 20 req/min + 1,000/月"
+          },
+          "pitfalls": [
+            "Trial Key不允许用于生产环境",
+            "每月1,000次上限较低，仅适合原型/RAG试验",
+            "部分新模型变体（如Command A Reasoning）上Trial与Prod行为一致，生产需联系销售"
+          ],
+          "status": "active",
+          "source_url": "https://docs.cohere.com/docs/rate-limits",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "deepinfra",
+      "platform": "DeepInfra",
+      "homepage": "https://deepinfra.com",
+      "country": "INTL",
+      "base_urls": {
+        "openai": "https://api.deepinfra.com/v1/openai"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": "官方：Available in most countries — some regions are excluded by export regulations（出口管制排除部分国家/地区）",
+        "notes": "普通注册无通用免费档；免费额度仅通过DeepStart/Inception创业扶持计划发放（需申请审核）"
+      },
+      "offers": [
+        {
+          "type": "new_user_credits",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": 50000000000,
+            "unit": "tokens",
+            "description": "DeepStart计划：约500亿免费tokens（按DeepSeek V4 Flash价格折算），获批后1年有效"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "以账户与模型为准"
+          },
+          "pitfalls": [
+            "非面向普通新用户：需创业公司资格——融资$250K至$10M、成立2年内、企业邮箱（拒gmail等）、有可用官网",
+            "需提交申请人工审核，可能被拒且不能重复申请",
+            "额度批准后1年过期",
+            "对个人用户基本无用，收录目的是防止'注册就送500亿tokens'的误传"
+          ],
+          "status": "active",
+          "source_url": "https://deepinfra.com/pricing",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        },
+        {
+          "type": "new_user_credits",
+          "models": [
+            "NVIDIA Nemotron系列"
+          ],
+          "quota": {
+            "amount": 10000000000,
+            "unit": "tokens",
+            "description": "NVIDIA Inception创业扶持：100亿Nemotron tokens（约$1,000 credits，按Nemotron 3 Ultra非缓存价折算），12个月有效"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "以账户与模型为准"
+          },
+          "pitfalls": [
+            "需NVIDIA Inception会员身份、成立5年内的公司",
+            "与DeepStart需分别/同表申请（官方称一份申请覆盖两者）",
+            "输出与非缓存输入消耗更快"
+          ],
+          "status": "active",
+          "source_url": "https://deepinfra.com/pricing",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "deepseek",
+      "platform": "DeepSeek 开放平台",
+      "homepage": "https://platform.deepseek.com",
+      "country": "CN",
+      "base_urls": {
+        "openai": "https://api.deepseek.com",
+        "anthropic": "https://api.deepseek.com/anthropic"
+      },
+      "protocols": [
+        "openai",
+        "anthropic"
+      ],
+      "registration": {
+        "requires_phone": true,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": null,
+        "notes": "手机号注册充值即可调用；官方定价页未公示实名认证要求"
+      },
+      "offers": [
+        {
+          "type": "discount",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "峰谷分时价：空闲时段（工作日9:00-12:00、14:00-18:00以外及周末、法定节假日全天）价格为高峰时段的5折"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "并发限制：deepseek-flash 2500、deepseek-v4-pro 500"
+          },
+          "pitfalls": [
+            "DeepSeek API目前无任何免费额度/新用户赠送（官方定价页确认，纯按量付费），网上流传的『送14元』等为2024年旧信息",
+            "充值余额与赠送余额同时存在时优先扣赠送余额"
+          ],
+          "status": "active",
+          "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null,
+          "paid": true
+        },
+        {
+          "type": "limited_promo",
+          "models": [
+            "语音合成（TTS）",
+            "语音识别（ASR）"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "刊例价限时5折：TTS 1.5元/万字符、ASR 0.39元/小时"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "限时活动，结束时间未公告"
+          ],
+          "status": "active",
+          "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null,
+          "paid": true
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "fireworks",
+      "platform": "Fireworks AI",
+      "homepage": "https://fireworks.ai",
+      "country": "INTL",
+      "base_urls": {
+        "openai": "https://api.fireworks.ai/inference/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": "第三方称中国大陆需代理",
+        "notes": "Google/GitHub/邮箱注册（第三方）；计费为预付费credits模式"
+      },
+      "offers": [
+        {
+          "type": "limited_promo",
+          "models": [
+            "Inkling 2 Small",
+            "GLM-5.3-Flash"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "官方横幅：'FREE THROUGH JANUARY 7'——这两款模型的Serverless训练免费（训练API，非推理）"
+          },
+          "valid_until": "2027-01-07",
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "官方未列出具体限速"
+          },
+          "pitfalls": [
+            "仅训练免费，推理仍按token计费",
+            "页面未写年份，2027-01-07为按当前日期推断",
+            "活动可能随时调整或提前结束"
+          ],
+          "status": "active",
+          "source_url": "https://fireworks.ai/pricing",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        },
+        {
+          "type": "new_user_credits",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": 1,
+            "unit": "usd",
+            "description": "注册送$1免费额度（第三方记录，2026-06）"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "第三方称600 RPM（未核实）"
+          },
+          "pitfalls": [
+            "$1赠送未在官方定价页核实，仅第三方信息，可能已取消或调整",
+            "官方定价页当前未展示任何新用户赠额"
+          ],
+          "status": "unverified",
+          "source_url": "https://yangmao.ai/zh/providers/fireworks/",
+          "source_date": "2026-12-27",
+          "confidence": "low",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "github-models",
+      "platform": "GitHub Models",
+      "homepage": "https://github.com/marketplace/models",
+      "country": "INTL",
+      "base_urls": {
+        "openai": "https://models.github.ai/inference"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": null,
+        "notes": "已退役：官方文档确认2026-07-30起Playground、模型目录、inference API、BYOK全部下线，不再可用"
+      },
+      "offers": [
+        {
+          "type": "free_tier",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": 0,
+            "unit": "requests",
+            "description": "无可用额度——GitHub Models已于2026-07-30全面退役"
+          },
+          "valid_until": "2026-07-30",
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "服务已下线"
+          },
+          "pitfalls": [
+            "部分第三方羊毛站（如yangmao.ai，2026-06更新）仍将其列为可用免费额度，实为过期信息",
+            "保留此条目的是辟谣防误导，状态已标expired"
+          ],
+          "status": "expired",
+          "source_url": "https://docs.github.com/en/models/quickstart",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "google-ai-studio",
+      "platform": "Google Gemini API (AI Studio)",
+      "homepage": "https://aistudio.google.com",
+      "country": "INTL",
+      "base_urls": {
+        "gemini": "https://generativelanguage.googleapis.com",
+        "openai": "https://generativelanguage.googleapis.com/openai/v1"
+      },
+      "protocols": [
+        "gemini",
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": "无官方区域限制；中国大陆直连不稳定，需代理（第三方观察）",
+        "notes": "Google账号登录AI Studio即得API key，免费档绑定项目；OpenAI兼容端点为官方标准地址（/openai/v1），本网络未实测核实"
+      },
+      "offers": [
+        {
+          "type": "free_tier",
+          "models": [
+            "gemini-3.1-pro",
+            "gemini-3.1-flash",
+            "gemini-3.1-flash-lite"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "长期免费档，无总量额度，仅按模型设RPM/RPD速率限制；以AI Studio项目配额页为准"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": 15,
+            "rpd": null,
+            "notes": "第三方记录（2026-06）：Flash约15 RPM、Flash Lite约30 RPM、Pro受限；官方限速页本网络不可达，RPD未确认"
+          },
+          "pitfalls": [
+            "官方限速数字均为第三方记录，可能过期",
+            "Google长期政策：免费档数据会被用于产品改进/训练",
+            "免费档配额按模型/地区/项目动态调整",
+            "中国大陆需代理，直连不稳定"
+          ],
+          "status": "unverified",
+          "source_url": "https://yangmao.ai/zh/providers/gemini/",
+          "source_date": "2026-12-27",
+          "confidence": "medium",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "groq",
+      "platform": "Groq",
+      "homepage": "https://console.groq.com",
+      "country": "INTL",
+      "base_urls": {
+        "openai": "https://api.groq.com/openai/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": "第三方称中国大陆可用；本网络console.groq.com被Cloudflare拦截（403）",
+        "notes": "Google/GitHub/邮箱注册，key前缀gsk_，OpenAI格式兼容"
+      },
+      "offers": [
+        {
+          "type": "free_tier",
+          "models": [
+            "llama-3.3-70b",
+            "llama-4-scout",
+            "llama-4-maverick",
+            "mixtral-8x7b",
+            "gemma-2系列",
+            "deepseek-r1-distill系列"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "免费档不限总量，仅有速率限制（第三方：'免费版有速率限制但不限总量'）"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": 30,
+            "rpd": null,
+            "notes": "第三方记录（2026-06）：Llama 3.3 70B / Llama 4 Scout / Maverick 30 RPM、6000 TPM；另有第三方称约14,400请求/天（疑过期）"
+          },
+          "pitfalls": [
+            "官方限速文档本网络不可达，数字为第三方记录，可能过期",
+            "免费档模型清单随Groq模型上下架变动",
+            "groq.com当前营销页已转向企业级推理云，未展示开发者免费档信息"
+          ],
+          "status": "unverified",
+          "source_url": "https://yangmao.ai/zh/providers/groq/",
+          "source_date": "2026-12-27",
+          "confidence": "medium",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "jina",
+      "platform": "Jina AI",
+      "homepage": "https://jina.ai",
+      "country": "INTL",
+      "base_urls": {
+        "rest": "https://api.jina.ai/v1"
+      },
+      "protocols": [
+        "rest"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": true,
+        "region_restriction": "第三方称中国大陆可直连API",
+        "notes": "邮箱注册，控制台创建API key"
+      },
+      "offers": [
+        {
+          "type": "new_user_credits",
+          "models": [
+            "jina-embeddings系列",
+            "jina-reranker系列",
+            "Jina Reader",
+            "jina-colbert等"
+          ],
+          "quota": {
+            "amount": 1000000,
+            "unit": "tokens",
+            "description": "新用户1M免费tokens（第三方记录）"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "按token配额计，模型级限速见Jina dashboard"
+          },
+          "pitfalls": [
+            "官网jina.ai本网络不可达，数字仅第三方记录（2026-06），未经官方核实",
+            "更早资料曾称新用户10M tokens，与第三方1M不一致，实际数额存疑",
+            "非通用聊天模型API，主打embedding/rerank/Reader检索增强场景"
+          ],
+          "status": "unverified",
+          "source_url": "https://yangmao.ai/zh/providers/jina-ai/",
+          "source_date": "2026-12-27",
+          "confidence": "low",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "minimax",
+      "platform": "MiniMax 开放平台",
+      "homepage": "https://platform.minimaxi.com",
+      "country": "CN",
+      "base_urls": {
+        "openai": "https://api.minimaxi.com/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": true,
+        "requires_realname": true,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": null,
+        "notes": "订阅Key走api.minimax.cn套餐体系"
+      },
+      "offers": [
+        {
+          "type": "discount",
+          "models": [
+            "MiniMax-M3"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "M3系列『永久五折』定价（标准档输入2.10元/百万tokens、输出8.40元/百万tokens；含≤512K与>512K输入档、标准/优先服务档）"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "主力新模型M4无折扣（输入5元/输出20元每百万tokens）",
+            "优先服务档按标准价1.5倍计费"
+          ],
+          "status": "active",
+          "source_url": "https://platform.minimaxi.com/docs/m-plan/off-peak-offer",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null,
+          "paid": true
+        },
+        {
+          "type": "limited_promo",
+          "models": [
+            "M Plan/Token Plan订阅用户可用的MiniMax语言模型（M4、M3.1 Flash、M3等）"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": "credits",
+            "description": "闲时Token额度翻倍：每日23:00-次日09:00（北京时间）订阅额度按正常消耗的0.5倍扣除，即日2倍用量"
+          },
+          "valid_until": null,
+          "reset": "daily",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "仅限MiniMax Code平台内使用；不含积分包用量"
+          },
+          "pitfalls": [
+            "需付费订阅M Plan/Token Plan，非免费福利",
+            "活动结束时间另行公告",
+            "平台内的DeepSeek V4.1 Flash闲时5折沿用DeepSeek官方峰谷规则"
+          ],
+          "status": "active",
+          "source_url": "https://platform.minimaxi.com/docs/m-plan/off-peak-offer",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null,
+          "paid": true
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "mistral-la-plateforme",
+      "platform": "Mistral AI (La Plateforme)",
+      "homepage": "https://console.mistral.ai",
+      "country": "INTL",
+      "base_urls": {
+        "openai": "https://api.mistral.ai/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": "中国大陆需代理/海外网络（第三方）",
+        "notes": "Google/GitHub/邮箱注册，需邮箱验证；第三方称免费/Experiment试用档不需绑卡、不需手机验证"
+      },
+      "offers": [
+        {
+          "type": "free_tier",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "存在免费档/Experiment试用档；具体配额与速率以控制台为准，本次调研无法核实"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "第三方记录互相矛盾（'无明确限制' vs '1 RPM'），均不可采信；官方docs.mistral.ai本网络不可达"
+          },
+          "pitfalls": [
+            "官方文档在本网络被DNS污染不可达，免费档现状未能官方核实",
+            "免费档速率限制由Mistral动态调整，注册后需以控制台实测为准"
+          ],
+          "status": "unverified",
+          "source_url": "https://yangmao.ai/zh/providers/mistral/",
+          "source_date": "2026-12-27",
+          "confidence": "medium",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "moonshot-kimi",
+      "platform": "月之暗面 Kimi 开放平台",
+      "homepage": "https://platform.kimi.com",
+      "country": "CN",
+      "base_urls": {
+        "openai": "https://api.moonshot.cn/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": true,
+        "requires_realname": true,
+        "requires_card": false,
+        "new_users_only": true,
+        "region_restriction": null,
+        "notes": "充值前需完成个人实名认证（用户中心认证）；企业充值需企业认证"
+      },
+      "offers": [
+        {
+          "type": "new_user_credits",
+          "models": [
+            "kimi-k3.1-pro",
+            "kimi-k3"
+          ],
+          "quota": {
+            "amount": 15,
+            "unit": null,
+            "description": "完成首次充值后可领取15元代金券，可用于kimi-k3.1-pro和kimi-k3"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "按账户等级有RPM/TPM/TPD限速，见充值与限速文档"
+          },
+          "pitfalls": [
+            "需先自掏腰包完成首充才能领券，不是纯免费羊毛",
+            "不可用于高速版Kimi K3.1 Pro Highspeed",
+            "Kimi API为纯按量计费、无订阅制、无免费档",
+            "K2系列模型2026-10-31起停止向新注册用户开放，2026年12月底下线"
+          ],
+          "status": "active",
+          "source_url": "https://platform.kimi.com/docs/guide/account-and-payments",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null,
+          "paid": true
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "nvidia-nim",
+      "platform": "NVIDIA NIM (build.nvidia.com)",
+      "homepage": "https://build.nvidia.com",
+      "country": "INTL",
+      "base_urls": {
+        "openai": "https://integrate.api.nvidia.com/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": "第三方称中国大陆需代理",
+        "notes": "NVIDIA账号（邮箱）注册即可调用免费API；Key获取入口：build.nvidia.com/settings/keys（登录后 Generate Key）；base_url为既有官方惯例地址，本次页面未直接展示"
+      },
+      "offers": [
+        {
+          "type": "free_tier",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": 10000,
+            "unit": "requests",
+            "description": "免费API：10,000请求/天；build.nvidia.com上28+个Free Endpoint模型（含Nemotron、Inkling等系列）"
+          },
+          "valid_until": null,
+          "reset": "daily",
+          "rate_limits": {
+            "rpm": 40,
+            "rpd": 10000,
+            "notes": "官方页面数据（2026-12-27抓取）：Up to 40 rpm；10,000 requests per day；限速可能按模型和流量变化"
+          },
+          "pitfalls": [
+            "限速按模型和整体流量动态变化，可能触发节流",
+            "第三方站旧数据'开发者免费1000 requests'与官方当前10,000/天不符，以官方为准",
+            "高并发/生产用途需转dedicated endpoint部署"
+          ],
+          "status": "active",
+          "source_url": "https://build.nvidia.com/models",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "openai",
+      "platform": "OpenAI",
+      "homepage": "https://platform.openai.com",
+      "country": "INTL",
+      "base_urls": {
+        "openai": "https://api.openai.com/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": true,
+        "new_users_only": false,
+        "region_restriction": "区域可用列表制；platform.openai.com在本网络返回403，openai.com可达",
+        "notes": "API为按量付费，需添加支付方式；无新用户赠额活动（官方定价页未见）"
+      },
+      "offers": [
+        {
+          "type": "discount",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": "usd",
+            "description": "ChatGPT Business付费席位附赠月度API credits：每Standard席位$20/月、每Premium席位$100/月，按workspace池化、上限$500/月；年付一次性发放全年额度"
+          },
+          "valid_until": null,
+          "reset": "monthly",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "以OpenAI账户等级为准"
+          },
+          "pitfalls": [
+            "前提是订阅付费的ChatGPT Business，不是API新用户福利",
+            "首次发放按比例折算；未用额度在所属账期结束即过期，不可结转",
+            "官方注明'激活与资格有条件'、政策可能变更或终止",
+            "对普通个人免费用户无API赠额"
+          ],
+          "status": "active",
+          "source_url": "https://openai.com/api/pricing/",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null,
+          "paid": true
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "openrouter",
+      "platform": "OpenRouter",
+      "homepage": "https://openrouter.ai",
+      "country": "INTL",
+      "base_urls": {
+        "openai": "https://openrouter.ai/api/v1"
+      },
+      "protocols": [
+        "openai",
+        "anthropic"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": null,
+        "notes": "邮箱/GitHub/Google等注册；:free模型无需付费即可调用；Anthropic兼容与OpenAI兼容共用同一Base URL"
+      },
+      "offers": [
+        {
+          "type": "free_tier",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": "requests",
+            "description": "平台免费模型（模型ID以:free结尾，清单动态变化）长期可用，受每日请求数限制；注意与'个别渠道免费'区分，此为平台级免费档"
+          },
+          "valid_until": null,
+          "reset": "daily",
+          "rate_limits": {
+            "rpm": 20,
+            "rpd": 50,
+            "notes": "官方：累计充值低于$10时20 RPM / 50请求每天；累计充值不低于$10时20 RPM / 1000请求每天；key接口含free_model_daily_requests字段"
+          },
+          "pitfalls": [
+            ":free模型限速严格，未充值每天仅50次",
+            "免费模型清单与可用性动态变化，部分小provider渠道不稳定",
+            "免费档可能伴随数据使用条款（以各模型provider政策为准）"
+          ],
+          "status": "active",
+          "source_url": "https://openrouter.ai/docs/api-reference/limits",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "scnet-maas",
+      "platform": "超算互联网（scnet.cn）MaaS",
+      "homepage": "https://www.scnet.cn",
+      "country": "CN",
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": true,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": null,
+        "notes": "面向超算互联网平台注册用户，新客福利仅限活动期间新注册。新客判定严格：同一自然人多账号（同手机号/身份证/支付账号/邮箱/设备ID/IP）均不视为新账号。实名要求与API Base URL未查证——公开页面只有控制台/商城入口，未公布OpenAI兼容端点地址，protocols为根据平台openaimodels入口与Token Plan描述的推断，注册后需核实"
+      },
+      "offers": [
+        {
+          "type": "new_user_credits",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": 10000000,
+            "unit": "tokens",
+            "description": "新客尝鲜：免费领1000万Tokens量包，注册即享、实时到账，每个账号限领1次"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "赠送token用完后将自动扣减现金余额，如不想产生扣费需在用完前停止使用",
+            "到账后有效期数值为页面动态渲染，本次未能抓取，以到账时平台显示为准",
+            "实际发放的模型可能根据供应情况调整为其他规格模型",
+            "仅限活动期间新注册用户"
+          ],
+          "status": "active",
+          "source_url": "https://www.scnet.cn/home/subject/maas/index.html",
+          "source_date": "2026-12-27",
+          "confidence": "medium",
+          "verified": false,
+          "verified_date": null
+        },
+        {
+          "type": "limited_promo",
+          "models": [
+            "活动期间6款特惠商品（含GLM-5.3-Flash等，以活动页为准）"
+          ],
+          "quota": {
+            "amount": 100000000,
+            "unit": "tokens",
+            "description": "新客首单特惠（「亿」点首发）：0.1元抢1亿Tokens量包；6款特惠商品每账号限购2次"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "特价商品一经购买并交付不支持无理由退货退款",
+            "「GLM-5.3-Flash·老用户专享」仅限老用户购买且每人限购1次",
+            "具体商品规格、价格与库存以活动页为准"
+          ],
+          "status": "active",
+          "source_url": "https://www.scnet.cn/home/subject/maas/index.html",
+          "source_date": "2026-12-27",
+          "confidence": "medium",
+          "verified": false,
+          "verified_date": null,
+          "paid": true
+        },
+        {
+          "type": "free_tier",
+          "models": [
+            "GLM-5.3-Flash（Auto模型）"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "Auto模型（GLM-5.3-Flash）夜间闲时免费使用，活动页标注持续进行中"
+          },
+          "valid_until": null,
+          "reset": "daily",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "仅夜间闲时免费，闲时时段以平台公告为准",
+            "API接入地址未公开查证，需注册后在控制台确认"
+          ],
+          "status": "active",
+          "source_url": "https://www.scnet.cn/home/subject/maas/index.html",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        },
+        {
+          "type": "limited_promo",
+          "models": [
+            "Token量包（多模型）"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": "tokens",
+            "description": "冰点秒杀：Token量包低至0.04折~0.1折，具体档位以活动页为准"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "秒杀库存与时间有限",
+            "秒杀商品退款仅限平台技术原因（购买后7日内联系客服）"
+          ],
+          "status": "active",
+          "source_url": "https://www.scnet.cn/home/subject/maas/index.html",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null,
+          "paid": true
+        },
+        {
+          "type": "discount",
+          "models": [
+            "多款旗舰模型（Credits统一计量，兼容主流编程工具与Agent工具）"
+          ],
+          "quota": {
+            "amount": 60000,
+            "unit": "credits",
+            "description": "Token Plan月度订阅：基础版60000 Credits，多档套餐5.4折~6.4折；DeepSeek系列套餐内享低于5折"
+          },
+          "valid_until": null,
+          "reset": "monthly",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "付费订阅，非免费福利",
+            "订阅生效后不支持中途退款（可随时取消次月自动续费）",
+            "平台原因导致服务不可用超24小时可按剩余有效期折算退款"
+          ],
+          "status": "active",
+          "source_url": "https://www.scnet.cn/home/subject/maas/index.html",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null,
+          "paid": true
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "siliconflow",
+      "platform": "硅基流动 SiliconFlow",
+      "homepage": "https://siliconflow.cn",
+      "country": "CN",
+      "base_urls": {
+        "openai": "https://api.siliconflow.cn/v1"
+      },
+      "protocols": [
+        "openai",
+        "anthropic"
+      ],
+      "registration": {
+        "requires_phone": true,
+        "requires_realname": true,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": null,
+        "notes": "实名认证后才能使用全部免费模型（官方Rate Limits文档明确）"
+      },
+      "offers": [
+        {
+          "type": "free_tier",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "平台标注为免费的模型调用免费，账单中消耗显示为0元；免费模型名单以控制台模型广场为准"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "免费模型限流固定；收费模型按L0-L5月消费等级分层（语言模型RPM 1000-10000、TPM 5万-500万），部分模型已开启动态限流"
+          },
+          "pitfalls": [
+            "需先完成实名认证",
+            "免费模型名单动态调整：2026-12-14起XingChenAGI三款ASR模型由免费转为计费，2026-06-26起Nex-N2-Pro免费体验结束开始收费，早期Qwen3-8B等免费档已下线，勿依赖旧名单",
+            "2025-11-30后平台激励改以代金券形式发放（旧赠送余额转为代金券）",
+            "截至调研日未查证到面向新用户的固定赠送额度活动"
+          ],
+          "status": "active",
+          "source_url": "https://api-docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "stepfun",
+      "platform": "阶跃星辰 StepFun 开放平台",
+      "homepage": "https://platform.stepfun.com",
+      "country": "CN",
+      "base_urls": {
+        "openai": "https://api.stepfun.com/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": true,
+        "requires_realname": true,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": null,
+        "notes": "使用免费套餐必须完成实名认证；同一实名身份最多认证两个账号"
+      },
+      "offers": [
+        {
+          "type": "free_tier",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "存在免费套餐（官方FAQ确认），具体覆盖模型与额度未公示"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "见官方API速率限制文档，按账户分层"
+          },
+          "pitfalls": [
+            "免费套餐的具体额度/模型范围未能从官方文档确认，使用前需在控制台核实",
+            "平台主推按量付费与Step Plan订阅（月度Credit），促销规则以活动页为准"
+          ],
+          "status": "active",
+          "source_url": "https://platform.stepfun.com/docs/zh/faq/common-questions",
+          "source_date": "2026-12-27",
+          "confidence": "medium",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "tencent-tokenhub",
+      "platform": "腾讯云大模型服务平台 TokenHub（原腾讯混元服务入口）",
+      "homepage": "https://cloud.tencent.com/product/tokenhub",
+      "country": "CN",
+      "base_urls": {
+        "openai": "https://tokenhub.tencentmaas.com/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": true,
+        "requires_realname": true,
+        "requires_card": false,
+        "new_users_only": true,
+        "region_restriction": null,
+        "notes": "需注册腾讯云账号并完成实名认证（官方快速入门文档明确）；免费体验包每个主账号每模型限领一次"
+      },
+      "offers": [
+        {
+          "type": "new_user_credits",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": 1000000,
+            "unit": "tokens",
+            "description": "每个语言模型/多模态理解模型100万Tokens免费体验额度，有效期1年；视频生成送50积分、3D生成送100-500积分（按模型）"
+          },
+          "valid_until": "2026-12-31",
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "本期活动截至2026-12-31，是否延续以页面展示/官方公告为准（文档更新于2026-12-24，收录与使用前务必再核对）",
+            "额度从领取时起算1年，过期未用自动失效",
+            "免费额度用尽且未开启后付费时服务自动停止",
+            "免费额度不可转让、不可叠加、不可兑现",
+            "首次调用时平台可自动帮用户领取（限支持免费体验的模型）"
+          ],
+          "status": "active",
+          "source_url": "https://cloud.tencent.com/document/product/1823/130053",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "together-ai",
+      "platform": "Together AI",
+      "homepage": "https://www.together.ai",
+      "country": "INTL",
+      "base_urls": {
+        "openai": "https://api.together.xyz/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": "中国大陆需代理/海外网络（第三方）",
+        "notes": "Google/GitHub/邮箱注册；$5注册赠送为第三方信息，未官方核实"
+      },
+      "offers": [
+        {
+          "type": "free_tier",
+          "models": [
+            "Ternary Bonsai 27B"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": "tokens",
+            "description": "官方定价页标注该模型输入/输出均为Free（$0/M tokens）"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "以平台通用限速为准，官方定价页未单列"
+          },
+          "pitfalls": [
+            "免费模型仅此一款（官方定价页核实），清单可能变动",
+            "第三方称FLUX.1 Schnell图片生成完全免费，但当前官方定价页未见FLUX条目，疑已下线"
+          ],
+          "status": "active",
+          "source_url": "https://www.together.ai/pricing",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        },
+        {
+          "type": "new_user_credits",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": 5,
+            "unit": "usd",
+            "description": "注册送$5免费额度（第三方记录，2026-06）"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "按模型而定"
+          },
+          "pitfalls": [
+            "$5赠送未在官方定价页核实，仅第三方信息，可能已调整",
+            "第三方页面模型清单陈旧（仍列Llama 3.3/DeepSeek V3时代）"
+          ],
+          "status": "unverified",
+          "source_url": "https://yangmao.ai/zh/providers/together/",
+          "source_date": "2026-12-27",
+          "confidence": "low",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "upstage",
+      "platform": "Upstage (Solar)",
+      "homepage": "https://upstage.ai",
+      "country": "INTL",
+      "base_urls": {
+        "openai": "https://api.upstage.ai/v1"
+      },
+      "protocols": [
+        "openai"
+      ],
+      "registration": {
+        "requires_phone": false,
+        "requires_realname": false,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": null,
+        "notes": "韩国厂商；注册要求与API地址未能在本网络官方核实（docs站不可达），base_url为既有资料"
+      },
+      "offers": [
+        {
+          "type": "limited_promo",
+          "models": [
+            "Solar Mini 4.5"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "官方横幅：'Solar Mini 4.5 is now live. Get 70% off through Jan 6 (UTC)'——即七折出售（30% off按中文习惯易混淆，英文70% off=付30%）"
+          },
+          "valid_until": "2027-01-06",
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "官方定价页：Tier 1 limits为默认档"
+          },
+          "pitfalls": [
+            "英文'70% off'意为减免70%（即中文3折），实际折扣以下单页为准",
+            "仅折扣，Upstage无长期免费档（定价页未见free tier）",
+            "页面未写年份，2027-01-06为按当前日期推断",
+            "base_url与OpenAI兼容性未官方核实"
+          ],
+          "status": "active",
+          "source_url": "https://upstage.ai/pricing",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null,
+          "paid": true
+        },
+        {
+          "type": "discount",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "官方定价页Benefits：预付费金额+10% bonus credits"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "需先预付费，属于充值赠送而非免费额度",
+            "另有contributor mode阶梯折扣（价格表中c-*档，至2027-01-18等），规则细节在console.upstage.ai文档，本网络未核实"
+          ],
+          "status": "active",
+          "source_url": "https://upstage.ai/pricing",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null,
+          "paid": true
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "volcengine-ark",
+      "platform": "火山引擎·火山方舟",
+      "homepage": "https://www.volcengine.com/product/ark",
+      "country": "CN",
+      "base_urls": {
+        "openai": "https://ark.cn-beijing.volces.com/api/v3",
+        "anthropic": "https://ark.cn-beijing.volces.com/api/compatible"
+      },
+      "protocols": [
+        "openai",
+        "anthropic"
+      ],
+      "registration": {
+        "requires_phone": true,
+        "requires_realname": true,
+        "requires_card": false,
+        "new_users_only": true,
+        "region_restriction": null,
+        "notes": "注册火山引擎账号即得免费推理额度；额度耗尽后继续使用需实名认证并手动开通模型推理服务；协作奖励计划需实名+开通服务+关闭安心体验模式"
+      },
+      "offers": [
+        {
+          "type": "new_user_credits",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": 500000,
+            "unit": "tokens",
+            "description": "每个模型赠送50万tokens（来自方舟控制台体验页官方文案；官方《免费推理额度》文档未写死数字）"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "50万数字来自体验页文案而非文档，入库前建议以控制台实测复核",
+            "仅抵扣按token后付费的在线推理费用，不能抵扣插件/知识库费用、批量推理、缓存存储费",
+            "基础模型与其精调后模型共享额度",
+            "可开启『安心体验模式』避免额度耗尽后扣费",
+            "文档未明示新用户额度有效期，以控制台为准"
+          ],
+          "status": "active",
+          "source_url": "https://docs.volcengine.com/docs/zh/ark/free-inference-quota",
+          "source_date": "2026-12-27",
+          "confidence": "medium",
+          "verified": false,
+          "verified_date": null
+        },
+        {
+          "type": "limited_promo",
+          "models": [
+            "指定模型（名单动态变化，以活动页为准；2026-09/10月已有多批退出，如Doubao-Seed-2.1/2.0系列、DeepSeek-V3/V4系列、GLM-4.7/5.2、Kimi-K2/K3等）"
+          ],
+          "quota": {
+            "amount": 5000000,
+            "unit": "tokens",
+            "description": "协作奖励计划二期：授权模型接入点后，每日按前一日采集量（每模型不超过500万tokens）返还等量免费资源包，另有首次授权冷启动资源包"
+          },
+          "valid_until": null,
+          "reset": "daily",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "本质是数据协作换额度：需授权平台采集推理数据（匿名化），可随时撤回",
+            "奖励包发放后30个自然日内有效，到期清零",
+            "仅抵扣在线推理按token后付费用量，不支持批量推理、模型单元、TPM保障包、缓存存储",
+            "低优（Flex）模式调用不采集数据、不返奖励包",
+            "仅部分模型支持，名单动态变化，参与人数多时资源包发放可能延迟"
+          ],
+          "status": "active",
+          "source_url": "https://docs.volcengine.com/docs/zh/ark/free-inference-quota",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "xfyun-spark",
+      "platform": "科大讯飞开放平台（星火/星辰MaaS）",
+      "homepage": "https://www.xfyun.cn",
+      "country": "CN",
+      "base_urls": {
+        "openai": "https://tokens.xf-yun.com/v1"
+      },
+      "protocols": [
+        "openai",
+        "anthropic"
+      ],
+      "registration": {
+        "requires_phone": true,
+        "requires_realname": true,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": null,
+        "notes": "正式商用需先完成实名认证（个人/企业）；免费额度需在产品页面手动领取"
+      },
+      "offers": [
+        {
+          "type": "limited_promo",
+          "models": [
+            "星火大模型系列（Spark X2.5等）"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": "tokens",
+            "description": "官方文档指引『前往产品页面领取免费额度』，具体赠送量未在文档公示，以领取页为准"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "推理接口统一支持并发20路（官方计费说明）"
+          },
+          "pitfalls": [
+            "免费额度具体数字未能从官方页面确认（产品页为JS渲染），领取前以控制台为准",
+            "星火WebAPI走WebSocket（wss://spark-api.xf-yun.com），非OpenAI HTTP格式",
+            "Max版本套餐已于2026-03-10下线，授权用量并入Ultra（X1.5）",
+            "星辰MaaS的Coding Plan好友邀请活动已于2026-07-02下线"
+          ],
+          "status": "active",
+          "source_url": "https://www.xfyun.cn/doc/spark/Web.html",
+          "source_date": "2026-12-27",
+          "confidence": "medium",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    },
+    {
+      "id": "zhipu-bigmodel",
+      "platform": "智谱AI开放平台（BigModel）",
+      "homepage": "https://bigmodel.cn",
+      "country": "CN",
+      "base_urls": {
+        "openai": "https://open.bigmodel.cn/api/paas/v4",
+        "anthropic": "https://open.bigmodel.cn/api/anthropic"
+      },
+      "protocols": [
+        "openai",
+        "anthropic"
+      ],
+      "registration": {
+        "requires_phone": true,
+        "requires_realname": true,
+        "requires_card": false,
+        "new_users_only": false,
+        "region_restriction": null,
+        "notes": ""
+      },
+      "offers": [
+        {
+          "type": "free_tier",
+          "models": [
+            "GLM-4.7-Flash",
+            "GLM-4-Flash-250414",
+            "GLM-Z1-Flash",
+            "GLM-4.6V-Flash",
+            "GLM-4V-Flash",
+            "GLM-4.1V-Thinking-Flash",
+            "CogView-3-Flash"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": null,
+            "description": "官方定价表中标注『免费』的模型，输入/输出单价均为0元，长期有效；CogView-3-Flash为图像生成按次免费"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": "定价页未列RPM"
+          },
+          "pitfalls": [
+            "免费模型名单以官方定价页为准，会随新版本发布调整",
+            "旗舰模型（GLM-5.x等）为付费",
+            "2026-12-27 实测：GLM-4.7-Flash 调用成功（HTTP 200，41 tokens）；该模型为推理型，max_tokens 过小会被 reasoning_tokens 占满导致正文为空，建议设 ≥256"
+          ],
+          "status": "active",
+          "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": true,
+          "verified_date": "2026-12-27"
+        },
+        {
+          "type": "new_user_credits",
+          "models": [
+            "all"
+          ],
+          "quota": {
+            "amount": null,
+            "unit": "credits",
+            "description": "『平台体验金』：针对新客户体验场景赠予的限时体验金，金额未公开公示，以到账为准"
+          },
+          "valid_until": null,
+          "reset": "none",
+          "rate_limits": {
+            "rpm": null,
+            "rpd": null,
+            "notes": ""
+          },
+          "pitfalls": [
+            "服务协议约定体验金通常自发放之日起30天有效，平台有权随时调整",
+            "不可提现、不可转让、不可开票",
+            "是否发放、发多少以账户实际到账为准，官方文档未公示具体金额"
+          ],
+          "status": "active",
+          "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+          "source_date": "2026-12-27",
+          "confidence": "high",
+          "verified": false,
+          "verified_date": null
+        }
+      ],
+      "updated_at": "2026-12-27"
+    }
+  ]
+}

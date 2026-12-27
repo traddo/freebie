@@ -54,9 +54,15 @@ litellm --config litellm-config.yaml       # 统一端点默认 http://0.0.0.0:4
 
 ## 4. 更新羊毛数据
 
+平台介绍、注册入口、必填项、免费额度等 registry 数据由维护者集中维护并发布到 GitHub，用户只管拉取：
+
 ```bash
-git pull    # registry 数据随仓库更新，Web 页刷新即生效
+python3 -m freebie update   # 拉取维护者发布的最新数据 → 本地缓存（~/.config/freebie/registry），网页刷新即生效
+# 仓库安装方式也可：git pull（仓库自带数据随代码更新）
 ```
+
+update 后缓存数据优先于仓库自带；想回退自带版本，删除 `~/.config/freebie/registry/` 即可。
+你本地的 Key、测试结果、模型选择只存在本机，永远不随数据发布。
 
 ## 5. 用量台账（温度计）
 

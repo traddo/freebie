@@ -94,6 +94,10 @@ details.api code{background:#f0f2f4;padding:1px 6px;border-radius:6px;font-size:
 .models-head{font-size:13px;font-weight:600;margin-bottom:6px}
 .models-head .hint{font-weight:400;color:var(--sub);font-size:12px}
 .m-item{display:inline-flex;align-items:center;gap:5px;margin:2px 8px 2px 0;font-size:13px;background:#f8f9fb;border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer}
+.guide code{background:#f0f2f4;padding:1px 6px;border-radius:6px;font-size:12px}
+details.rekey{margin:6px 0}
+details.rekey summary{color:var(--sub)}
+footer code{background:#f0f2f4;padding:0 4px;border-radius:4px}
 footer{color:var(--sub);font-size:12px;margin-top:24px;text-align:center}
 footer a{color:var(--acc)}
 """
@@ -351,17 +355,58 @@ def _render_platform(p: dict, connected: dict | None = None) -> str:
     needs_acct = needs_account_id(p)
     acct_ph = "Account ID（自动拼接 URL）" if needs_acct else "Base URL 覆盖（可选）"
     entry = (connected or {}).get(p.get("id"))
+    tested_ok = bool(entry and entry.get("last_test_ok"))
+    tested_at = (entry or {}).get("last_tested_at")
 
-    if needs_acct:
+    if entry and tested_ok:
+        # 已接入且测试通过：不再展示注册/填 Key 流程，模型选择是主操作
+        reg_btn = ""
+        test_badge = '<span class="badge st-active">✅ 测试通过</span>'
         guide = (
-            '<div class="guide">需要填写：<b>API Key</b>（第一个输入框）+ <b>Account ID</b>'
-            "（第二个输入框，平台控制台首页可找到）——URL 由 Freebie 自动拼接；Key 仅存本机。</div>"
+            '<div class="guide">已接入且测试通过——勾选下方「模型选择」保存后，'
+            "命令行运行 <code>freebie gen</code> 生成网关配置即可使用。</div>"
         )
+        connect_html = f"""
+    <details class="rekey"><summary>更换 Key / 重新接入</summary>
+      <div class="connect">
+        <input type="password" class="key-input" placeholder="粘贴新 API Key（覆盖旧值）">
+        <input type="text" class="base-input" placeholder="{acct_ph}">
+        <button class="btn" data-act="save">保存</button>
+        <button class="btn ghost" data-act="test">测试</button>
+        <span class="conn-status ok">✅ 测试通过（{esc(tested_at)}）</span>
+      </div>
+    </details>"""
     else:
-        guide = (
-            '<div class="guide">需要填写：<b>API Key</b>（下面第一个输入框即可，Base URL 自动用平台默认值）；'
-            "Key 仅存本机（~/.config/freebie，权限 0600），不会上传。</div>"
-        )
+        test_badge = ""
+        if entry:
+            guide = (
+                '<div class="guide">Key 已保存。点「测试」验证连通性，通过后勾选下方模型并保存。</div>'
+            )
+            status_init = (
+                f'<span class="conn-status err">❌ 最近测试 {esc(tested_at)}</span>'
+                if tested_at
+                else '<span class="conn-status"></span>'
+            )
+        elif needs_acct:
+            guide = (
+                '<div class="guide">需要填写：<b>API Key</b>（第一个输入框）+ <b>Account ID</b>'
+                "（第二个输入框，平台控制台首页可找到）——URL 由 Freebie 自动拼接；Key 仅存本机。</div>"
+            )
+            status_init = '<span class="conn-status"></span>'
+        else:
+            guide = (
+                '<div class="guide">需要填写：<b>API Key</b>（下面第一个输入框即可，Base URL 自动用平台默认值）；'
+                "Key 仅存本机（~/.config/freebie，权限 0600），不会上传。</div>"
+            )
+            status_init = '<span class="conn-status"></span>'
+        connect_html = f"""
+    <div class="connect">
+      <input type="password" class="key-input" placeholder="粘贴 API Key（仅存本机 ~/.config/freebie）">
+      <input type="text" class="base-input" placeholder="{acct_ph}">
+      <button class="btn" data-act="save">保存</button>
+      <button class="btn ghost" data-act="test">测试</button>
+      {status_init}
+    </div>"""
 
     sel = set((entry or {}).get("models") or [])
     models_list = enumerable_models(p)
@@ -385,18 +430,12 @@ def _render_platform(p: dict, connected: dict | None = None) -> str:
       <div class="badges">
         <span class="badge {country_cls}">{country_label}</span>
         <span class="badge st-{best_status}">{STATUS_LABEL.get(best_status, best_status)}</span>
-        {conned}
+        {conned}{test_badge}
       </div>
     </div>
     <div class="actions">{reg_btn}</div>
     {guide}
-    <div class="connect">
-      <input type="password" class="key-input" placeholder="粘贴 API Key（仅存本机 ~/.config/freebie）">
-      <input type="text" class="base-input" placeholder="{acct_ph}">
-      <button class="btn" data-act="save">保存</button>
-      <button class="btn ghost" data-act="test">测试</button>
-      <span class="conn-status"></span>
-    </div>
+    {connect_html}
     {f'<div class="reqs">注册要求：{tags_html}</div>' if tags_html else ""}
     {notes_html}
     {offers_html}
@@ -454,7 +493,7 @@ def render_page(platforms: list[dict], connected: dict | None = None) -> str:
     <span id="count"></span>
   </div>
   {cards}
-  <footer>Freebie · 数据：registry/platforms/*.json · Schema：registry/schema/freebie.schema.json · API：<a href="/api/platforms">/api/platforms</a></footer>
+  <footer>Freebie · 数据由维护者维护并发布：仓库自带 + GitHub Releases（<code>freebie update</code> 拉取最新，缓存优先）· Schema：registry/schema/freebie.schema.json · API：<a href="/api/platforms">/api/platforms</a></footer>
 </div>
 <script>{JS}</script>
 </body>

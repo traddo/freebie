@@ -3,14 +3,17 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import json
 import os
 import secrets
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 from . import store
 from .connect import default_base_url, needs_account_id, probe_key, resolve_base_url
-from .registry import DEFAULT_REGISTRY_DIR, enumerable_models, load_platforms
+from .registry import enumerable_models, load_platforms, resolve_registry_dir
 from .usage import cmd_usage
 from .web import STATUS_LABEL, TYPE_LABEL, serve
 
@@ -23,13 +26,13 @@ def _find_platform(platform_id: str, registry_dir) -> dict | None:
 
 
 def cmd_web(args) -> int:
-    serve(args.host, args.port, args.registry)
+    serve(args.host, args.port, resolve_registry_dir(args.registry))
     return 0
 
 
 def cmd_list(args) -> int:
     keys = store.load_keys()
-    platforms = load_platforms(args.registry)
+    platforms = load_platforms(resolve_registry_dir(args.registry))
     for p in platforms:
         mark = "🔑" if p["id"] in keys else "  "
         print(f"{mark} {p['id']:<26} {p['platform']}  [{p['country']}]")
@@ -43,7 +46,7 @@ def cmd_list(args) -> int:
 
 
 def cmd_add(args) -> int:
-    p = _find_platform(args.platform_id, args.registry)
+    p = _find_platform(args.platform_id, resolve_registry_dir(args.registry))
     if not p:
         print(f"未知平台 '{args.platform_id}'，查看: python3 -m freebie list")
         return 1
@@ -82,7 +85,7 @@ def cmd_remove(args) -> int:
 
 
 def cmd_test(args) -> int:
-    p = _find_platform(args.platform_id, args.registry)
+    p = _find_platform(args.platform_id, resolve_registry_dir(args.registry))
     if not p:
         print(f"未知平台 '{args.platform_id}'")
         return 1
@@ -98,6 +101,48 @@ def cmd_test(args) -> int:
         last_test_ok=ok,
     )
     return 0 if ok else 1
+
+
+REGISTRY_URL = (
+    "https://github.com/traddo/freebie/releases/download/"
+    "registry/freebie-registry.json"
+)
+
+
+def fetch_json(url: str, timeout: int = 30):
+    req = urllib.request.Request(url, headers={"User-Agent": "freebie-update"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def cmd_update(args) -> int:
+    """拉取维护者发布的 registry 数据到本地缓存；web/CLI 自动优先用缓存。"""
+    url = args.url or REGISTRY_URL
+    print(f"拉取: {url}")
+    try:
+        data = fetch_json(url)
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+        print(f"❌ 拉取失败: {e}")
+        print("   也可 git pull 更新（仓库安装方式）；或用 --url 指定其他数据源")
+        return 1
+    platforms = data.get("platforms") if isinstance(data, dict) else None
+    if not isinstance(platforms, list) or not platforms:
+        print("❌ 数据格式错误：缺 platforms 列表")
+        return 1
+    if not all(isinstance(p, dict) and p.get("id") for p in platforms):
+        print("❌ 数据格式错误：有条目缺 id")
+        return 1
+    cache = store.REGISTRY_CACHE_DIR
+    cache.mkdir(parents=True, exist_ok=True)
+    for old in cache.glob("*.json"):
+        old.unlink()  # 整体替换，避免新旧混杂
+    for p in platforms:
+        (cache / f"{p['id']}.json").write_text(
+            json.dumps(p, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+    print(f"✅ 已更新 {len(platforms)} 个平台（数据版本 {data.get('generated_at', '?')}）→ {cache}")
+    print("网页与 CLI 将自动使用最新数据；想回退仓库自带版本，删除上述缓存目录即可")
+    return 0
 
 
 def _litellm_proto(base: str, urls: dict) -> str | None:
@@ -124,7 +169,7 @@ def cmd_gen(args) -> int:
         print("还没有接入任何平台，先执行: python3 -m freebie add <platform-id>")
         return 1
     store.KEY_DIR.mkdir(parents=True, exist_ok=True)
-    platforms = {p["id"]: p for p in load_platforms(args.registry)}
+    platforms = {p["id"]: p for p in load_platforms(resolve_registry_dir(args.registry))}
 
     entries: list[tuple[str, str, str, str]] = []  # (model_name, model, api_key, base)
     notes: list[str] = []
@@ -233,33 +278,38 @@ def main(argv=None) -> int:
     p_web = sub.add_parser("web", help="启动羊毛目录 Web 服务（默认子命令）")
     p_web.add_argument("--host", default="127.0.0.1")
     p_web.add_argument("--port", type=int, default=9527)
-    p_web.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
+    p_web.add_argument("--registry", default=None, help="registry 数据目录（默认：freebie update 缓存优先，否则仓库自带）")
 
     p_list = sub.add_parser("list", help="列出全部平台与优惠")
-    p_list.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
+    p_list.add_argument("--registry", default=None, help="registry 数据目录（默认：freebie update 缓存优先，否则仓库自带）")
 
     p_add = sub.add_parser("add", help="保存某平台的 API Key")
     p_add.add_argument("platform_id")
     p_add.add_argument("--key", help="Key（缺省时交互输入）")
     p_add.add_argument("--base-url", dest="base_url", help="覆盖默认 Base URL")
     p_add.add_argument("--account-id", dest="account_id", help="Account ID（自动拼接 URL 中的 {account_id} 占位符）")
-    p_add.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
+    p_add.add_argument("--registry", default=None, help="registry 数据目录（默认：freebie update 缓存优先，否则仓库自带）")
 
     p_rm = sub.add_parser("remove", help="移除已保存的 Key")
     p_rm.add_argument("platform_id")
 
     p_test = sub.add_parser("test", help="测试已保存 Key 的连通性")
     p_test.add_argument("platform_id")
-    p_test.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
+    p_test.add_argument("--registry", default=None, help="registry 数据目录（默认：freebie update 缓存优先，否则仓库自带）")
 
     p_gen = sub.add_parser("gen", help="生成 LiteLLM 配置（litellm-config.yaml）")
     p_gen.add_argument("--output", default="litellm-config.yaml")
-    p_gen.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
+    p_gen.add_argument("--registry", default=None, help="registry 数据目录（默认：freebie update 缓存优先，否则仓库自带）")
 
     p_usage = sub.add_parser("usage", help="本地用量台账（读用量 JSONL 日志）")
     p_usage.add_argument("--log", default=None, help="JSONL 日志路径（默认 ~/.config/freebie/usage.jsonl）")
     p_usage.add_argument("--days", type=int, default=7, help="聚合最近 N 天（默认 7）")
-    p_usage.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
+    p_usage.add_argument("--registry", default=None, help="registry 数据目录（默认：freebie update 缓存优先，否则仓库自带）")
+
+    p_up = sub.add_parser(
+        "update", help="拉取维护者发布的最新羊毛数据（GitHub Releases → 本地缓存）"
+    )
+    p_up.add_argument("--url", default=None, help="数据 URL（默认官方 Releases 地址）")
 
     if not argv:
         argv = ["web"]
@@ -272,5 +322,6 @@ def main(argv=None) -> int:
         "test": cmd_test,
         "gen": cmd_gen,
         "usage": cmd_usage,
+        "update": cmd_update,
     }
     return dispatch[args.cmd](args)
