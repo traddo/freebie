@@ -6,7 +6,9 @@
   "base_urls": {
     "openai": "https://api.upstage.ai/v1"
   },
-  "protocols": ["openai"],
+  "protocols": [
+    "openai"
+  ],
   "registration": {
     "requires_phone": false,
     "requires_realname": false,
@@ -18,7 +20,9 @@
   "offers": [
     {
       "type": "limited_promo",
-      "models": ["Solar Mini 4.5"],
+      "models": [
+        "Solar Mini 4.5"
+      ],
       "quota": {
         "amount": null,
         "unit": null,
@@ -26,7 +30,11 @@
       },
       "valid_until": "2027-01-06",
       "reset": "none",
-      "rate_limits": { "rpm": null, "rpd": null, "notes": "官方定价页：Tier 1 limits为默认档" },
+      "rate_limits": {
+        "rpm": null,
+        "rpd": null,
+        "notes": "官方定价页：Tier 1 limits为默认档"
+      },
       "pitfalls": [
         "英文'70% off'意为减免70%（即中文3折），实际折扣以下单页为准",
         "仅折扣，Upstage无长期免费档（定价页未见free tier）",
@@ -38,11 +46,14 @@
       "source_date": "2026-12-27",
       "confidence": "high",
       "verified": false,
-      "verified_date": null
+      "verified_date": null,
+      "paid": true
     },
     {
       "type": "discount",
-      "models": ["all"],
+      "models": [
+        "all"
+      ],
       "quota": {
         "amount": null,
         "unit": null,
@@ -50,7 +61,11 @@
       },
       "valid_until": null,
       "reset": "none",
-      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
+      "rate_limits": {
+        "rpm": null,
+        "rpd": null,
+        "notes": ""
+      },
       "pitfalls": [
         "需先预付费，属于充值赠送而非免费额度",
         "另有contributor mode阶梯折扣（价格表中c-*档，至2027-01-18等），规则细节在console.upstage.ai文档，本网络未核实"
@@ -60,7 +75,8 @@
       "source_date": "2026-12-27",
       "confidence": "high",
       "verified": false,
-      "verified_date": null
+      "verified_date": null,
+      "paid": true
     }
   ],
   "updated_at": "2026-12-27"

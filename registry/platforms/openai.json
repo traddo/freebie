@@ -6,7 +6,9 @@
   "base_urls": {
     "openai": "https://api.openai.com/v1"
   },
-  "protocols": ["openai"],
+  "protocols": [
+    "openai"
+  ],
   "registration": {
     "requires_phone": false,
     "requires_realname": false,
@@ -18,7 +20,9 @@
   "offers": [
     {
       "type": "discount",
-      "models": ["all"],
+      "models": [
+        "all"
+      ],
       "quota": {
         "amount": null,
         "unit": "usd",
@@ -26,7 +30,11 @@
       },
       "valid_until": null,
       "reset": "monthly",
-      "rate_limits": { "rpm": null, "rpd": null, "notes": "以OpenAI账户等级为准" },
+      "rate_limits": {
+        "rpm": null,
+        "rpd": null,
+        "notes": "以OpenAI账户等级为准"
+      },
       "pitfalls": [
         "前提是订阅付费的ChatGPT Business，不是API新用户福利",
         "首次发放按比例折算；未用额度在所属账期结束即过期，不可结转",
@@ -38,7 +46,8 @@
       "source_date": "2026-12-27",
       "confidence": "high",
       "verified": false,
-      "verified_date": null
+      "verified_date": null,
+      "paid": true
     }
   ],
   "updated_at": "2026-12-27"

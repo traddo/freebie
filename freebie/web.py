@@ -28,10 +28,10 @@ CSS = """
 body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
 .wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
 header h1{margin:0 0 4px;font-size:26px}
-header p.sub{margin:0 0 16px;color:var(--sub)}
+header p.sub{margin:0 0 16px;color:var(--sub);font-size:13px}
 .banner{background:#fff8e6;border:1px solid #f0e0b0;border-radius:8px;padding:10px 14px;font-size:13px;color:#7a6520;margin-bottom:16px}
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
-.toolbar input[type=search]{flex:1;min-width:220px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.toolbar input[type=search]{flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
 .toolbar select{padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .toolbar label{font-size:13px;color:var(--sub);white-space:nowrap}
 #count{font-size:13px;color:var(--sub);margin-left:auto}
@@ -43,6 +43,7 @@ header p.sub{margin:0 0 16px;color:var(--sub)}
 .badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--line);background:#f0f2f4;color:var(--sub)}
 .badge.cn{background:#fdecec;border-color:#f5c2c2;color:#b03a3a}
 .badge.intl{background:#e8f1fd;border-color:#bcd4f0;color:#2b5fa8}
+.badge.paid{background:#fff0f0;border-color:#e5b8b8;color:#b03a3a}
 .st-active{background:#e7f6ec;border-color:#bfe3c9;color:#1e7a3c}
 .st-unverified{background:#fff4e0;border-color:#f0d9a8;color:#8a6d1a}
 .st-expired{background:#eee;border-color:#ddd;color:#888}
@@ -66,6 +67,9 @@ header p.sub{margin:0 0 16px;color:var(--sub)}
 details{margin:6px 0;font-size:13px}
 summary{cursor:pointer;color:var(--acc)}
 details ul{margin:6px 0;padding-left:20px;color:var(--sub)}
+details.api{margin-top:10px}
+details.api summary{color:var(--sub)}
+details.api code{background:#f0f2f4;padding:1px 6px;border-radius:6px;font-size:12px;word-break:break-all}
 .src{font-size:12px;color:var(--sub);margin-top:6px;word-break:break-all}
 .src a{color:var(--acc)}
 .note{font-size:12px;color:var(--sub);background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px}
@@ -77,16 +81,24 @@ JS = """
 const q = document.getElementById('q');
 const cs = document.getElementById('country');
 const hx = document.getElementById('hideExpired');
+const hp = document.getElementById('hidePaid');
 const ct = document.getElementById('count');
 const cards = Array.from(document.querySelectorAll('.card'));
 function apply() {
   const t = q.value.trim().toLowerCase();
   let n = 0;
-  for (const c of cards) {
-    const show = (!t || c.dataset.search.includes(t))
-      && (!cs.value || c.dataset.country === cs.value)
-      && !(hx.checked && c.dataset.status === 'expired');
-    c.style.display = show ? '' : 'none';
+  for (const card of cards) {
+    const cardHidden = hx.checked && card.dataset.status === 'expired';
+    let visible = 0;
+    for (const off of card.querySelectorAll('.offer')) {
+      const hide = hp.checked && off.dataset.paid === '1';
+      off.style.display = hide ? 'none' : '';
+      if (!hide) visible++;
+    }
+    const show = !cardHidden && visible > 0
+      && (!t || card.dataset.search.includes(t))
+      && (!cs.value || card.dataset.country === cs.value);
+    card.style.display = show ? '' : 'none';
     if (show) n++;
   }
   ct.textContent = '显示 ' + n + ' / ' + cards.length;
@@ -94,6 +106,7 @@ function apply() {
 q.addEventListener('input', apply);
 cs.addEventListener('change', apply);
 hx.addEventListener('change', apply);
+hp.addEventListener('change', apply);
 for (const b of document.querySelectorAll('button.copy')) {
   b.addEventListener('click', () => {
     navigator.clipboard.writeText(b.dataset.url).then(() => {
@@ -117,6 +130,8 @@ def _render_offer(offer: dict) -> str:
     conf = offer.get("confidence", "")
     quota = offer.get("quota", {}) or {}
     limits = offer.get("rate_limits", {}) or {}
+    paid = bool(offer.get("paid"))
+    paid_badge = '<span class="badge paid">收费</span>' if paid else ""
 
     bits = []
     if limits.get("rpm"):
@@ -154,10 +169,11 @@ def _render_offer(offer: dict) -> str:
         )
 
     return f"""
-    <div class="offer">
+    <div class="offer" data-paid="{'1' if paid else '0'}">
       <div class="offer-head">
         <span class="badge type">{esc(TYPE_LABEL.get(otype, otype))}</span>
         <span class="badge st-{esc(status)}">{esc(STATUS_LABEL.get(status, status))}</span>
+        {paid_badge}
         <strong>{esc(quota.get("description", ""))}</strong>
       </div>
       <div class="chips">{chips}</div>
@@ -194,6 +210,14 @@ def _render_platform(p: dict) -> str:
             f'<code>{esc(url)}</code> '
             f'<button class="btn ghost copy" data-url="{esc(url)}">复制</button></div>'
         )
+    api_html = ""
+    if base_html:
+        api_html = (
+            '<details class="api"><summary>API 接入信息（注册拿到 Key 后使用）</summary>'
+            + base_html
+            + f'<div class="limits">CLI 接入：<code>python3 -m freebie add {esc(p.get("id", ""))}</code>'
+            " → <code>test</code> → <code>gen</code></div></details>"
+        )
 
     notes = []
     if req.get("region_restriction"):
@@ -227,10 +251,10 @@ def _render_platform(p: dict) -> str:
       </div>
     </div>
     <div class="actions">{reg_btn}</div>
-    {base_html}
     {f'<div class="reqs">注册要求：{tags_html}</div>' if tags_html else ""}
     {notes_html}
     {offers_html}
+    {api_html}
   </section>"""
 
 
@@ -256,7 +280,8 @@ def render_page(platforms: list[dict]) -> str:
 <div class="wrap">
   <header>
     <h1>🐑 Freebie 羊毛目录</h1>
-    <p class="sub">各大模型平台免费 / 优惠额度一览 · 共 {len(platforms)} 个平台、{n_offers} 条优惠（{stat['active']} 有效 / {stat['unverified']} 未核实 / {stat['expired']} 已退役）</p>
+    <p class="sub">各大模型平台免费 / 优惠额度一览 · 共 {len(platforms)} 个平台、{n_offers} 条优惠（{stat['active']} 有效 / {stat['unverified']} 未核实 / {stat['expired']} 已退役）<br>
+    排序：免费可用 → 付费可用 → 已退役；组内按 有效 &gt; 未核实、官方确认 &gt; 第三方 &gt; 存疑、已实测优先</p>
   </header>
   <div class="banner">⚠️ 所有条目均未经实测（verified=false），羊毛活动变化快，注册与调用前请以平台实时页面为准；每条数据附来源链接与查证日期（{esc(latest)}）。</div>
   <div class="toolbar">
@@ -267,6 +292,7 @@ def render_page(platforms: list[dict]) -> str:
       <option value="INTL">海外</option>
     </select>
     <label><input type="checkbox" id="hideExpired"> 隐藏已退役</label>
+    <label><input type="checkbox" id="hidePaid"> 隐藏收费服务</label>
     <span id="count"></span>
   </div>
   {cards}

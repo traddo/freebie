@@ -139,6 +139,10 @@
         "verified_date": {
           "type": ["string", "null"],
           "format": "date"
+        },
+        "paid": {
+          "type": "boolean",
+          "description": "是否需要付费才能使用（折扣/绑卡/首充/付费订阅前提等）；缺省 false = 免费。网页『隐藏收费服务』筛选依赖此字段"
         }
       }
     }

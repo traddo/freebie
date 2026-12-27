@@ -43,6 +43,7 @@ Schema：`registry/schema/freebie.schema.json`（JSON Schema draft 2020-12）。
 | `confidence` | ✅ | `high` 官方直接确认 / `medium` 第三方转载 / `low` 旧信息或传闻 |
 | `verified` | ✅ | 是否有人实际注册并调用成功（新记录一律 false） |
 | `verified_date` | | 实测日期 |
+| `paid` | | 是否需要付费才能使用（折扣/绑卡/首充/付费订阅前提等）；缺省 false = 免费。网页"隐藏收费服务"筛选依赖此字段 |
 
 ## 三个"可信度"字段的分工
 

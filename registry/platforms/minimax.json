@@ -6,7 +6,9 @@
   "base_urls": {
     "openai": "https://api.minimaxi.com/v1"
   },
-  "protocols": ["openai"],
+  "protocols": [
+    "openai"
+  ],
   "registration": {
     "requires_phone": true,
     "requires_realname": true,
@@ -18,7 +20,9 @@
   "offers": [
     {
       "type": "discount",
-      "models": ["MiniMax-M3"],
+      "models": [
+        "MiniMax-M3"
+      ],
       "quota": {
         "amount": null,
         "unit": null,
@@ -26,7 +30,11 @@
       },
       "valid_until": null,
       "reset": "none",
-      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
+      "rate_limits": {
+        "rpm": null,
+        "rpd": null,
+        "notes": ""
+      },
       "pitfalls": [
         "主力新模型M4无折扣（输入5元/输出20元每百万tokens）",
         "优先服务档按标准价1.5倍计费"
@@ -36,11 +44,14 @@
       "source_date": "2026-12-27",
       "confidence": "high",
       "verified": false,
-      "verified_date": null
+      "verified_date": null,
+      "paid": true
     },
     {
       "type": "limited_promo",
-      "models": ["M Plan/Token Plan订阅用户可用的MiniMax语言模型（M4、M3.1 Flash、M3等）"],
+      "models": [
+        "M Plan/Token Plan订阅用户可用的MiniMax语言模型（M4、M3.1 Flash、M3等）"
+      ],
       "quota": {
         "amount": null,
         "unit": "credits",
@@ -48,7 +59,11 @@
       },
       "valid_until": null,
       "reset": "daily",
-      "rate_limits": { "rpm": null, "rpd": null, "notes": "仅限MiniMax Code平台内使用；不含积分包用量" },
+      "rate_limits": {
+        "rpm": null,
+        "rpd": null,
+        "notes": "仅限MiniMax Code平台内使用；不含积分包用量"
+      },
       "pitfalls": [
         "需付费订阅M Plan/Token Plan，非免费福利",
         "活动结束时间另行公告",
@@ -59,7 +74,8 @@
       "source_date": "2026-12-27",
       "confidence": "high",
       "verified": false,
-      "verified_date": null
+      "verified_date": null,
+      "paid": true
     }
   ],
   "updated_at": "2026-12-27"

@@ -6,7 +6,9 @@
   "base_urls": {
     "openai": "https://api.moonshot.cn/v1"
   },
-  "protocols": ["openai"],
+  "protocols": [
+    "openai"
+  ],
   "registration": {
     "requires_phone": true,
     "requires_realname": true,
@@ -18,7 +20,10 @@
   "offers": [
     {
       "type": "new_user_credits",
-      "models": ["kimi-k3.1-pro", "kimi-k3"],
+      "models": [
+        "kimi-k3.1-pro",
+        "kimi-k3"
+      ],
       "quota": {
         "amount": 15,
         "unit": null,
@@ -26,7 +31,11 @@
       },
       "valid_until": null,
       "reset": "none",
-      "rate_limits": { "rpm": null, "rpd": null, "notes": "按账户等级有RPM/TPM/TPD限速，见充值与限速文档" },
+      "rate_limits": {
+        "rpm": null,
+        "rpd": null,
+        "notes": "按账户等级有RPM/TPM/TPD限速，见充值与限速文档"
+      },
       "pitfalls": [
         "需先自掏腰包完成首充才能领券，不是纯免费羊毛",
         "不可用于高速版Kimi K3.1 Pro Highspeed",
@@ -38,7 +47,8 @@
       "source_date": "2026-12-27",
       "confidence": "high",
       "verified": false,
-      "verified_date": null
+      "verified_date": null,
+      "paid": true
     }
   ],
   "updated_at": "2026-12-27"

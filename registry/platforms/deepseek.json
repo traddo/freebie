@@ -7,7 +7,10 @@
     "openai": "https://api.deepseek.com",
     "anthropic": "https://api.deepseek.com/anthropic"
   },
-  "protocols": ["openai", "anthropic"],
+  "protocols": [
+    "openai",
+    "anthropic"
+  ],
   "registration": {
     "requires_phone": true,
     "requires_realname": false,
@@ -19,7 +22,9 @@
   "offers": [
     {
       "type": "discount",
-      "models": ["all"],
+      "models": [
+        "all"
+      ],
       "quota": {
         "amount": null,
         "unit": null,
@@ -27,7 +32,11 @@
       },
       "valid_until": null,
       "reset": "none",
-      "rate_limits": { "rpm": null, "rpd": null, "notes": "并发限制：deepseek-flash 2500、deepseek-v4-pro 500" },
+      "rate_limits": {
+        "rpm": null,
+        "rpd": null,
+        "notes": "并发限制：deepseek-flash 2500、deepseek-v4-pro 500"
+      },
       "pitfalls": [
         "DeepSeek API目前无任何免费额度/新用户赠送（官方定价页确认，纯按量付费），网上流传的『送14元』等为2024年旧信息",
         "充值余额与赠送余额同时存在时优先扣赠送余额"
@@ -37,11 +46,15 @@
       "source_date": "2026-12-27",
       "confidence": "high",
       "verified": false,
-      "verified_date": null
+      "verified_date": null,
+      "paid": true
     },
     {
       "type": "limited_promo",
-      "models": ["语音合成（TTS）", "语音识别（ASR）"],
+      "models": [
+        "语音合成（TTS）",
+        "语音识别（ASR）"
+      ],
       "quota": {
         "amount": null,
         "unit": null,
@@ -49,14 +62,21 @@
       },
       "valid_until": null,
       "reset": "none",
-      "rate_limits": { "rpm": null, "rpd": null, "notes": "" },
-      "pitfalls": ["限时活动，结束时间未公告"],
+      "rate_limits": {
+        "rpm": null,
+        "rpd": null,
+        "notes": ""
+      },
+      "pitfalls": [
+        "限时活动，结束时间未公告"
+      ],
       "status": "active",
       "source_url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing",
       "source_date": "2026-12-27",
       "confidence": "high",
       "verified": false,
-      "verified_date": null
+      "verified_date": null,
+      "paid": true
     }
   ],
   "updated_at": "2026-12-27"

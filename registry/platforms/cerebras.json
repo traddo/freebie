@@ -6,7 +6,9 @@
   "base_urls": {
     "openai": "https://api.cerebras.ai/v1"
   },
-  "protocols": ["openai"],
+  "protocols": [
+    "openai"
+  ],
   "registration": {
     "requires_phone": false,
     "requires_realname": false,
@@ -18,7 +20,9 @@
   "offers": [
     {
       "type": "new_user_credits",
-      "models": ["all"],
+      "models": [
+        "all"
+      ],
       "quota": {
         "amount": 5,
         "unit": "usd",
@@ -42,7 +46,8 @@
       "source_date": "2026-12-27",
       "confidence": "high",
       "verified": false,
-      "verified_date": null
+      "verified_date": null,
+      "paid": true
     }
   ],
   "updated_at": "2026-12-27"
