@@ -20,7 +20,26 @@
   "offers": [
     {
       "type": "daily_reset",
-      "models": ["all"],
+      "models": [
+        "@cf/google/gemma-4-26b-a4b-it",
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "@cf/meta/llama-4-scout-17b-16e-instruct",
+        "@cf/meta/llama-3.2-11b-vision-instruct",
+        "@cf/openai/gpt-oss-120b",
+        "@cf/openai/gpt-oss-20b",
+        "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+        "@cf/mistralai/mistral-small-3.1-24b-instruct",
+        "@cf/mistral/mistral-7b-instruct-v0.2-lora",
+        "@cf/qwen/qwen2.5-coder-32b-instruct",
+        "@cf/qwen/qwen3.8-27b",
+        "@cf/zai-org/glm-4.7-flash",
+        "@cf/ibm-granite/granite-4.0-h-micro",
+        "@cf/swiss-ai/apertus-v1.5-8b",
+        "@cf/utter-project/eurollm-9b-it",
+        "@cf/aisingapore/gemma-sea-lion-v4-27b-it",
+        "@cf/thinkingmachines/inkling-2-small"
+      ],
       "quota": {
         "amount": 10000,
         "unit": "credits",
@@ -38,7 +57,8 @@
         "官方注明部分模型需付费账单方式：@cf/moonshotai/kimi-k2.6、kimi-k2.7-code、@cf/zai-org/glm-5.2、glm-5.3、glm-5.3-flash等",
         "OpenAI兼容层已官方确认（2026-12-27）：Chat Completions + Embeddings；Responses仅GPT-OSS；接入时URL需替换{account_id}占位符（freebie 网页卡片只填 Account ID 即可自动拼接）",
         "OpenAI兼容层不支持 GET /models（返回405），连通性校验请用 verify_url 端点",
-        "2026-12-27 实测：@cf/google/gemma-4-26b-a4b-it 可用（39 tokens 耗 0.65 neurons）；@cf/meta/llama-3.1-8b-instruct 已于 2026-05-30 弃用，选型前查模型目录"
+        "2026-12-27 实测：@cf/google/gemma-4-26b-a4b-it 可用（39 tokens 耗 0.65 neurons）；@cf/meta/llama-3.1-8b-instruct 已于 2026-05-30 弃用，选型前查模型目录",
+        "2026-12-27 对照官方目录页（developers.cloudflare.com/workers-ai/models/）：本清单仅收录 18 个通用对话模型；内容审核模型（clef/clairic/llama-guard）、嵌入/图像/语音/翻译专用模型及需付费账单的 @cf/zai-org/glm-5.3 未收录；目录变动频繁，以官方为准"
       ],
       "status": "active",
       "source_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
