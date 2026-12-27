@@ -11,6 +11,7 @@ from pathlib import Path
 
 from . import store
 from .registry import DEFAULT_REGISTRY_DIR, load_platforms
+from .usage import cmd_usage
 from .web import STATUS_LABEL, TYPE_LABEL, serve
 
 
@@ -157,6 +158,7 @@ def cmd_gen(args) -> int:
     if not keys:
         print("还没有接入任何平台，先执行: python3 -m freebie add <platform-id>")
         return 1
+    store.KEY_DIR.mkdir(parents=True, exist_ok=True)
     platforms = {p["id"]: p for p in load_platforms(args.registry)}
 
     entries: list[tuple[str, str, str, str]] = []  # (model_name, model, api_key, base)
@@ -233,6 +235,10 @@ def cmd_gen(args) -> int:
         "# fallbacks:",
         "#   - model: glm-4.7-flash",
         "#     fallbacks: [\"deepseek-v3\"]",
+        "",
+        "# 用量落库：freebie usage 读该库聚合（token 型自累计温度计）",
+        "general_settings:",
+        f"  database_url: {_yq('sqlite:///' + str(store.KEY_DIR / 'litellm-usage.db'))}",
     ]
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     os.chmod(out, 0o600)
@@ -276,6 +282,11 @@ def main(argv=None) -> int:
     p_gen.add_argument("--output", default="litellm-config.yaml")
     p_gen.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
 
+    p_usage = sub.add_parser("usage", help="本地用量台账（读 LiteLLM spend 库）")
+    p_usage.add_argument("--db", default=None, help="sqlite 路径（默认 ~/.config/freebie/litellm-usage.db）")
+    p_usage.add_argument("--days", type=int, default=7, help="聚合最近 N 天（默认 7）")
+    p_usage.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
+
     if not argv:
         argv = ["web"]
     args = ap.parse_args(argv)
@@ -286,5 +297,6 @@ def main(argv=None) -> int:
         "remove": cmd_remove,
         "test": cmd_test,
         "gen": cmd_gen,
+        "usage": cmd_usage,
     }
     return dispatch[args.cmd](args)

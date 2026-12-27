@@ -46,3 +46,13 @@ litellm --config litellm-config.yaml       # 统一端点默认 http://0.0.0.0:4
 ```bash
 git pull    # registry 数据随仓库更新，Web 页刷新即生效
 ```
+
+## 5. 用量台账（温度计）
+
+```bash
+python3 -m freebie usage            # 近 7 天
+python3 -m freebie usage --days 30  # 近 30 天
+```
+
+读 LiteLLM 的 spend 数据库（`~/.config/freebie/litellm-usage.db`，gen 生成的配置已内置 `database_url`），按平台/模型聚合调用次数、token 用量与花费，并对照 registry 静态额度。
+注意：这是本地自累计，不是平台实时余量；OpenRouter 等暴露配额 API 的平台后续加实时探测。

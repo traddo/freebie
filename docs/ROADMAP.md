@@ -7,8 +7,9 @@
 
 - [x] 限速型多家并用：gen 生成同名多渠道 + LiteLLM 路由（routing_strategy/cooldown/allowed_fails 已写入配置）
 - [ ] 限时型到点换：gen 自动剔除 valid_until 已过期的优惠（本轮实现中）
-- [ ] gen 配置加 LiteLLM `database_url`（sqlite），让 spend tracking 落库
-- [ ] 新增 `freebie usage` 命令：stdlib sqlite3 读 LiteLLM 库，按平台/模型聚合 token 用量，对照 registry 额度显示（token 型自累计）
+- [x] gen 配置加 LiteLLM `database_url`（sqlite），让 spend tracking 落库
+- [x] 新增 `freebie usage` 命令：stdlib sqlite3 读 LiteLLM 库（LiteLLM_SpendLogs 表，含 api_base 可归因平台），按平台/模型聚合 token 用量，对照 registry 额度显示（token 型自累计）
+- [ ] 端到端验证：litellm proxy 真实启动 + gen 配置 + usage 读库（litellm 1.115.1 已装入 .venv）
 - [ ] `usage` 对 OpenRouter 做 key API 实时探测（free_model_daily_requests）——"能取就取"的第一家
 
 ## 接口完善（所有供应商接口设计完）
