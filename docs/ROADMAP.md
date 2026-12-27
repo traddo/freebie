@@ -29,7 +29,8 @@
 - [x] Cloudflare 类平台自动测试：schema 新增 verify_url（平台级凭据校验端点），probe_key 优先 verify、占位符 Base URL 不再卡死；gen 跳过含占位符的条目；网页卡片支持 Base URL 覆盖输入
 - [x] quickstart 已更新（usage 台账、pip install -e .、master_key 说明、醒来启用流程）；README 补 usage 命令
 - [ ] 终检：全量测试 + registry 校验 + 推送 GitHub
-- [HUMAN] 用户注册 2~3 个平台（建议智谱 / NVIDIA NIM / Cloudflare，均免绑卡）→ `freebie add` → `test` 通过 → 标 `verified`
+- [x] Cloudflare 实测 verified（2026-12-27，全库第一条：真实 chat 调用成功，gemma-4-26b 耗 0.65 neurons）
+- [HUMAN] 智谱 / NVIDIA NIM 实测（智谱已注册；网页卡片粘贴 Key → 测试 ✅ 后告知，即标 verified）
 - [HUMAN] 旧提交（75aa5e4、d6e7143）署名是否从 Claude Code 改写为 Qwen4（需强推，待确认）
 
 ## 醒来后的启用流程（预告）

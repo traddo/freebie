@@ -36,14 +36,16 @@
       "pitfalls": [
         "免费额度按Neurons计，不同模型消耗差异大，小模型更耐用",
         "官方注明部分模型需付费账单方式：@cf/moonshotai/kimi-k2.6、kimi-k2.7-code、@cf/zai-org/glm-5.2、glm-5.3、glm-5.3-flash等",
-        "OpenAI兼容层已官方确认（2026-12-27）：Chat Completions + Embeddings；Responses仅GPT-OSS；接入时URL需替换{account_id}占位符"
+        "OpenAI兼容层已官方确认（2026-12-27）：Chat Completions + Embeddings；Responses仅GPT-OSS；接入时URL需替换{account_id}占位符（freebie 网页卡片只填 Account ID 即可自动拼接）",
+        "OpenAI兼容层不支持 GET /models（返回405），连通性校验请用 verify_url 端点",
+        "2026-12-27 实测：@cf/google/gemma-4-26b-a4b-it 可用（39 tokens 耗 0.65 neurons）；@cf/meta/llama-3.1-8b-instruct 已于 2026-05-30 弃用，选型前查模型目录"
       ],
       "status": "active",
       "source_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
       "source_date": "2026-12-27",
       "confidence": "high",
-      "verified": false,
-      "verified_date": null
+      "verified": true,
+      "verified_date": "2026-12-27"
     }
   ],
   "updated_at": "2026-12-27"
