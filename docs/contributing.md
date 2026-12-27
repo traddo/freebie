@@ -31,4 +31,4 @@ python3 scripts/validate_registry.py
 
 ## CI
 
-PR 触发 registry-ci：对 `registry/**` 的改动自动做 Schema 校验 + 文件名/id 一致性 + id 唯一性检查；人工评审抽查 `source_url` 真实性。
+PR 触发 `ci` 工作流，两个 job：registry 数据校验（`registry/**`：Schema + 文件名/id 一致性 + id 唯一性）与单元测试（`freebie/**`、`tests/**`，仅标准库零依赖）；人工评审抽查 `source_url` 真实性。

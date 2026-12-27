@@ -1,5 +1,7 @@
 # Freebie — 羊毛封装器
 
+[![ci](https://github.com/traddo/freebie/actions/workflows/ci.yml/badge.svg)](https://github.com/traddo/freebie/actions/workflows/ci.yml)
+
 本地统一 API 封装器：聚合各大模型平台的免费/优惠额度（"羊毛"），
 为个人的 Agent/Bot 提供一个 OpenAI 兼容的本地端点。路由层复用 LiteLLM。
 
@@ -35,6 +37,7 @@ python3 -m freebie usage    # 用量台账：token 聚合 + 实时配额探测�
 - [贡献指南](docs/contributing.md) —— 如何添加或修正平台羊毛记录
 - [Schema 说明](docs/schema.md)
 - [设计概要与范围](docs/design.md)
+- [ROADMAP / 开发 backlog](docs/ROADMAP.md)
 
 ## 当前状态
 
