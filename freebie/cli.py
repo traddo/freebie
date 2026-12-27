@@ -6,11 +6,10 @@ import datetime
 import os
 import secrets
 import sys
-import urllib.error
-import urllib.request
 from pathlib import Path
 
 from . import store
+from .connect import default_base_url, probe_key
 from .registry import DEFAULT_REGISTRY_DIR, load_platforms
 from .usage import cmd_usage
 from .web import STATUS_LABEL, TYPE_LABEL, serve
@@ -62,15 +61,7 @@ def cmd_add(args) -> int:
         print("Key 为空，已取消")
         return 1
 
-    base_url = args.base_url
-    if not base_url:
-        urls = p.get("base_urls") or {}
-        for pref in ("openai", "anthropic", "gemini"):
-            if pref in urls:
-                base_url = urls[pref]
-                break
-        else:
-            base_url = next(iter(urls.values()), None)
+    base_url = args.base_url or default_base_url(p)
 
     store.save_key(p["id"], api_key, base_url)
     print(f"✅ 已保存到 {store.KEY_FILE}（权限 0600）")
@@ -97,46 +88,14 @@ def cmd_test(args) -> int:
     if not entry:
         print(f"{args.platform_id} 未接入，先执行 add")
         return 1
-    base = entry.get("base_url")
-    if not base:
-        print("没有 Base URL，请重新 add 或手动编辑 keys.json")
-        return 1
-
-    urls = p.get("base_urls") or {}
-    if urls.get("rest") == base:
-        print("该平台为 REST 专属接口，暂不支持自动测试，请手动 curl 验证")
-        return 1
-    if base == urls.get("anthropic"):
-        url = base.rstrip("/") + "/v1/models"
-        headers = {"x-api-key": entry["api_key"], "anthropic-version": "2023-06-01"}
-    elif base == urls.get("gemini"):
-        url = base.rstrip("/") + "/v1beta/models"
-        headers = {"x-goog-api-key": entry["api_key"]}
-    else:
-        url = base.rstrip("/") + "/models"
-        headers = {"Authorization": f"Bearer {entry['api_key']}"}
-    req = urllib.request.Request(url, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            print(f"✅ 连通正常（HTTP {r.status}）: {url}")
-            store.update_entry(
-                args.platform_id,
-                last_tested_at=datetime.date.today().isoformat(),
-                last_test_ok=True,
-            )
-            return 0
-    except urllib.error.HTTPError as e:
-        snippet = e.read(200).decode("utf-8", errors="replace")
-        print(f"❌ HTTP {e.code}: {url}\n   {snippet}")
-        store.update_entry(
-            args.platform_id,
-            last_tested_at=datetime.date.today().isoformat(),
-            last_test_ok=False,
-        )
-        return 1
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
-        print(f"❌ 网络错误: {e}")
-        return 1
+    ok, msg = probe_key(p, entry)
+    print(("✅ " if ok else "❌ ") + msg)
+    store.update_entry(
+        args.platform_id,
+        last_tested_at=datetime.date.today().isoformat(),
+        last_test_ok=ok,
+    )
+    return 0 if ok else 1
 
 
 def _litellm_proto(base: str, urls: dict) -> str | None:

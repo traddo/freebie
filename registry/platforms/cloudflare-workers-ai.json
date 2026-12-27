@@ -1,7 +1,7 @@
 {
   "id": "cloudflare-workers-ai",
   "platform": "Cloudflare Workers AI",
-  "homepage": "https://www.cloudflare.com/workers-ai/",
+  "homepage": "https://dash.cloudflare.com/sign-up",
   "country": "INTL",
   "base_urls": {
     "rest": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1",
@@ -14,7 +14,7 @@
     "requires_card": false,
     "new_users_only": false,
     "region_restriction": "第三方称中国大陆可直连",
-    "notes": "Cloudflare账号即可；Workers AI同时包含在Free和Paid计划中；OpenAI兼容端点已经官方文档确认（developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility）：Chat Completions + Embeddings，Responses仅GPT-OSS模型；URL中{account_id}需替换为本人Account ID"
+    "notes": "Cloudflare账号即可；Workers AI同时包含在Free和Paid计划中；OpenAI兼容端点已经官方文档确认（developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility）：Chat Completions + Embeddings，Responses仅GPT-OSS模型；URL中{account_id}需替换为本人Account ID；注册入口 dash.cloudflare.com/sign-up，API Token 在 dash.cloudflare.com/profile/api-tokens 创建（需勾 Workers AI 权限），Account ID 显示在控制台右侧栏；产品页 www.cloudflare.com/workers-ai"
   },
   "offers": [
     {

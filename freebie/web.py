@@ -5,10 +5,13 @@
 """
 from __future__ import annotations
 
+import datetime
 import html
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from . import store
+from .connect import default_base_url, probe_key
 from .registry import DEFAULT_REGISTRY_DIR, STATUS_RANK, load_platforms
 
 TYPE_LABEL = {
@@ -72,6 +75,11 @@ details.api summary{color:var(--sub)}
 details.api code{background:#f0f2f4;padding:1px 6px;border-radius:6px;font-size:12px;word-break:break-all}
 .src{font-size:12px;color:var(--sub);margin-top:6px;word-break:break-all}
 .src a{color:var(--acc)}
+.connect{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.connect .key-input{flex:1;min-width:200px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.conn-status{font-size:12px;color:var(--sub);word-break:break-all}
+.conn-status.ok{color:#1e7a3c}
+.conn-status.err{color:#b03a3a}
 .note{font-size:12px;color:var(--sub);background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px}
 footer{color:var(--sub);font-size:12px;margin-top:24px;text-align:center}
 footer a{color:var(--acc)}
@@ -116,7 +124,68 @@ for (const b of document.querySelectorAll('button.copy')) {
     });
   });
 }
+function markConnected(card) {
+  const b = card.querySelector('.badges');
+  if (b && !b.querySelector('.conned')) {
+    const s = document.createElement('span');
+    s.className = 'badge st-active conned';
+    s.textContent = '🔑 已接入';
+    b.appendChild(s);
+  }
+}
+async function postJSON(url, body) {
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  return r.json();
+}
+document.addEventListener('click', async (ev) => {
+  const btn = ev.target.closest('button[data-act]');
+  if (!btn) return;
+  const card = btn.closest('.card');
+  const pid = card.dataset.pid;
+  const status = card.querySelector('.conn-status');
+  status.className = 'conn-status';
+  if (btn.dataset.act === 'save') {
+    const input = card.querySelector('.key-input');
+    const api_key = input.value.trim();
+    if (!api_key) { status.textContent = '请先粘贴 Key'; status.className = 'conn-status err'; return; }
+    status.textContent = '保存中…';
+    try {
+      const j = await postJSON('/api/keys', { platform_id: pid, api_key });
+      status.textContent = j.message || '';
+      status.className = 'conn-status ' + (j.ok ? 'ok' : 'err');
+      if (j.ok) { input.value = ''; markConnected(card); }
+    } catch (e) { status.textContent = '请求失败: ' + e; status.className = 'conn-status err'; }
+  } else if (btn.dataset.act === 'test') {
+    status.textContent = '测试中…';
+    try {
+      const j = await postJSON('/api/test', { platform_id: pid });
+      status.textContent = j.message || '';
+      status.className = 'conn-status ' + (j.ok ? 'ok' : 'err');
+    } catch (e) { status.textContent = '请求失败: ' + e; status.className = 'conn-status err'; }
+  }
+});
+async function refreshKeys() {
+  try {
+    const r = await fetch('/api/keys');
+    const list = await r.json();
+    for (const it of list) {
+      const card = document.querySelector('.card[data-pid="' + it.platform_id + '"]');
+      if (!card) continue;
+      markConnected(card);
+      if (it.last_tested_at) {
+        const st = card.querySelector('.conn-status');
+        st.textContent = (it.last_test_ok ? '✅' : '❌') + ' 最近测试 ' + it.last_tested_at;
+        st.className = 'conn-status ' + (it.last_test_ok ? 'ok' : 'err');
+      }
+    }
+  } catch (e) { /* 忽略 */ }
+}
 apply();
+refreshKeys();
 """
 
 
@@ -184,7 +253,7 @@ def _render_offer(offer: dict) -> str:
     </div>"""
 
 
-def _render_platform(p: dict) -> str:
+def _render_platform(p: dict, connected: set | None = None) -> str:
     offers = p.get("offers", [])
     offers_html = "".join(_render_offer(o) for o in offers)
 
@@ -241,16 +310,28 @@ def _render_platform(p: dict) -> str:
     country_label = "国内" if is_cn else "海外"
     expired_cls = " is-expired" if best_status == "expired" else ""
 
+    conned = (
+        '<span class="badge st-active conned">🔑 已接入</span>'
+        if connected and p.get("id") in connected
+        else ""
+    )
     return f"""
-  <section class="card{expired_cls}" data-country="{esc(p.get('country', ''))}" data-status="{best_status}" data-search="{search}">
+  <section class="card{expired_cls}" data-country="{esc(p.get('country', ''))}" data-status="{best_status}" data-pid="{esc(p.get('id', ''))}" data-search="{search}">
     <div class="card-head">
       <h2>{esc(p.get("platform", p.get("id", "")))}</h2>
       <div class="badges">
         <span class="badge {country_cls}">{country_label}</span>
         <span class="badge st-{best_status}">{STATUS_LABEL.get(best_status, best_status)}</span>
+        {conned}
       </div>
     </div>
     <div class="actions">{reg_btn}</div>
+    <div class="connect">
+      <input type="password" class="key-input" placeholder="粘贴 API Key（仅存本机 ~/.config/freebie）">
+      <button class="btn" data-act="save">保存</button>
+      <button class="btn ghost" data-act="test">测试</button>
+      <span class="conn-status"></span>
+    </div>
     {f'<div class="reqs">注册要求：{tags_html}</div>' if tags_html else ""}
     {notes_html}
     {offers_html}
@@ -258,8 +339,8 @@ def _render_platform(p: dict) -> str:
   </section>"""
 
 
-def render_page(platforms: list[dict]) -> str:
-    cards = "".join(_render_platform(p) for p in platforms)
+def render_page(platforms: list[dict], connected: set | None = None) -> str:
+    cards = "".join(_render_platform(p, connected) for p in platforms)
     n_offers = sum(len(p.get("offers", [])) for p in platforms)
     stat = {"active": 0, "unverified": 0, "expired": 0}
     for p in platforms:
@@ -303,21 +384,104 @@ def render_page(platforms: list[dict]) -> str:
 </html>"""
 
 
+def _keys_overview() -> list[dict]:
+    """已接入平台列表（Key 只回传掩码，绝不回传全文）。"""
+    out = []
+    for pid, e in sorted(store.load_keys().items()):
+        k = e.get("api_key", "")
+        masked = (k[:6] + "…" + k[-4:]) if len(k) > 12 else "***"
+        out.append(
+            {
+                "platform_id": pid,
+                "masked_key": masked,
+                "base_url": e.get("base_url"),
+                "added_at": e.get("added_at"),
+                "last_tested_at": e.get("last_tested_at"),
+                "last_test_ok": e.get("last_test_ok"),
+            }
+        )
+    return out
+
+
 class Handler(BaseHTTPRequestHandler):
     registry_dir = DEFAULT_REGISTRY_DIR
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
         if path in ("/", "/index.html"):
-            body = render_page(load_platforms(self.registry_dir)).encode("utf-8")
+            body = render_page(
+                load_platforms(self.registry_dir), set(store.load_keys())
+            ).encode("utf-8")
             self._respond(200, "text/html; charset=utf-8", body)
         elif path == "/api/platforms":
             body = json.dumps(
                 load_platforms(self.registry_dir), ensure_ascii=False, indent=2
             ).encode("utf-8")
             self._respond(200, "application/json; charset=utf-8", body)
+        elif path == "/api/keys":
+            body = json.dumps(_keys_overview(), ensure_ascii=False).encode("utf-8")
+            self._respond(200, "application/json; charset=utf-8", body)
         else:
             self._respond(404, "text/plain; charset=utf-8", b"404 Not Found")
+
+    def do_POST(self):
+        path = self.path.split("?", 1)[0]
+        payload = self._read_json()
+        if payload is None:
+            self._json_ok(False, "请求体无效")
+            return
+        platforms = {p["id"]: p for p in load_platforms(self.registry_dir)}
+        if path == "/api/keys":
+            pid = str(payload.get("platform_id", ""))
+            api_key = str(payload.get("api_key", "")).strip()
+            if pid not in platforms:
+                self._json_ok(False, f"未知平台 '{pid}'")
+            elif not api_key:
+                self._json_ok(False, "Key 为空")
+            else:
+                base_url = str(payload.get("base_url") or "").strip() or None
+                base_url = base_url or default_base_url(platforms[pid])
+                store.save_key(pid, api_key, base_url)
+                self._json_ok(True, f"已保存 {platforms[pid].get('platform', pid)}（0600）")
+        elif path == "/api/test":
+            pid = str(payload.get("platform_id", ""))
+            entry = store.load_keys().get(pid)
+            if not entry:
+                self._json_ok(False, "未接入，请先保存 Key")
+            else:
+                ok, msg = probe_key(platforms.get(pid, {}), entry)
+                store.update_entry(
+                    pid,
+                    last_tested_at=datetime.date.today().isoformat(),
+                    last_test_ok=ok,
+                )
+                self._json_ok(ok, msg)
+        else:
+            self._respond(404, "text/plain; charset=utf-8", b"404 Not Found")
+
+    def do_DELETE(self):
+        path = self.path.split("?", 1)[0]
+        if path.startswith("/api/keys/"):
+            pid = path.rsplit("/", 1)[-1]
+            if store.remove_key(pid):
+                self._json_ok(True, f"已移除 {pid}")
+            else:
+                self._json_ok(False, f"'{pid}' 未接入")
+        else:
+            self._respond(404, "text/plain; charset=utf-8", b"404 Not Found")
+
+    def _read_json(self):
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+            return json.loads(self.rfile.read(length) or b"{}")
+        except (ValueError, json.JSONDecodeError):
+            return None
+
+    def _json_ok(self, ok: bool, message: str):
+        body = json.dumps(
+            {"ok": ok, "message": message}, ensure_ascii=False
+        ).encode("utf-8")
+        self._respond(200, "application/json; charset=utf-8", body)
 
     def _respond(self, code: int, ctype: str, body: bytes):
         self.send_response(code)

@@ -25,6 +25,8 @@ python3 -m freebie add zhipu-bigmodel     # 交互粘贴 Key（或 --key 参数�
 python3 -m freebie test zhipu-bigmodel    # 调 /models 端点测连通性
 ```
 
+也可以在网页上完成：每个平台卡片内有"保存/测试"入口——粘贴 Key 保存、点测试看结果，已接入的卡片显示 🔑 徽章。
+
 Key 存储在 `~/.config/freebie/keys.json`（目录 0700 / 文件 0600）。
 ⚠️ v0.1 为明文存储（未加密）：不要把该目录同步到云盘，更不要提交 git。
 

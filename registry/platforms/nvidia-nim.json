@@ -13,7 +13,7 @@
     "requires_card": false,
     "new_users_only": false,
     "region_restriction": "第三方称中国大陆需代理",
-    "notes": "NVIDIA账号（邮箱）注册即可调用免费API；base_url为既有官方惯例地址，本次页面未直接展示"
+    "notes": "NVIDIA账号（邮箱）注册即可调用免费API；Key获取入口：build.nvidia.com/settings/keys（登录后 Generate Key）；base_url为既有官方惯例地址，本次页面未直接展示"
   },
   "offers": [
     {
