@@ -214,6 +214,18 @@ def cmd_gen(args) -> int:
             f"      api_key: {_yq(api_key)}",
             f"      api_base: {_yq(base)}",
         ]
+    lines += [
+        "",
+        "# 路由：渠道失败（429/5xx）自动重试/冷却，同名模型多渠道自动切换",
+        "router_settings:",
+        "  routing_strategy: simple-shuffle",
+        "  cooldown_time: 60",
+        "  allowed_fails: 3",
+        "# 跨模型 fallback 需人工配置（模型等价无法自动推断），格式示例：",
+        "# fallbacks:",
+        "#   - model: glm-4.7-flash",
+        "#     fallbacks: [\"deepseek-v3\"]",
+    ]
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     os.chmod(out, 0o600)
     uniq = len({e[0] for e in entries})

@@ -35,7 +35,7 @@ python3 -m freebie gen                     # 生成 litellm-config.yaml（0600�
 litellm --config litellm-config.yaml       # 统一端点默认 http://0.0.0.0:4000
 ```
 
-- 同名 `model_name` 的多个条目自动组成负载均衡 / fallback 渠道池；
+- 同名 `model_name` 的多个条目自动组成负载均衡 / fallback 渠道池；路由自带失败冷却与自动重试（生成配置里的 `router_settings`），跨模型 fallback 按配置内注释模板人工添加；
 - 模型清单为 `["all"]` 的平台不会生成条目（registry 未枚举具体模型名），需要时在配置里手动补；
 - 生成的配置含明文 Key（.gitignore 已排除），勿外传。
 
