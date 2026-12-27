@@ -4,7 +4,8 @@
   "homepage": "https://aistudio.google.com",
   "country": "INTL",
   "base_urls": {
-    "gemini": "https://generativelanguage.googleapis.com"
+    "gemini": "https://generativelanguage.googleapis.com",
+    "openai": "https://generativelanguage.googleapis.com/openai/v1"
   },
   "protocols": ["gemini", "openai"],
   "registration": {
@@ -13,7 +14,7 @@
     "requires_card": false,
     "new_users_only": false,
     "region_restriction": "无官方区域限制；中国大陆直连不稳定，需代理（第三方观察）",
-    "notes": "Google账号登录AI Studio即得API key，免费档绑定项目；OpenAI兼容端点地址本次未核实"
+    "notes": "Google账号登录AI Studio即得API key，免费档绑定项目；OpenAI兼容端点为官方标准地址（/openai/v1），本网络未实测核实"
   },
   "offers": [
     {

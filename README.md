@@ -43,6 +43,7 @@ python3 -m freebie gen      # 生成 litellm-config.yaml（同名模型自动组
 - [x] 海外种子数据：15 个平台（另确认 xAI / Anthropic 无免费档，未入库）
 - [x] Web 目录页：`python3 -m freebie web`（默认 http://127.0.0.1:9527，零依赖）
 - [x] 封装器 CLI 基础版：`add / test / gen`（Key 存储为 0600 明文，keyring 加密待升级）
+- [x] 单元测试：`tests/`（stdlib unittest，零依赖）
 - [x] 文档三件套（docs/）+ registry CI 校验 + MIT LICENSE
 
 ## v0.1 明确不做

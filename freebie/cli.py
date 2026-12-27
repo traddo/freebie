@@ -104,13 +104,15 @@ def cmd_test(args) -> int:
     if urls.get("rest") == base:
         print("该平台为 REST 专属接口，暂不支持自动测试，请手动 curl 验证")
         return 1
-    style = "anthropic" if base == urls.get("anthropic") else "openai"
-    url = base.rstrip("/") + ("/v1/models" if style == "anthropic" else "/models")
-    headers = (
-        {"x-api-key": entry["api_key"], "anthropic-version": "2023-06-01"}
-        if style == "anthropic"
-        else {"Authorization": f"Bearer {entry['api_key']}"}
-    )
+    if base == urls.get("anthropic"):
+        url = base.rstrip("/") + "/v1/models"
+        headers = {"x-api-key": entry["api_key"], "anthropic-version": "2023-06-01"}
+    elif base == urls.get("gemini"):
+        url = base.rstrip("/") + "/v1beta/models"
+        headers = {"x-goog-api-key": entry["api_key"]}
+    else:
+        url = base.rstrip("/") + "/models"
+        headers = {"Authorization": f"Bearer {entry['api_key']}"}
     req = urllib.request.Request(url, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=15) as r:
@@ -133,6 +135,16 @@ def cmd_test(args) -> int:
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         print(f"❌ 网络错误: {e}")
         return 1
+
+
+def _litellm_proto(base: str, urls: dict) -> str | None:
+    """把 Base URL 映射到 LiteLLM 的模型前缀；REST 专属接口返回 None。"""
+    if base == urls.get("rest"):
+        return None
+    for proto in ("anthropic", "gemini", "openai"):
+        if base == urls.get(proto):
+            return proto
+    return "openai"
 
 
 def _yq(s) -> str:
@@ -160,7 +172,10 @@ def cmd_gen(args) -> int:
         if not base:
             notes.append(f"{pid}: 无 Base URL，跳过")
             continue
-        proto = "anthropic" if base == urls.get("anthropic") else "openai"
+        proto = _litellm_proto(base, urls)
+        if proto is None:
+            notes.append(f"{pid}: REST 专属接口，LiteLLM 暂不支持直连，跳过")
+            continue
         models: list[str] = []
         for o in p.get("offers", []):
             if o.get("status") == "expired":

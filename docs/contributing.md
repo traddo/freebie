@@ -26,7 +26,8 @@ python3 scripts/validate_registry.py
 ## 代码贡献
 
 - 运行时保持零依赖（仅 Python 标准库）；新增依赖先在 issue 里讨论；
-- 改动 `freebie/` 代码后请自测：`python3 -m freebie list`、`python3 -m freebie web` 能正常跑。
+- 改动 `freebie/` 代码后请自测：`python3 -m freebie list`、`python3 -m freebie web` 能正常跑；
+- 跑单元测试：`python3 -m unittest discover -s tests -t .`（stdlib unittest，零依赖）。
 
 ## CI
 
