@@ -30,14 +30,15 @@
       "rate_limits": { "rpm": null, "rpd": null, "notes": "定价页未列RPM" },
       "pitfalls": [
         "免费模型名单以官方定价页为准，会随新版本发布调整",
-        "旗舰模型（GLM-5.x等）为付费"
+        "旗舰模型（GLM-5.x等）为付费",
+        "2026-12-27 实测：GLM-4.7-Flash 调用成功（HTTP 200，41 tokens）；该模型为推理型，max_tokens 过小会被 reasoning_tokens 占满导致正文为空，建议设 ≥256"
       ],
       "status": "active",
       "source_url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
       "source_date": "2026-12-27",
       "confidence": "high",
-      "verified": false,
-      "verified_date": null
+      "verified": true,
+      "verified_date": "2026-12-27"
     },
     {
       "type": "new_user_credits",

@@ -30,7 +30,8 @@
 - [x] quickstart 已更新（usage 台账、pip install -e .、master_key 说明、醒来启用流程）；README 补 usage 命令
 - [ ] 终检：全量测试 + registry 校验 + 推送 GitHub
 - [x] Cloudflare 实测 verified（2026-12-27，全库第一条：真实 chat 调用成功，gemma-4-26b 耗 0.65 neurons）
-- [HUMAN] 智谱 / NVIDIA NIM 实测（智谱已注册；网页卡片粘贴 Key → 测试 ✅ 后告知，即标 verified）
+- [x] 智谱实测 verified（2026-12-27，第二条：GLM-4.7-Flash 真实 chat 调用成功）
+- [HUMAN-受阻] NVIDIA NIM：收不到手机验证码，暂缓（可换时段/找语音验证码重试；不影响核心功能）
 - [HUMAN] 旧提交（75aa5e4、d6e7143）署名是否从 Claude Code 改写为 Qwen4（需强推，待确认）
 
 ## 醒来后的启用流程（预告）
