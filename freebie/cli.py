@@ -255,7 +255,10 @@ def cmd_gen(args) -> int:
         else []
     )
 
-    master_key = "sk-freebie-" + secrets.token_hex(16)
+    if getattr(args, "random_key", False):
+        master_key = "sk-freebie-" + secrets.token_hex(16)  # 对外暴露时用
+    else:
+        master_key = "sk-freebie-local"  # 固定本地 key：litellm≥1.115 无 master_key 拒绝启动（上游硬门禁）
     out = Path(args.output)
 
     def entry_block(model_name, model, api_key, base):
@@ -306,8 +309,9 @@ def cmd_gen(args) -> int:
         "litellm_settings:",
         '  callbacks: ["freebie.litellm_callback.freebie_logger"]',
         "",
-        "# 本地网关鉴权：litellm>=1.115 无 master key 拒绝启动；客户端须带此值作 Bearer token",
-        "# 注意：重新 gen 会生成新 key，客户端 Authorization 需同步更新",
+        "# 本地网关鉴权：litellm>=1.115 无 master_key 拒绝启动（上游硬性门禁，无法关闭），非 freebie 添加",
+        "# 默认固定 sk-freebie-local（客户端零配置）；建议 proxy 绑定 --host 127.0.0.1 仅本机可达",
+        "# 对外暴露请 gen --random-key 重新生成，并同步客户端 Authorization",
         "general_settings:",
         f"  master_key: {_yq(master_key)}",
     ]
@@ -361,6 +365,7 @@ def main(argv=None) -> int:
     p_gen = sub.add_parser("gen", help="生成 LiteLLM 配置（litellm-config.yaml）")
     p_gen.add_argument("--output", default="litellm-config.yaml")
     p_gen.add_argument("--alias", default="freebie", help="统一模型名（客户端 model 参数），全部勾选渠道在该名下组成池；空串关闭")
+    p_gen.add_argument("--random-key", dest="random_key", action="store_true", help="生成随机 master_key（对外暴露时用；默认固定 sk-freebie-local）")
     p_gen.add_argument("--registry", default=None, help="registry 数据目录（默认：freebie update 缓存优先，否则仓库自带）")
 
     p_usage = sub.add_parser("usage", help="本地用量台账（读用量 JSONL 日志）")

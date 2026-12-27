@@ -51,14 +51,11 @@
     },
     {
       "type": "limited_promo",
-      "models": [
-        "语音合成（TTS）",
-        "语音识别（ASR）"
-      ],
+      "models": ["all"],
       "quota": {
         "amount": null,
         "unit": null,
-        "description": "刊例价限时5折：TTS 1.5元/万字符、ASR 0.39元/小时"
+        "description": "刊例价限时5折：语音合成（TTS）1.5元/万字符、语音识别（ASR）0.39元/小时；语音产品非对话模型，不入模型清单"
       },
       "valid_until": null,
       "reset": "none",

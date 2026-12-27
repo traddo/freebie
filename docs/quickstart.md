@@ -40,7 +40,7 @@ Key 存储在 `~/.config/freebie/keys.json`（目录 0700 / 文件 0600）。
 pip install -e .                           # 安装 freebie 包（litellm 用量回调需 import 它，一次性）
 pip install 'litellm[proxy]'
 python3 -m freebie gen                     # 生成 litellm-config.yaml（0600）
-litellm --config litellm-config.yaml       # 统一端点默认 http://0.0.0.0:4000
+litellm --config litellm-config.yaml --host 127.0.0.1   # 统一端点 http://127.0.0.1:4000（仅本机，推荐）
 ```
 
 - 同名 `model_name` 的多个条目自动组成负载均衡 / fallback 渠道池；路由自带失败冷却与自动重试（生成配置里的 `router_settings`），跨模型 fallback 按配置内注释模板人工添加；
@@ -48,15 +48,15 @@ litellm --config litellm-config.yaml       # 统一端点默认 http://0.0.0.0:4
 - 模型清单为 `["all"]` 的平台不会生成条目（registry 未枚举具体模型名），需要时在配置里手动补；
 - 生成的配置含明文 Key 与 master key（0600、.gitignore 已排除），勿外传。
 
-你的 Agent/Bot 把 base_url 指向 LiteLLM 端点（默认 `http://127.0.0.1:4000`）、api_key 填生成配置里 `general_settings.master_key` 的值。model 参数用**统一模型名 `freebie`**——所有勾选渠道在该名下组成池，自动负载均衡/故障切换；也可以传具体模型名（如 `GLM-4.7-Flash`）指定单一渠道。别名可用 `gen --alias` 改（如 `--alias freebie-proxy`），传空串关闭。
+你的 Agent/Bot 把 base_url 指向 LiteLLM 端点（`http://127.0.0.1:4000`）、api_key 填固定值 `sk-freebie-local`。model 参数用**统一模型名 `freebie`**——所有勾选渠道在该名下组成池，自动负载均衡/故障切换；也可以传具体模型名（如 `GLM-4.7-Flash`）指定单一渠道。别名可用 `gen --alias` 改（如 `--alias freebie-proxy`），传空串关闭。
 
 ```bash
 curl http://127.0.0.1:4000/v1/chat/completions \
-  -H "Authorization: Bearer <master_key>" -H "Content-Type: application/json" \
+  -H "Authorization: Bearer sk-freebie-local" -H "Content-Type: application/json" \
   -d '{"model": "freebie", "messages": [{"role": "user", "content": "你好"}]}'
 ```
 
-> litellm≥1.115 无 master key 会拒绝启动；**每次重新 gen 会生成新的 master key**，客户端 Authorization 需同步更新。
+> 为何还要鉴权：litellm≥1.115 **无 master_key 拒绝启动**（上游硬门禁，关不掉），不是 freebie 加的。因此 gen 默认写固定 `sk-freebie-local`——客户端零配置、重新 gen 也不用改；对外暴露时才用 `gen --random-key`，且 proxy 只绑内网。
 
 ## 4. 更新羊毛数据
 

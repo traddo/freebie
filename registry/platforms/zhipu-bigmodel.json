@@ -19,11 +19,11 @@
   "offers": [
     {
       "type": "free_tier",
-      "models": ["GLM-4.7-Flash", "GLM-4-Flash-250414", "GLM-Z1-Flash", "GLM-4.6V-Flash", "GLM-4V-Flash", "GLM-4.1V-Thinking-Flash", "CogView-3-Flash"],
+      "models": ["GLM-4.7-Flash", "GLM-4-Flash-250414", "GLM-Z1-Flash", "GLM-4.6V-Flash", "GLM-4V-Flash", "GLM-4.1V-Thinking-Flash"],
       "quota": {
         "amount": null,
         "unit": null,
-        "description": "官方定价表中标注『免费』的模型，输入/输出单价均为0元，长期有效；CogView-3-Flash为图像生成按次免费"
+        "description": "官方定价表中标注『免费』的模型，输入/输出单价均为0元，长期有效；CogView-3-Flash（图像生成）按次免费，非对话模型不入清单"
       },
       "valid_until": null,
       "reset": "none",

@@ -18,11 +18,11 @@
   "offers": [
     {
       "type": "limited_promo",
-      "models": ["Inkling 2 Small", "GLM-5.3-Flash"],
+      "models": ["all"],
       "quota": {
         "amount": null,
         "unit": null,
-        "description": "官方横幅：'FREE THROUGH JANUARY 7'——这两款模型的Serverless训练免费（训练API，非推理）"
+        "description": "官方横幅：'FREE THROUGH JANUARY 7'——Inkling 2 Small、GLM-5.3-Flash 两款模型的 Serverless 训练免费（训练API，非推理，不可经 chat 网关调用，不入模型清单）"
       },
       "valid_until": "2027-01-07",
       "reset": "none",

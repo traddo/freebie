@@ -301,7 +301,9 @@ class TestModelSelection(unittest.TestCase):
                     self.assertEqual(cli.cmd_gen(args), 0)
                 return out.read_text(encoding="utf-8")
 
-        self.assertEqual(gen("freebie").count('model_name: "freebie"'), 2)
+        t = gen("freebie")
+        self.assertEqual(t.count('model_name: "freebie"'), 2)
+        self.assertIn("sk-freebie-local", t)  # 固定本地 key，客户端零配置
         self.assertEqual(gen("my-pool").count('model_name: "my-pool"'), 2)
         text3 = gen("")
         self.assertEqual(text3.count('model_name: "'), 2)  # 空别名关闭，只剩原模型名

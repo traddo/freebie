@@ -22,6 +22,7 @@ python3 scripts/validate_registry.py
 - **时效性**：`updated_at`、`source_date` 填实际查证日期；活动类信息（限时折扣、秒杀）务必填 `valid_until`。
 - **过期不删**：已结束的活动改 `status: "expired"` 保留——这是防误导资产（参考 `github-models.json`），比删除更有价值。
 - **实测升级**：实际注册并调用成功后，把 `verified` 改为 `true`、填 `verified_date`，PR 里说明测试方式（测了哪个端点、返回什么）。
+- **模型清单准入口径**：`models` 只放能经网关（chat/completions）真实调用的模型名；图像生成/嵌入/重排/语音/训练等非对话产品一律不进 `models`（写进 `quota.description` 说明即可），防止混入网页勾选与 gen；无法确认可调用时用 `["all"]`。
 
 ## 数据发布（维护者）
 

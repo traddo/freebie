@@ -18,11 +18,11 @@
   "offers": [
     {
       "type": "new_user_credits",
-      "models": ["jina-embeddings系列", "jina-reranker系列", "Jina Reader", "jina-colbert等"],
+      "models": ["all"],
       "quota": {
         "amount": 1000000,
         "unit": "tokens",
-        "description": "新用户1M免费tokens（第三方记录）"
+        "description": "新用户1M免费tokens（第三方记录）；覆盖 embeddings/reranker/Reader/colbert 等非对话产品，不入模型清单"
       },
       "valid_until": null,
       "reset": "none",

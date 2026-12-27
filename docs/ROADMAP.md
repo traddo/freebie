@@ -35,6 +35,8 @@
 - [x] 已接入卡片状态：测试通过不再展示注册/填 Key 流程（✅ 徽章 + 更换 Key 折叠区 + 模型选择为主操作）
 - [x] Cloudflare 模型可选（2026-12-27）：目录页 57 模型 → 两级筛选（任务类型 + 免费计划实测）收录 12 个可用模型；litellm E2E 实测 chat 调用成功并落 usage 台账；整合数据已重新发布
 - [x] gen 统一模型名（2026-12-27 用户要求）：`--alias` 默认 `freebie`，全部勾选渠道在该名下组成池（自动负载均衡/故障切换），具体模型名仍可用；实测池路由成功，并暴露智谱高峰 429 拥塞（已入 pitfalls，建议多渠道并用）
+- [x] 模型清单准入审计（2026-12-27 用户口径：列表只放能用的）：CF 实测 18→12；智谱剔 CogView-3-Flash（图像生成）；jina/fireworks/deepseek 非对话条目改 ["all"] 防误勾；contributing 补准入铁律
+- [x] gen master_key 改固定 `sk-freebie-local`（无 key 拒启动是 litellm≥1.115 上游门禁，去不掉）；`--random-key` 供对外暴露——客户端零配置
 - [x] Cloudflare 实测 verified（2026-12-27，全库第一条：真实 chat 调用成功，gemma-4-26b 耗 0.65 neurons）
 - [x] 智谱实测 verified（2026-12-27，第二条：GLM-4.7-Flash 真实 chat 调用成功）
 - [HUMAN-受阻] NVIDIA NIM：收不到手机验证码，暂缓（可换时段/找语音验证码重试；不影响核心功能）
