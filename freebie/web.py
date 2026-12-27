@@ -477,7 +477,7 @@ def render_page(platforms: list[dict], connected: dict | None = None) -> str:
       <li><b>注册</b>：点卡片上「前往注册」去平台官网（是否需手机号/实名/绑卡卡片已标注），在控制台生成 API Key</li>
       <li><b>填写保存</b>：把 Key 粘贴进卡片输入框（个别平台还需 Account ID），点「保存」——仅存本机，不上传</li>
       <li><b>测试</b>：点「测试」，显示 ✅ 即接入成功</li>
-      <li><b>选模型·生成配置</b>：在卡片「模型选择」勾选要用的模型并保存，然后命令行 <code>freebie gen</code> 生成网关配置，<code>litellm --config litellm-config.yaml</code> 启动，你的 Agent/Bot 指向它即可</li>
+      <li><b>选模型·生成配置</b>：在卡片「模型选择」勾选要用的模型并保存，然后命令行 <code>freebie gen</code> 生成网关配置，<code>litellm --config litellm-config.yaml</code> 启动；Agent/Bot 指向网关，model 传 <code>freebie</code> 即可（也可传具体模型名）</li>
     </ol>
   </div>
   <div class="banner">⚠️ 羊毛活动变化快：{len(platforms)} 个平台中已有 {n_verified} 条优惠经实测验证，其余请以平台实时页面为准；每条数据附来源链接与查证日期（{esc(latest)}）。</div>

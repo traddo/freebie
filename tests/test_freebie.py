@@ -265,6 +265,47 @@ class TestModelSelection(unittest.TestCase):
             self.assertEqual(rc, 1)  # 未选模型 → 无渠道 → 拒绝生成
             self.assertFalse(out.exists())
 
+    def test_gen_alias_pool(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest import mock
+
+        from freebie import cli, store
+
+        def gen(alias):
+            with tempfile.TemporaryDirectory() as td:
+                tdp = Path(td)
+                reg = tdp / "platforms"
+                reg.mkdir()
+                (reg / "testplat.json").write_text(
+                    json.dumps(self._platform()), encoding="utf-8"
+                )
+                keys = tdp / "keys.json"
+                keys.write_text(
+                    json.dumps(
+                        {
+                            "testplat": {
+                                "api_key": "sk-x",
+                                "base_url": "https://example.com/v1",
+                                "models": ["m1", "m2"],
+                            }
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+                out = tdp / "out.yaml"
+                args = SimpleNamespace(registry=str(reg), output=str(out), alias=alias)
+                with mock.patch.object(store, "KEY_FILE", keys):
+                    self.assertEqual(cli.cmd_gen(args), 0)
+                return out.read_text(encoding="utf-8")
+
+        self.assertEqual(gen("freebie").count('model_name: "freebie"'), 2)
+        self.assertEqual(gen("my-pool").count('model_name: "my-pool"'), 2)
+        text3 = gen("")
+        self.assertEqual(text3.count('model_name: "'), 2)  # 空别名关闭，只剩原模型名
+
     def test_models_command_views_and_sets(self):
         import json
         import tempfile

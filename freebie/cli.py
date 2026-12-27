@@ -248,23 +248,47 @@ def cmd_gen(args) -> int:
             print(" -", n)
         return 1
 
+    alias = (getattr(args, "alias", "freebie") or "").strip()
+    alias_entries = (
+        [(alias, model, api_key, base) for _, model, api_key, base in entries]
+        if alias
+        else []
+    )
+
     master_key = "sk-freebie-" + secrets.token_hex(16)
     out = Path(args.output)
-    lines = [
-        "# 由 `python3 -m freebie gen` 生成 —— 勿手动编辑，改 Key/平台后重新 gen",
-        "# 同名 model_name 的多条目 = LiteLLM 自动负载均衡 / fallback 渠道池",
-        "# ⚠️ 本文件含明文 API Key（已设 0600 权限）：勿提交 git、勿外传",
-        f"# 启动: pip install 'litellm[proxy]' && litellm --config {args.output}",
-        "model_list:",
-    ]
-    for model_name, model, api_key, base in entries:
-        lines += [
+
+    def entry_block(model_name, model, api_key, base):
+        return [
             f"  - model_name: {_yq(model_name)}",
             "    litellm_params:",
             f"      model: {_yq(model)}",
             f"      api_key: {_yq(api_key)}",
             f"      api_base: {_yq(base)}",
         ]
+
+    lines = [
+        "# 由 `python3 -m freebie gen` 生成 —— 勿手动编辑，改 Key/平台后重新 gen",
+        "# 同名 model_name 的多条目 = LiteLLM 自动负载均衡 / fallback 渠道池",
+    ]
+    if alias_entries:
+        lines.append(
+            f"# 统一模型名 '{alias}'：客户端 model 传 '{alias}' 即用全部勾选渠道池"
+            "（gen --alias 改名，传空串关闭）"
+        )
+    lines += [
+        "# ⚠️ 本文件含明文 API Key（已设 0600 权限）：勿提交 git、勿外传",
+        f"# 启动: pip install 'litellm[proxy]' && litellm --config {args.output}",
+        "model_list:",
+    ]
+    for e in entries:
+        lines += entry_block(*e)
+    if alias_entries:
+        lines.append(
+            f"  # ↓ '{alias}' 统一模型名渠道池（与上方渠道相同，客户端只需传 '{alias}'）"
+        )
+        for e in alias_entries:
+            lines += entry_block(*e)
     lines += [
         "",
         "# 路由：渠道失败（429/5xx）自动重试/冷却，同名模型多渠道自动切换",
@@ -290,7 +314,10 @@ def cmd_gen(args) -> int:
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     os.chmod(out, 0o600)
     uniq = len({e[0] for e in entries})
-    print(f"✅ 已生成 {out}（{len(entries)} 个渠道、{uniq} 个模型名）")
+    msg = f"✅ 已生成 {out}（{len(entries)} 个渠道、{uniq} 个模型名）"
+    if alias_entries:
+        msg += f"；统一模型名 '{alias}' 池 {len(alias_entries)} 条"
+    print(msg)
     for n in notes:
         print(" - 注意:", n)
     return 0
@@ -333,6 +360,7 @@ def main(argv=None) -> int:
 
     p_gen = sub.add_parser("gen", help="生成 LiteLLM 配置（litellm-config.yaml）")
     p_gen.add_argument("--output", default="litellm-config.yaml")
+    p_gen.add_argument("--alias", default="freebie", help="统一模型名（客户端 model 参数），全部勾选渠道在该名下组成池；空串关闭")
     p_gen.add_argument("--registry", default=None, help="registry 数据目录（默认：freebie update 缓存优先，否则仓库自带）")
 
     p_usage = sub.add_parser("usage", help="本地用量台账（读用量 JSONL 日志）")

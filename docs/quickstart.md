@@ -48,7 +48,13 @@ litellm --config litellm-config.yaml       # 统一端点默认 http://0.0.0.0:4
 - 模型清单为 `["all"]` 的平台不会生成条目（registry 未枚举具体模型名），需要时在配置里手动补；
 - 生成的配置含明文 Key 与 master key（0600、.gitignore 已排除），勿外传。
 
-你的 Agent/Bot 把 base_url 指向 LiteLLM 端点（默认 `http://127.0.0.1:4000`）、api_key 填生成配置里 `general_settings.master_key` 的值、model 填目录里的模型名，即可在多家平台间自动切换。
+你的 Agent/Bot 把 base_url 指向 LiteLLM 端点（默认 `http://127.0.0.1:4000`）、api_key 填生成配置里 `general_settings.master_key` 的值。model 参数用**统一模型名 `freebie`**——所有勾选渠道在该名下组成池，自动负载均衡/故障切换；也可以传具体模型名（如 `GLM-4.7-Flash`）指定单一渠道。别名可用 `gen --alias` 改（如 `--alias freebie-proxy`），传空串关闭。
+
+```bash
+curl http://127.0.0.1:4000/v1/chat/completions \
+  -H "Authorization: Bearer <master_key>" -H "Content-Type: application/json" \
+  -d '{"model": "freebie", "messages": [{"role": "user", "content": "你好"}]}'
+```
 
 > litellm≥1.115 无 master key 会拒绝启动；**每次重新 gen 会生成新的 master key**，客户端 Authorization 需同步更新。
 
