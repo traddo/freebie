@@ -58,6 +58,8 @@ class TestHelpers(unittest.TestCase):
         self.assertEqual(_litellm_proto("u3", urls), "gemini")
         self.assertEqual(_litellm_proto("u1", urls), "openai")
         self.assertIsNone(_litellm_proto("u4", urls))
+        shared = {"openai": "u5", "rest": "u5"}  # rest/openai 同 URL 时优先 openai（Cloudflare 场景）
+        self.assertEqual(_litellm_proto("u5", shared), "openai")
 
 
 class TestGenExpiry(unittest.TestCase):

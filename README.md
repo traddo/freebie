@@ -26,6 +26,7 @@ python3 -m freebie list     # 列出全部平台与优惠（🔑 = 已接入）
 python3 -m freebie add <platform-id>    # 粘贴 Key，存到 ~/.config/freebie/keys.json（0600）
 python3 -m freebie test <platform-id>   # 测连通性
 python3 -m freebie gen      # 生成 litellm-config.yaml（同名模型自动组成 fallback 渠道池）
+python3 -m freebie usage    # 用量台账：token 聚合 + 实时配额探测（OpenRouter）
 ```
 
 ## 文档

@@ -140,12 +140,15 @@ def cmd_test(args) -> int:
 
 
 def _litellm_proto(base: str, urls: dict) -> str | None:
-    """把 Base URL 映射到 LiteLLM 的模型前缀；REST 专属接口返回 None。"""
-    if base == urls.get("rest"):
-        return None
+    """把 Base URL 映射到 LiteLLM 的模型前缀；REST 专属接口返回 None。
+
+    注意：rest 与 openai 共用同一 URL 时（如 Cloudflare）优先按 openai 处理。
+    """
     for proto in ("anthropic", "gemini", "openai"):
         if base == urls.get(proto):
             return proto
+    if base == urls.get("rest"):
+        return None
     return "openai"
 
 

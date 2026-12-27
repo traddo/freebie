@@ -17,14 +17,15 @@
 
 ## 接口完善（所有供应商接口设计完）
 
-- [ ] 调研 Cloudflare Workers AI / Jina 的 OpenAI 兼容端点，补全 rest 平台的 base_urls
-- [ ] 网络允许时复核 medium 置信度条目（Gemini/Groq/Mistral/Jina 官方文档），能升级则升级
+- [x] Cloudflare Workers AI OpenAI 兼容端点经官方文档确认（Chat Completions + Embeddings，Responses 仅 GPT-OSS），base_urls 已补 openai 键；协议映射同步修复（同 URL 优先 openai）
+- [ ] Jina OpenAI 兼容性：官网/API 本网络不可达（POST 无响应），暂缓，registry 已注明
+- [ ] 复核 medium 置信度条目（Gemini/Groq/Mistral/Jina 官方文档）：2026-12-27 重试仍不可达（ai.google.dev / docs.mistral.ai 连接失败，console.groq.com 403），待网络条件改善再试
 - [HUMAN] scnet（超算互联网）API Base URL：公开页面未公布，需注册后在控制台确认
 
 ## 质量与发布
 
-- [ ] 新功能单元测试（gen 过期剔除、usage 聚合）
-- [ ] quickstart / README 更新：usage 命令、温度计说明、"醒来 5 分钟启用"流程
+- [x] 新功能单元测试（TestGenExpiry 过期剔除、TestUsage JSONL 聚合、协议映射含共用 URL 用例）
+- [x] quickstart 已更新（usage 台账、pip install -e .、master_key 说明、醒来启用流程）；README 补 usage 命令
 - [ ] 终检：全量测试 + registry 校验 + 推送 GitHub
 - [HUMAN] 用户注册 2~3 个平台（建议智谱 / NVIDIA NIM / Cloudflare，均免绑卡）→ `freebie add` → `test` 通过 → 标 `verified`
 - [HUMAN] 旧提交（75aa5e4、d6e7143）署名是否从 Claude Code 改写为 Qwen4（需强推，待确认）
