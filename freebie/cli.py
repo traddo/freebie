@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import store
 from .connect import default_base_url, needs_account_id, probe_key, resolve_base_url
-from .registry import DEFAULT_REGISTRY_DIR, load_platforms
+from .registry import DEFAULT_REGISTRY_DIR, enumerable_models, load_platforms
 from .usage import cmd_usage
 from .web import STATUS_LABEL, TYPE_LABEL, serve
 
@@ -69,7 +69,7 @@ def cmd_add(args) -> int:
     print(f"✅ 已保存到 {store.KEY_FILE}（权限 0600）")
     if base_url:
         print(f"   Base URL: {base_url}")
-    print(f"下一步: python3 -m freebie test {p['id']} 测连通性")
+    print(f"下一步: python3 -m freebie test {p['id']} 测连通性；在网页卡片勾选要用的模型（默认全部免费模型）")
     return 0
 
 
@@ -147,21 +147,19 @@ def cmd_gen(args) -> int:
         if proto is None:
             notes.append(f"{pid}: REST 专属接口，LiteLLM 暂不支持直连，跳过")
             continue
-        models: list[str] = []
         today = datetime.date.today().isoformat()
         for o in p.get("offers", []):
-            if o.get("status") == "expired":
-                continue
             vu = o.get("valid_until")
-            if vu and vu < today:  # ISO 日期字符串可直接比较
+            if o.get("status") != "expired" and vu and vu < today:  # ISO 日期字符串可直接比较
                 n_expired += 1
+        models = enumerable_models(p, today)
+        sel = entry.get("models") or []  # 网页「模型选择」保存的子集；未设置=全部
+        if sel:
+            models = [m for m in models if m in set(sel)]
+            if not models:
+                notes.append(f"{pid}: 网页勾选的模型均不可用（已过期或未枚举），跳过")
                 continue
-            for m in o.get("models") or []:
-                # "all" 或带说明性括号的不是可枚举模型名
-                if m.strip().lower() == "all" or "（" in m or "(" in m:
-                    continue
-                if m not in models:
-                    models.append(m)
+            notes.append(f"{pid}: 按网页勾选使用 {len(models)} 个模型")
         if not models:
             notes.append(f"{pid}: 模型清单未枚举（all），需要在 LiteLLM 配置中手动补充，跳过")
             continue

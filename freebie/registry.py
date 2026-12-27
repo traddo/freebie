@@ -1,6 +1,7 @@
 """加载 registry/platforms/*.json 种子数据。"""
 from __future__ import annotations
 
+import datetime
 import json
 from pathlib import Path
 
@@ -46,3 +47,25 @@ def load_platforms(registry_dir: Path = DEFAULT_REGISTRY_DIR) -> list[dict]:
             platforms.append(json.load(f))
     platforms.sort(key=_card_key)
     return platforms
+
+
+def enumerable_models(p: dict, today: str | None = None) -> list[str]:
+    """平台可自动写入配置（gen）的模型名清单。
+
+    剔除：expired 优惠、valid_until 已过的优惠、"all" 及带说明括号的未枚举项。
+    gen 与网页「模型选择」共用，避免两处口径漂移。
+    """
+    today = today or datetime.date.today().isoformat()
+    models: list[str] = []
+    for o in p.get("offers", []):
+        if o.get("status") == "expired":
+            continue
+        vu = o.get("valid_until")
+        if vu and vu < today:
+            continue
+        for m in o.get("models") or []:
+            if m.strip().lower() == "all" or "（" in m or "(" in m:
+                continue
+            if m not in models:
+                models.append(m)
+    return models

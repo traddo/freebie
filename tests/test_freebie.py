@@ -140,6 +140,93 @@ class TestGenExpiry(unittest.TestCase):
             self.assertIn("master_key", text)
 
 
+class TestModelSelection(unittest.TestCase):
+    """模型选择：enumerable_models 口径 + gen 只收勾选模型 + 网页渲染。"""
+
+    def _platform(self):
+        return {
+            "id": "testplat",
+            "platform": "测试平台",
+            "country": "CN",
+            "base_urls": {"openai": "https://example.com/v1"},
+            "protocols": ["openai"],
+            "registration": {},
+            "offers": [
+                {
+                    "type": "free_tier",
+                    "models": ["m1", "m2", "all"],
+                    "quota": {"description": "免费"},
+                    "status": "active",
+                    "valid_until": None,
+                    "source_url": "https://example.com",
+                    "source_date": "2026-01-01",
+                    "confidence": "high",
+                    "verified": False,
+                },
+            ],
+            "updated_at": "2026-12-27",
+        }
+
+    def test_enumerable_models_filters(self):
+        from freebie.registry import enumerable_models
+
+        self.assertEqual(enumerable_models(self._platform()), ["m1", "m2"])
+
+    def test_gen_uses_selected_models(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest import mock
+
+        from freebie import cli, store
+
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            reg = tdp / "platforms"
+            reg.mkdir()
+            (reg / "testplat.json").write_text(
+                json.dumps(self._platform()), encoding="utf-8"
+            )
+            keys = tdp / "keys.json"
+            keys.write_text(
+                json.dumps(
+                    {
+                        "testplat": {
+                            "api_key": "sk-x",
+                            "base_url": "https://example.com/v1",
+                            "models": ["m2"],
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            out = tdp / "out.yaml"
+            args = SimpleNamespace(registry=str(reg), output=str(out))
+            with mock.patch.object(store, "KEY_FILE", keys):
+                rc = cli.cmd_gen(args)
+            self.assertEqual(rc, 0)
+            text = out.read_text(encoding="utf-8")
+            self.assertIn('"m2"', text)
+            self.assertNotIn('"m1"', text)
+
+    def test_render_models_section(self):
+        from freebie.web import render_page
+
+        html = render_page(
+            [self._platform()], {"testplat": {"api_key": "x", "models": ["m1"]}}
+        )
+        self.assertIn("模型选择", html)
+        self.assertIn('class="models show"', html)
+        self.assertIn('value="m1" checked', html)
+        self.assertIn('value="m2">', html)
+        self.assertNotIn('value="m2" checked', html)
+
+        html2 = render_page([self._platform()])
+        self.assertIn('class="models"', html2)
+        self.assertNotIn('class="models show"', html2)
+
+
 class TestUsage(unittest.TestCase):
     """usage 聚合逻辑（合成 JSONL，不依赖真实 litellm）。"""
 

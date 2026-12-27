@@ -6,7 +6,7 @@
 ## 温度计（用户指定方案：限速多家并用 / 限时到点换 / token 尽量取、不能则自累计）
 
 - [x] 限速型多家并用：gen 生成同名多渠道 + LiteLLM 路由（routing_strategy/cooldown/allowed_fails 已写入配置）
-- [ ] 限时型到点换：gen 自动剔除 valid_until 已过期的优惠（本轮实现中）
+- [x] 限时型到点换：gen 自动剔除 valid_until 已过期的优惠（TestGenExpiry 覆盖）
 - [x] gen 配置接用量落库（原计划 sqlite `database_url`，因 litellm≥1.115 不支持而改为自定义回调，见下）
 - [x] 新增 `freebie usage` 命令：读用量 JSONL 日志，按平台/模型聚合 token 用量（api_base 归因平台），对照 registry 额度显示（token 型自累计）
 - [x] 关键发现：litellm 1.115.1 的数据库功能（spend tracking）仅支持 PostgreSQL → 放弃落库方案，改为 `freebie/litellm_callback.py`（CustomLogger）落 JSONL；新增 pyproject.toml，`pip install -e .` 后可被 litellm import
@@ -29,6 +29,8 @@
 - [x] Cloudflare 类平台自动测试：schema 新增 verify_url（平台级凭据校验端点），probe_key 优先 verify、占位符 Base URL 不再卡死；gen 跳过含占位符的条目；网页卡片支持 Base URL 覆盖输入
 - [x] quickstart 已更新（usage 台账、pip install -e .、master_key 说明、醒来启用流程）；README 补 usage 命令
 - [ ] 终检：全量测试 + registry 校验 + 推送 GitHub
+- [x] Web 自助接入引导（2026-12-27 用户需求）：页顶「使用流程」四步指引；卡片标注注册要求与"需要填写哪些信息"；横幅改为动态实测计数（不再写死"全部未经实测"）
+- [x] 模型选择：已接入卡片勾选模型 → 保存（POST /api/models，按免费清单校验）→ gen 只收录勾选模型；`enumerable_models()` 口径由 gen 与网页共用（含过期/"all"剔除）
 - [x] Cloudflare 实测 verified（2026-12-27，全库第一条：真实 chat 调用成功，gemma-4-26b 耗 0.65 neurons）
 - [x] 智谱实测 verified（2026-12-27，第二条：GLM-4.7-Flash 真实 chat 调用成功）
 - [HUMAN-受阻] NVIDIA NIM：收不到手机验证码，暂缓（可换时段/找语音验证码重试；不影响核心功能）
@@ -38,5 +40,6 @@
 
 1. 注册想用的平台，拿 API Key；
 2. `python3 -m freebie add <platform-id>` → `python3 -m freebie test <platform-id>`；
-3. `python3 -m freebie gen` → `litellm --config litellm-config.yaml`；
-4. Agent/Bot 指向 `http://127.0.0.1:4000`（LiteLLM 端点）即可，用量看 `python3 -m freebie usage`。
+3. （可选）网页卡片「模型选择」勾选要用的模型并保存；
+4. `python3 -m freebie gen` → `litellm --config litellm-config.yaml`；
+5. Agent/Bot 指向 `http://127.0.0.1:4000`（LiteLLM 端点）即可，用量看 `python3 -m freebie usage`。

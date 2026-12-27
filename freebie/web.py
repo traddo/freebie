@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import store
 from .connect import default_base_url, needs_account_id, probe_key, resolve_base_url
-from .registry import DEFAULT_REGISTRY_DIR, STATUS_RANK, load_platforms
+from .registry import DEFAULT_REGISTRY_DIR, STATUS_RANK, enumerable_models, load_platforms
 
 TYPE_LABEL = {
     "free_tier": "长期免费",
@@ -82,6 +82,18 @@ details.api code{background:#f0f2f4;padding:1px 6px;border-radius:6px;font-size:
 .conn-status.ok{color:#1e7a3c}
 .conn-status.err{color:#b03a3a}
 .note{font-size:12px;color:var(--sub);background:#f8f9fb;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px}
+.steps{background:#eef4fd;border:1px solid #c9dcf5;border-radius:8px;padding:10px 14px;font-size:13px;color:#33507a;margin-bottom:12px}
+.steps b{color:#1c2126}
+.steps ol{margin:6px 0 0;padding-left:20px}
+.steps li{margin:3px 0}
+.steps code{background:#fff;border:1px solid #d8e2f0;border-radius:4px;padding:0 4px;font-size:12px}
+.guide{font-size:13px;color:var(--sub);margin:8px 0 2px}
+.guide b{color:var(--txt)}
+.models{display:none;border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+.models.show{display:block}
+.models-head{font-size:13px;font-weight:600;margin-bottom:6px}
+.models-head .hint{font-weight:400;color:var(--sub);font-size:12px}
+.m-item{display:inline-flex;align-items:center;gap:5px;margin:2px 8px 2px 0;font-size:13px;background:#f8f9fb;border:1px solid var(--line);border-radius:6px;padding:3px 9px;cursor:pointer}
 footer{color:var(--sub);font-size:12px;margin-top:24px;text-align:center}
 footer a{color:var(--acc)}
 """
@@ -133,6 +145,8 @@ function markConnected(card) {
     s.textContent = '🔑 已接入';
     b.appendChild(s);
   }
+  const ms = card.querySelector('.models');
+  if (ms) ms.classList.add('show');
 }
 async function postJSON(url, body) {
   const r = await fetch(url, {
@@ -171,6 +185,16 @@ document.addEventListener('click', async (ev) => {
       status.textContent = j.message || '';
       status.className = 'conn-status ' + (j.ok ? 'ok' : 'err');
     } catch (e) { status.textContent = '请求失败: ' + e; status.className = 'conn-status err'; }
+  } else if (btn.dataset.act === 'savemodels') {
+    const ms = card.querySelector('.m-status');
+    const checked = Array.from(card.querySelectorAll('.models input[type=checkbox]:checked')).map(i => i.value);
+    if (!checked.length) { ms.textContent = '请至少勾选一个模型'; ms.className = 'conn-status err'; return; }
+    ms.textContent = '保存中…'; ms.className = 'conn-status';
+    try {
+      const j = await postJSON('/api/models', { platform_id: pid, models: checked });
+      ms.textContent = j.message || '';
+      ms.className = 'conn-status ' + (j.ok ? 'ok' : 'err');
+    } catch (e) { ms.textContent = '请求失败: ' + e; ms.className = 'conn-status err'; }
   }
 });
 async function refreshKeys() {
@@ -181,6 +205,10 @@ async function refreshKeys() {
       const card = document.querySelector('.card[data-pid="' + it.platform_id + '"]');
       if (!card) continue;
       markConnected(card);
+      if (it.models && it.models.length) {
+        const sel = new Set(it.models);
+        for (const cb of card.querySelectorAll('.models input[type=checkbox]')) cb.checked = sel.has(cb.value);
+      }
       if (it.last_tested_at) {
         const st = card.querySelector('.conn-status');
         st.textContent = (it.last_test_ok ? '✅' : '❌') + ' 最近测试 ' + it.last_tested_at;
@@ -258,7 +286,7 @@ def _render_offer(offer: dict) -> str:
     </div>"""
 
 
-def _render_platform(p: dict, connected: set | None = None) -> str:
+def _render_platform(p: dict, connected: dict | None = None) -> str:
     offers = p.get("offers", [])
     offers_html = "".join(_render_offer(o) for o in offers)
 
@@ -322,6 +350,34 @@ def _render_platform(p: dict, connected: set | None = None) -> str:
     )
     needs_acct = needs_account_id(p)
     acct_ph = "Account ID（自动拼接 URL）" if needs_acct else "Base URL 覆盖（可选）"
+    entry = (connected or {}).get(p.get("id"))
+
+    if needs_acct:
+        guide = (
+            '<div class="guide">需要填写：<b>API Key</b>（第一个输入框）+ <b>Account ID</b>'
+            "（第二个输入框，平台控制台首页可找到）——URL 由 Freebie 自动拼接；Key 仅存本机。</div>"
+        )
+    else:
+        guide = (
+            '<div class="guide">需要填写：<b>API Key</b>（下面第一个输入框即可，Base URL 自动用平台默认值）；'
+            "Key 仅存本机（~/.config/freebie，权限 0600），不会上传。</div>"
+        )
+
+    sel = set((entry or {}).get("models") or [])
+    models_list = enumerable_models(p)
+    models_html = ""
+    if models_list:
+        boxes = "".join(
+            f'<label class="m-item"><input type="checkbox" value="{esc(m)}"'
+            f'{" checked" if (not sel or m in sel) else ""}> {esc(m)}</label>'
+            for m in models_list
+        )
+        models_html = f"""
+    <div class="models{' show' if entry else ''}">
+      <div class="models-head">模型选择 <span class="hint">勾选要写进配置的模型（不勾=默认全部免费模型）；保存后在命令行运行 freebie gen 生成网关配置</span></div>
+      {boxes}
+      <div class="actions"><button class="btn ghost" data-act="savemodels">保存模型选择</button><span class="m-status conn-status"></span></div>
+    </div>"""
     return f"""
   <section class="card{expired_cls}" data-country="{esc(p.get('country', ''))}" data-status="{best_status}" data-pid="{esc(p.get('id', ''))}" data-needs-account="{1 if needs_acct else 0}" data-search="{search}">
     <div class="card-head">
@@ -333,6 +389,7 @@ def _render_platform(p: dict, connected: set | None = None) -> str:
       </div>
     </div>
     <div class="actions">{reg_btn}</div>
+    {guide}
     <div class="connect">
       <input type="password" class="key-input" placeholder="粘贴 API Key（仅存本机 ~/.config/freebie）">
       <input type="text" class="base-input" placeholder="{acct_ph}">
@@ -343,18 +400,22 @@ def _render_platform(p: dict, connected: set | None = None) -> str:
     {f'<div class="reqs">注册要求：{tags_html}</div>' if tags_html else ""}
     {notes_html}
     {offers_html}
+    {models_html}
     {api_html}
   </section>"""
 
 
-def render_page(platforms: list[dict], connected: set | None = None) -> str:
+def render_page(platforms: list[dict], connected: dict | None = None) -> str:
     cards = "".join(_render_platform(p, connected) for p in platforms)
     n_offers = sum(len(p.get("offers", [])) for p in platforms)
     stat = {"active": 0, "unverified": 0, "expired": 0}
+    n_verified = 0
     for p in platforms:
         for o in p.get("offers", []):
             if o.get("status") in stat:
                 stat[o["status"]] += 1
+            if o.get("verified"):
+                n_verified += 1
     latest = max((p.get("updated_at", "") for p in platforms), default="")
 
     return f"""<!DOCTYPE html>
@@ -372,7 +433,15 @@ def render_page(platforms: list[dict], connected: set | None = None) -> str:
     <p class="sub">各大模型平台免费 / 优惠额度一览 · 共 {len(platforms)} 个平台、{n_offers} 条优惠（{stat['active']} 有效 / {stat['unverified']} 未核实 / {stat['expired']} 已退役）<br>
     排序：免费可用 → 付费可用 → 已退役；组内按 有效 &gt; 未核实、官方确认 &gt; 第三方 &gt; 存疑、已实测优先</p>
   </header>
-  <div class="banner">⚠️ 所有条目均未经实测（verified=false），羊毛活动变化快，注册与调用前请以平台实时页面为准；每条数据附来源链接与查证日期（{esc(latest)}）。</div>
+  <div class="steps">📖 <b>使用流程</b>（全程在本页自助完成）：
+    <ol>
+      <li><b>注册</b>：点卡片上「前往注册」去平台官网（是否需手机号/实名/绑卡卡片已标注），在控制台生成 API Key</li>
+      <li><b>填写保存</b>：把 Key 粘贴进卡片输入框（个别平台还需 Account ID），点「保存」——仅存本机，不上传</li>
+      <li><b>测试</b>：点「测试」，显示 ✅ 即接入成功</li>
+      <li><b>选模型·生成配置</b>：在卡片「模型选择」勾选要用的模型并保存，然后命令行 <code>freebie gen</code> 生成网关配置，<code>litellm --config litellm-config.yaml</code> 启动，你的 Agent/Bot 指向它即可</li>
+    </ol>
+  </div>
+  <div class="banner">⚠️ 羊毛活动变化快：{len(platforms)} 个平台中已有 {n_verified} 条优惠经实测验证，其余请以平台实时页面为准；每条数据附来源链接与查证日期（{esc(latest)}）。</div>
   <div class="toolbar">
     <input id="q" type="search" placeholder="搜索平台 / 模型 / id…">
     <select id="country">
@@ -406,6 +475,7 @@ def _keys_overview() -> list[dict]:
                 "added_at": e.get("added_at"),
                 "last_tested_at": e.get("last_tested_at"),
                 "last_test_ok": e.get("last_test_ok"),
+                "models": e.get("models"),
             }
         )
     return out
@@ -418,7 +488,7 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if path in ("/", "/index.html"):
             body = render_page(
-                load_platforms(self.registry_dir), set(store.load_keys())
+                load_platforms(self.registry_dir), store.load_keys()
             ).encode("utf-8")
             self._respond(200, "text/html; charset=utf-8", body)
         elif path == "/api/platforms":
@@ -467,6 +537,27 @@ class Handler(BaseHTTPRequestHandler):
                     last_test_ok=ok,
                 )
                 self._json_ok(ok, msg)
+        elif path == "/api/models":
+            pid = str(payload.get("platform_id", ""))
+            models = payload.get("models")
+            if pid not in platforms:
+                self._json_ok(False, f"未知平台 '{pid}'")
+            elif (
+                not isinstance(models, list)
+                or not models
+                or not all(isinstance(m, str) and m.strip() for m in models)
+            ):
+                self._json_ok(False, "请至少勾选一个模型（不想用该平台可移除接入）")
+            elif pid not in store.load_keys():
+                self._json_ok(False, "未接入，请先保存 Key")
+            else:
+                allowed = set(enumerable_models(platforms[pid]))
+                bad = [m for m in models if m not in allowed]
+                if bad:
+                    self._json_ok(False, "以下模型不在该平台免费清单中：" + "、".join(bad[:5]))
+                else:
+                    store.update_entry(pid, models=models)
+                    self._json_ok(True, f"已保存 {len(models)} 个模型选择，freebie gen 时生效")
         else:
             self._respond(404, "text/plain; charset=utf-8", b"404 Not Found")
 

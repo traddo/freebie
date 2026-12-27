@@ -13,6 +13,7 @@ python3 -m freebie web
 ```
 
 页面支持搜索平台/模型、按国内/海外筛选、隐藏已退役条目；每个平台附注册入口按钮与 Base URL 一键复制。
+页面顶部有「使用流程」四步指引（注册 → 填写保存 → 测试 → 选模型生成配置），每张卡片标注注册要求（手机号/实名/绑卡）与需要填写的信息，全程自助。
 命令行等价物：`python3 -m freebie list`（🔑 = 已接入）。
 
 ## 2. 注册并接入平台
@@ -28,6 +29,8 @@ python3 -m freebie test zhipu-bigmodel    # 调 /models 端点测连通性
 也可以在网页上完成：每个平台卡片内有"保存/测试"入口——粘贴 Key 保存、点测试看结果，已接入的卡片显示 🔑 徽章。
 像 Cloudflare 这类 Base URL 含 `{account_id}` 占位符的平台，卡片的第二个输入框会自动变成"Account ID"——只填 ID，URL 由代码拼接；CLI 对应 `add --account-id`。
 
+测试通过（✅）后，在卡片的「模型选择」区勾选要用的模型并保存——之后 `gen` 只收录勾选的模型；不勾选则默认使用该平台全部免费模型。
+
 Key 存储在 `~/.config/freebie/keys.json`（目录 0700 / 文件 0600）。
 ⚠️ v0.1 为明文存储（未加密）：不要把该目录同步到云盘，更不要提交 git。
 
@@ -41,6 +44,7 @@ litellm --config litellm-config.yaml       # 统一端点默认 http://0.0.0.0:4
 ```
 
 - 同名 `model_name` 的多个条目自动组成负载均衡 / fallback 渠道池；路由自带失败冷却与自动重试（生成配置里的 `router_settings`），跨模型 fallback 按配置内注释模板人工添加；
+- 网页「模型选择」保存过勾选的平台，gen 只生成勾选的模型；未勾选则收录平台全部免费模型；
 - 模型清单为 `["all"]` 的平台不会生成条目（registry 未枚举具体模型名），需要时在配置里手动补；
 - 生成的配置含明文 Key 与 master key（0600、.gitignore 已排除），勿外传。
 
