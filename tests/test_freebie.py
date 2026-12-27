@@ -123,33 +123,22 @@ class TestGenExpiry(unittest.TestCase):
             text = out.read_text(encoding="utf-8")
             self.assertNotIn("m-dead", text)
             self.assertIn("m-alive", text)
-            self.assertIn("database_url", text)
+            self.assertIn("freebie_logger", text)
             self.assertIn("router_settings", text)
 
 
 class TestUsage(unittest.TestCase):
-    """usage 聚合逻辑（合成 sqlite，不依赖真实 litellm）。"""
+    """usage 聚合逻辑（合成 JSONL，不依赖真实 litellm）。"""
 
-    def _make_db(self, path):
-        import sqlite3
+    def _make_log(self, path):
+        import json
 
-        con = sqlite3.connect(path)
-        con.execute(
-            """CREATE TABLE LiteLLM_SpendLogs (
-                 api_base TEXT, model_group TEXT, model TEXT, status TEXT,
-                 prompt_tokens INT, completion_tokens INT, total_tokens INT,
-                 spend REAL, startTime TEXT)"""
-        )
-        con.executemany(
-            "INSERT INTO LiteLLM_SpendLogs VALUES (?,?,?,?,?,?,?,?,?)",
-            [
-                ("https://a.example/v1", "m1", "openai/m1", "success", 10, 5, 15, 0.01, "2099-01-02 00:00:00"),
-                ("https://a.example/v1", "m1", "openai/m1", "failed", 0, 0, 0, 0.0, "2099-01-02 00:00:00"),
-                ("https://b.example/v1", "m2", "openai/m2", "success", 100, 0, 100, 0.5, "2020-01-01 00:00:00"),
-            ],
-        )
-        con.commit()
-        con.close()
+        records = [
+            {"ts": "2099-01-02T00:00:00+00:00", "status": "success", "api_base": "https://a.example/v1", "model_group": "m1", "model": "openai/m1", "prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15, "spend": 0.01},
+            {"ts": "2099-01-02T00:00:00+00:00", "status": "failed", "api_base": "https://a.example/v1", "model_group": "m1", "model": "openai/m1", "error": "AuthenticationError"},
+            {"ts": "2020-01-01T00:00:00+00:00", "status": "success", "api_base": "https://b.example/v1", "model_group": "m2", "model": "openai/m2", "total_tokens": 100, "spend": 0.5},
+        ]
+        path.write_text("\n".join(json.dumps(r) for r in records), encoding="utf-8")
 
     def test_aggregate_filters_and_totals(self):
         import tempfile
@@ -158,9 +147,9 @@ class TestUsage(unittest.TestCase):
         from freebie.usage import aggregate
 
         with tempfile.TemporaryDirectory() as td:
-            db = Path(td) / "u.db"
-            self._make_db(db)
-            rows = aggregate(db, days=7)
+            log = Path(td) / "usage.jsonl"
+            self._make_log(log)
+            rows = aggregate(log, days=7)
             self.assertEqual(len(rows), 1)  # 2020 年的旧记录被 days 过滤
             m1 = rows[0]
             self.assertEqual(m1["model"], "m1")
@@ -168,13 +157,14 @@ class TestUsage(unittest.TestCase):
             self.assertEqual(m1["statuses"], {"success": 1, "failed": 1})
             self.assertEqual(m1["tokens"], 15)
             self.assertAlmostEqual(m1["spend"], 0.01)
+            self.assertEqual(m1["last_error"], "AuthenticationError")
 
-    def test_aggregate_missing_db(self):
+    def test_aggregate_missing_log(self):
         from pathlib import Path
 
         from freebie.usage import aggregate
 
-        self.assertIsNone(aggregate(Path("/nonexistent/freebie-test.db"), days=1))
+        self.assertIsNone(aggregate(Path("/nonexistent/freebie-test.jsonl"), days=1))
 
 
 if __name__ == "__main__":

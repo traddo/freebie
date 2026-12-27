@@ -236,9 +236,10 @@ def cmd_gen(args) -> int:
         "#   - model: glm-4.7-flash",
         "#     fallbacks: [\"deepseek-v3\"]",
         "",
-        "# 用量落库：freebie usage 读该库聚合（token 型自累计温度计）",
-        "general_settings:",
-        f"  database_url: {_yq('sqlite:///' + str(store.KEY_DIR / 'litellm-usage.db'))}",
+        "# 用量落库：litellm>=1.115 数据库功能仅支持 PostgreSQL，改用自定义回调落 JSONL（freebie usage 读取）",
+        "# 前提：在仓库根执行 pip install -e .（litellm 进程需能 import freebie 包）",
+        "litellm_settings:",
+        '  callbacks: ["freebie.litellm_callback.freebie_logger"]',
     ]
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     os.chmod(out, 0o600)
@@ -282,8 +283,8 @@ def main(argv=None) -> int:
     p_gen.add_argument("--output", default="litellm-config.yaml")
     p_gen.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
 
-    p_usage = sub.add_parser("usage", help="本地用量台账（读 LiteLLM spend 库）")
-    p_usage.add_argument("--db", default=None, help="sqlite 路径（默认 ~/.config/freebie/litellm-usage.db）")
+    p_usage = sub.add_parser("usage", help="本地用量台账（读用量 JSONL 日志）")
+    p_usage.add_argument("--log", default=None, help="JSONL 日志路径（默认 ~/.config/freebie/usage.jsonl）")
     p_usage.add_argument("--days", type=int, default=7, help="聚合最近 N 天（默认 7）")
     p_usage.add_argument("--registry", default=str(DEFAULT_REGISTRY_DIR))
 

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freebie"
+version = "0.1.0"
+description = "各大模型平台免费/优惠额度（羊毛）聚合器：结构化 registry + 本地统一 API 封装（LiteLLM）"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+freebie = "freebie.cli:main"
+
+[tool.setuptools]
+packages = ["freebie"]

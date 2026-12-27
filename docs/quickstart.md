@@ -31,6 +31,8 @@ Key 存储在 `~/.config/freebie/keys.json`（目录 0700 / 文件 0600）。
 ## 3. 生成统一 API（LiteLLM）
 
 ```bash
+pip install -e .                           # 安装 freebie 包（litellm 用量回调需 import 它，一次性）
+pip install 'litellm[proxy]'
 python3 -m freebie gen                     # 生成 litellm-config.yaml（0600）
 litellm --config litellm-config.yaml       # 统一端点默认 http://0.0.0.0:4000
 ```
@@ -54,5 +56,5 @@ python3 -m freebie usage            # 近 7 天
 python3 -m freebie usage --days 30  # 近 30 天
 ```
 
-读 LiteLLM 的 spend 数据库（`~/.config/freebie/litellm-usage.db`，gen 生成的配置已内置 `database_url`），按平台/模型聚合调用次数、token 用量与花费，并对照 registry 静态额度。
+读 litellm 通过自定义回调落库的用量 JSONL（`~/.config/freebie/usage.jsonl`），按平台/模型聚合调用次数、token 用量与花费，并对照 registry 静态额度。（litellm≥1.115 的 spend tracking 仅支持 PostgreSQL，故改用自带回调落库，保持零数据库依赖。）
 注意：这是本地自累计，不是平台实时余量；OpenRouter 等暴露配额 API 的平台后续加实时探测。
